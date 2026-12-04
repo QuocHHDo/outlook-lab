@@ -147,6 +147,9 @@
     var an = el("a", "Analysis"); an.href = "#analysis";
     if (state.view === "analysis") an.setAttribute("aria-current", "page");
     nav.appendChild(an);
+    var pr = el("a", "Price vs Range"); pr.href = "#pricerange";
+    if (state.view === "pricerange") pr.setAttribute("aria-current", "page");
+    nav.appendChild(pr);
     var me = el("a", "Methodology"); me.href = "#methodology";
     if (state.view === "methodology") me.setAttribute("aria-current", "page");
     nav.appendChild(me);
@@ -2016,6 +2019,117 @@
     addCheck(true, tot ? Math.round((tot - unsrc) / tot * 100) + "% of catalysts cite a source; " + unsrc + " are the model's own expectation." : "No catalysts listed.", []);
   }
 
+  // Price vs range: last close against each open forecast range, plus the breach log
+  function lastClose(sym) {
+    var m = state.prices[sym]; if (!m) return null;
+    var ds = Object.keys(m).sort(); if (!ds.length) return null;
+    return { d: ds[ds.length - 1], px: m[ds[ds.length - 1]] };
+  }
+  function prRow(sym, h) {
+    var lc = lastClose(sym); if (!lc) return null;
+    var best = null;
+    forSymbol(sym).forEach(function (p) {
+      if (p.horizon !== h || p.status !== "open" || p.resolves_on <= lc.d) return;
+      if (!best || p.made_at >= best.made_at) best = p;
+    });
+    if (!best) return null;
+    var lo = best.ai.low, hi = best.ai.high, px = lc.px;
+    var pos = Math.log(px / lo) / Math.log(hi / lo);
+    return { s: sym, p: best, d: lc.d, px: px, lo: lo, hi: hi, pos: pos,
+      vsLow: px / lo - 1, vsMed: px / Math.sqrt(lo * hi) - 1, since: px / best.price_at_prediction - 1,
+      left: dayNum(best.resolves_on) - dayNum(lc.d) };
+  }
+  function prFlag(r) { return r.pos < 0 ? "below" : r.pos > 1 ? "above" : r.pos < 0.2 ? "low" : "in"; }
+  function sgn(v, d) { return (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(d == null ? 1 : d) + "%"; }
+  function renderPriceRange() {
+    var syms = symbols().filter(function (s) { return RETIRED.indexOf(s) < 0; });
+    var hs = HORDER.filter(function (h) { return syms.some(function (s) { return prRow(s, h); }); });
+    if (hs.indexOf(state.prH) < 0) state.prH = hs.indexOf("1m") >= 0 ? "1m" : hs[0];
+    seg2($("pr-h"), hs.map(function (h) { return [h, HLABEL[h]]; }), "prH", renderPriceRange);
+    var groups = ["index", "sector", "intl", "other", "stock"].filter(function (g) { return syms.some(function (s) { return groupOf(s) === g; }); });
+    if (!state.prGroup) state.prGroup = "all";
+    seg2($("pr-group"), [["all", "All"]].concat(groups.map(function (g) { return [g, GROUP_LABEL[g]]; })), "prGroup", renderPriceRange);
+    if (!state.prSort) state.prSort = "pos";
+    seg2($("pr-sort"), [["pos", "Lowest in range first"], ["drop", "Biggest drop since forecast"]], "prSort", renderPriceRange);
+
+    var rows = syms.filter(function (s) { return state.prGroup === "all" || groupOf(s) === state.prGroup; })
+      .map(function (s) { return prRow(s, state.prH); }).filter(Boolean);
+    rows.sort(state.prSort === "drop" ? function (a, b) { return a.since - b.since; } : function (a, b) { return a.pos - b.pos; });
+
+    var stats = $("pr-stats"); clear(stats);
+    function stat(big, label) { var d = el("div", undefined, "an-stat"); d.appendChild(el("b", big)); d.appendChild(el("span", label)); stats.appendChild(d); }
+    var cnt = { below: 0, low: 0, in: 0, above: 0 };
+    rows.forEach(function (r) { cnt[prFlag(r)]++; });
+    stat(String(cnt.below), "below the range (" + HLABEL[state.prH] + ")");
+    stat(String(cnt.low), "in the bottom fifth of the range");
+    stat(String(cnt.in), "inside, middle of the range");
+    stat(String(cnt.above), "above the range");
+    var ps = rows.map(function (r) { return r.pos; }).sort(function (a, b) { return a - b; });
+    stat(ps.length ? Math.round(ps[Math.floor(ps.length / 2)] * 100) + "%" : "n/a", "median position (0% = AI low, 100% = AI high)");
+
+    $("pr-title").textContent = "Ranked by " + (state.prSort === "drop" ? "move since the forecast was made" : "position in range") + ", " + HLABEL[state.prH];
+    var tb = $("pr-rows"); clear(tb);
+    rows.forEach(function (r) {
+      var tr = el("tr"), f = prFlag(r);
+      var td = el("td"); var a = el("a", r.s); a.href = "#" + r.s; td.appendChild(a); tr.appendChild(td);
+      tr.appendChild(el("td", money(r.px) + " · " + fmtDate(r.d).replace(/, \d{4}$/, "")));
+      tr.appendChild(el("td", money(r.lo) + " – " + money(r.hi)));
+      var bt = el("td"), track = el("div", undefined, "pr-track"), zone = el("div", undefined, "pr-zone"), dot = el("div", "", "pr-dot" + (f === "below" ? " below" : f === "above" ? " above" : ""));
+      var c = Math.max(-0.5, Math.min(1.5, r.pos));
+      dot.style.left = ((c + 0.5) / 2 * 100) + "%";
+      track.title = "Position " + Math.round(r.pos * 100) + "% of the range (0% = low, 100% = high)";
+      track.appendChild(zone); track.appendChild(dot); bt.appendChild(track); tr.appendChild(bt);
+      [r.vsLow, r.vsMed, r.since].forEach(function (v) { tr.appendChild(el("td", sgn(v), v < 0 ? "pr-neg" : "pr-pos")); });
+      tr.appendChild(el("td", pct(r.p.ai.prob_up)));
+      tr.appendChild(el("td", String(r.left)));
+      var ft = el("td"), earn = earningsIn(r.p);
+      var label = f === "below" ? "Below range" : f === "above" ? "Above range" : f === "low" ? "Bottom fifth" : "";
+      if (label) ft.appendChild(el("span", label, "pr-flag " + (f === "above" ? "above" : "below")));
+      if (earn) { var e2 = el("span", "Earnings " + earn.slice(5), "pr-flag"); e2.style.marginLeft = label ? "6px" : "0"; ft.appendChild(e2); }
+      tr.appendChild(ft);
+      tb.appendChild(tr);
+    });
+    if (!rows.length) { var er = el("tr"); var ec = el("td", "No open forecasts for this horizon and group."); ec.colSpan = 10; er.appendChild(ec); tb.appendChild(er); }
+    $("pr-note").textContent = "Only open forecasts are shown: a horizon that has already come due drops out until the next run. “Since forecast” is the move from the price when the forecast was made. The track shows the range as the shaded block, with the last close as the bar; the bar is red below the range and green above it.";
+
+    renderBreachLog();
+  }
+  function renderBreachLog() {
+    var b = state.breach, msg = $("pr-breach-msg"); clear(msg);
+    var head = $("pr-bs-head"), body = $("pr-bs"), recent = $("pr-breaches");
+    clear(head); clear(body); clear(recent);
+    if (!b) { msg.appendChild(el("p", "The breach log is not published yet. It appears after the next scheduled update.", "pr-msg")); return; }
+    var wins = b.windows || [5, 10, 20], all = (b.summary && b.summary.all) || {}, ord = (b.summary && b.summary.ordinary_days) || {};
+    var n5 = all["5"] && all["5"].n || 0;
+    msg.appendChild(el("p", b.n_breaches + " breaches logged so far; only " + n5 + " have a 5-day result yet. " + (n5 < b.min_n ? "That is too few to read anything into: until about " + b.min_n + " have a result, treat every number here as noise." : "Even so, breaches overlap in time and cluster in market sell-offs, so the real sample is smaller than it looks."), "pr-msg"));
+    var hr = el("tr");
+    ["After a breach", "Breaches with a result", "Mean return", "Median return", "Share up", "Mean vs SPY", "Ordinary day: mean", "Ordinary day: share up"].forEach(function (t) { hr.appendChild(el("th", t)); });
+    head.appendChild(hr);
+    wins.forEach(function (n) {
+      var s = all[String(n)] || { n: 0 }, o = ord[String(n)] || { n: 0 }, tr = el("tr");
+      tr.appendChild(el("td", "Next " + n + " trading days"));
+      tr.appendChild(el("td", String(s.n)));
+      tr.appendChild(el("td", s.n ? (s.mean >= 0 ? "+" : "−") + Math.abs(s.mean).toFixed(2) + "%" : "n/a"));
+      tr.appendChild(el("td", s.n ? (s.median >= 0 ? "+" : "−") + Math.abs(s.median).toFixed(2) + "%" : "n/a"));
+      tr.appendChild(el("td", s.n ? Math.round(s.share_up * 100) + "%" : "n/a"));
+      tr.appendChild(el("td", s.mean_excess_spy != null ? (s.mean_excess_spy >= 0 ? "+" : "−") + Math.abs(s.mean_excess_spy).toFixed(2) + " pts" : "n/a"));
+      tr.appendChild(el("td", o.n ? (o.mean >= 0 ? "+" : "−") + Math.abs(o.mean).toFixed(2) + "%" : "n/a"));
+      tr.appendChild(el("td", o.n ? Math.round(o.share_up * 100) + "%" : "n/a"));
+      body.appendChild(tr);
+    });
+    $("pr-bs-note").textContent = "A breach is the first close below an AI range low, one per forecast. “Ordinary day” is the same forward return over every symbol-day in the price history, the yardstick for whether a breach is any different. If breaches do not beat it by a clear margin, a price below the range carries no extra information. Data as of " + (b.as_of ? fmtDate(b.as_of) : "n/a") + ".";
+    (b.events || []).slice(0, 15).forEach(function (e) {
+      var tr = el("tr"), td = el("td"), a = el("a", e.symbol); a.href = "#" + e.symbol; td.appendChild(a); tr.appendChild(td);
+      tr.appendChild(el("td", HLABEL[e.horizon] || e.horizon));
+      tr.appendChild(el("td", fmtDate(e.date)));
+      tr.appendChild(el("td", money(e.close)));
+      tr.appendChild(el("td", e.pct_below_low.toFixed(1) + "%", "pr-neg"));
+      wins.forEach(function (n) { var v = e.forward && e.forward[String(n)]; tr.appendChild(v == null ? el("td", "pending") : el("td", (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%", v < 0 ? "pr-neg" : "pr-pos")); });
+      recent.appendChild(tr);
+    });
+    if (!(b.events || []).length) { var er = el("tr"), ec = el("td", "No breaches yet."); ec.colSpan = 8; er.appendChild(ec); recent.appendChild(er); }
+  }
+
   function render() {
     $("sym-compare").hidden = true;
     var syms = symbols();
@@ -2026,10 +2140,11 @@
       return;
     }
     var wanted = decodeURIComponent((location.hash || "").replace("#", ""));
-    state.view = wanted === "scorecard" ? "scorecard" : wanted.indexOf("compare") === 0 ? "compare" : wanted === "analysis" ? "analysis" : (wanted === "predictions" || wanted.indexOf("predictions/") === 0) ? "predictions" : wanted === "methodology" ? "methodology" : null;
+    state.view = wanted === "scorecard" ? "scorecard" : wanted.indexOf("compare") === 0 ? "compare" : wanted === "analysis" ? "analysis" : wanted === "pricerange" ? "pricerange" : (wanted === "predictions" || wanted.indexOf("predictions/") === 0) ? "predictions" : wanted === "methodology" ? "methodology" : null;
     if (wanted === "watchlist") { state.homeGroup = "watch"; state.homeView = "cards"; history.replaceState(null, "", "#home"); }
     $("scorecard").hidden = state.view !== "scorecard";
     $("analysis").hidden = state.view !== "analysis";
+    $("pricerange").hidden = state.view !== "pricerange";
     $("predictions").hidden = state.view !== "predictions";
     $("method").hidden = state.view !== "methodology";
     $("sym-star").hidden = true;
@@ -2055,6 +2170,16 @@
       $("sym-name").textContent = "How forecasts are made and scored, and the limits";
       $("sym-price").hidden = true;
       renderMethod();
+      return;
+    }
+    if (state.view === "pricerange") {
+      state.symbol = null;
+      status.hidden = true; outlook.hidden = true; $("home").hidden = true;
+      renderTabs();
+      $("sym-title").textContent = "Price vs Range";
+      $("sym-name").textContent = "Which symbols trade below (or above) their forecast range, and what happened after past breaches";
+      $("sym-price").hidden = true;
+      renderPriceRange();
       return;
     }
     if (state.view === "analysis") {
@@ -2139,9 +2264,11 @@
     load("data/events.json").catch(function () { return { events: [] }; }),
     load("data/meta.json").catch(function () { return null; }),
     load("data/earnings.json").catch(function () { return null; }),
-    load("data/ratings.json").catch(function () { return null; })
+    load("data/ratings.json").catch(function () { return null; }),
+    load("data/breach_log.json").catch(function () { return null; })
   ]).then(function (r) {
     state.ratings = r[6];
+    state.breach = r[7];
     state.meta = r[4];
     state.earnings = r[5];
     state.preds = Array.isArray(r[0]) ? r[0] : [];

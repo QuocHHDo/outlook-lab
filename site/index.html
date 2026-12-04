@@ -95,6 +95,25 @@
   <p class="muted" style="font-size:12px;margin:0">Implied drift is the AI median, the geometric middle of its range (√(low × high)), as a % move from the start price. A plain midpoint would overstate long-horizon drift because price ranges are skewed upward. Bullish means the chance of finishing up is above 50%. Not financial advice.</p>
 </section>
 
+<section id="pricerange" class="card" aria-label="Price versus forecast range" hidden>
+  <div class="card-head">
+    <div>
+      <h2 style="margin:0;font-size:18px">Where price sits against the forecast</h2>
+      <p class="muted" style="font-size:13px;margin:4px 0 0">Each symbol's last close against its open AI 80% range for the chosen horizon. A price below the range means the forecast was wrong so far, or the market moved on news the forecast did not have. It is not a buy signal; see the breach log below for what has actually happened after breaches.</p>
+    </div>
+    <div id="pr-h" class="horizon-pick" role="group" aria-label="Horizon"></div>
+  </div>
+  <div class="filters">
+    <div id="pr-group" class="horizon-pick" role="group" aria-label="Which symbols"></div>
+    <div id="pr-sort" class="horizon-pick" role="group" aria-label="Sort"></div>
+  </div>
+  <div id="pr-stats" class="an-stats"></div>
+  <div class="an-card"><h3 id="pr-title">Ranked by position in range</h3><div class="cmp-scroll"><table class="an-table"><thead><tr><th>Symbol</th><th>Last close</th><th>AI 80% range</th><th>Where price sits</th><th>vs range low</th><th>vs AI median</th><th>Since forecast</th><th>Chance up</th><th>Days left</th><th></th></tr></thead><tbody id="pr-rows"></tbody></table></div><p class="an-note" id="pr-note"></p></div>
+  <div class="an-card"><h3>Breach log: what happened after a close below the AI low</h3><div id="pr-breach-msg"></div><div class="cmp-scroll"><table class="an-table"><thead id="pr-bs-head"></thead><tbody id="pr-bs"></tbody></table></div><p class="an-note" id="pr-bs-note"></p>
+    <h3 style="margin-top:16px">Recent breaches</h3><div class="cmp-scroll"><table class="an-table"><thead><tr><th>Symbol</th><th>Horizon</th><th>First close below low</th><th>Close</th><th>Below low</th><th>Next 5 days</th><th>Next 10 days</th><th>Next 20 days</th></tr></thead><tbody id="pr-breaches"></tbody></table></div></div>
+  <p class="muted" style="font-size:12px;margin:0">Position in range: 0% is the AI low and 100% the AI high, measured on a log scale; below 0% is a breach. By design an 80% range sits above the close about 10% of the time, so with dozens of symbols a few are always below their range. Last close comes from the daily data update, not a live quote. Not financial advice.</p>
+</section>
+
 <section id="compare" class="card" aria-label="Compare forecasts" hidden>
   <div class="card-head">
     <div>

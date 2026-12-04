@@ -34,6 +34,7 @@ Running cost: $0. The model step is run by you inside Claude on your own subscri
 - **Overview:** a treemap of every symbol (color is the AI chance of finishing up; size is range width, market value, or equal), a card view with sorting and filters (including Watching), a short status block (latest update, scores so far, blind count, recent shocks) linking to Analysis and the Scorecard, and upcoming events.
 - **Scorecard (`#scorecard`):** progress toward the 10-resolved unlock, AI vs three baselines, coverage by horizon, a reliability diagram for the chance-up number, blind vs not blind, and when predictions come due.
 - **Symbol pages:** a TradingView-style chart (self-hosted Lightweight Charts) with the forecast cone, zoom from 1 month to 5 years, log scale, optional layers (earlier forecasts, events, resolved outcomes, candles), plus ranges, catalysts with sources, events and past predictions.
+- **Price vs Range (`#pricerange`):** last close against each open AI range, ranked by position in the range, plus a breach log (`data/breach_log.json`, built by `scripts/breaches.py`) that records what happened after a close fell below the AI low, against an ordinary-day yardstick. Research context, not a signal.
 - **Predictions (`#predictions`, or `#predictions/SYMBOL`):** every forecast in one table, open and resolved, filterable by symbol, date made, horizon, status and blind, with a CSV download of the filtered rows.
 - **Analysis (`#analysis`):** the latest forecasts across all symbols: group and horizon summaries, a heatmap, a sortable table of where the AI disagrees with the options-implied baseline, an AI-vs-Wall-Street table for stocks, what changed since the last run, and consistency checks.
 - **Watching:** star symbols with the Watch button on any symbol page; they show under the Overview's Watching filter (localStorage only). `#watchlist` redirects there.
@@ -68,7 +69,8 @@ Three baselines are scored: zero-drift implied-vol, a drift baseline (6% a year)
 | `data/meta.json` | Market value per symbol for the map's size option (refreshed by hand) |
 | `data/events.json`, `data/locks.json` | Dated events; blind-prediction locks |
 | `docs/example_prediction.json` | Shape of one prediction (illustrative numbers, not a real forecast) |
-| `scripts/` | `baseline.py`, `fetch_prices.py`, `validate.py`, `score.py`, `verify_lock_published.py` |
+| `data/breach_log.json` | Generated: closes below an AI range low and the returns that followed |
+| `scripts/` | `breaches.py`, `baseline.py`, `fetch_prices.py`, `validate.py`, `score.py`, `verify_lock_published.py` |
 | `site/index.html`, `site/style.css`, `site/app.js`, `site/lightweight-charts.js` | The public page, its styles and script, and the self-hosted chart library |
 | `tests/test_score.py` | `python -m pytest tests` |
 

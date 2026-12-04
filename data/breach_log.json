@@ -1,0 +1,125 @@
+{
+  "as_of": "2026-12-04",
+  "definition": "First close after a forecast was made, and on or before its resolve date, below the AI range low. One breach per forecast.",
+  "windows": [
+    5,
+    10,
+    20
+  ],
+  "min_n": 30,
+  "n_breaches": 3,
+  "summary": {
+    "all": {
+      "5": {
+        "n": 0
+      },
+      "10": {
+        "n": 0
+      },
+      "20": {
+        "n": 0
+      }
+    },
+    "by_horizon": {
+      "1w": {
+        "5": {
+          "n": 0
+        },
+        "10": {
+          "n": 0
+        },
+        "20": {
+          "n": 0
+        }
+      }
+    },
+    "ordinary_days": {
+      "5": {
+        "n": 74235,
+        "mean": 0.34,
+        "median": 0.28,
+        "share_up": 0.538
+      },
+      "10": {
+        "n": 73935,
+        "mean": 0.67,
+        "median": 0.47,
+        "share_up": 0.546
+      },
+      "20": {
+        "n": 73335,
+        "mean": 1.39,
+        "median": 0.83,
+        "share_up": 0.555
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "2026-11-26_MSTR_1w",
+      "symbol": "MSTR",
+      "horizon": "1w",
+      "made_at": "2026-11-26",
+      "resolves_on": "2026-12-04",
+      "date": "2026-12-04",
+      "close": 64.4,
+      "low": 67.44,
+      "pct_below_low": -4.51,
+      "pct_vs_start": -19.46,
+      "forward": {
+        "5": null,
+        "10": null,
+        "20": null
+      },
+      "forward_spy": {
+        "5": null,
+        "10": null,
+        "20": null
+      }
+    },
+    {
+      "id": "2026-11-25_MSFT_1w",
+      "symbol": "MSFT",
+      "horizon": "1w",
+      "made_at": "2026-11-25",
+      "resolves_on": "2026-12-04",
+      "date": "2026-12-04",
+      "close": 450.0,
+      "low": 464.93,
+      "pct_below_low": -3.21,
+      "pct_vs_start": -8.15,
+      "forward": {
+        "5": null,
+        "10": null,
+        "20": null
+      },
+      "forward_spy": {
+        "5": null,
+        "10": null,
+        "20": null
+      }
+    },
+    {
+      "id": "2026-11-25_TLT_1w",
+      "symbol": "TLT",
+      "horizon": "1w",
+      "made_at": "2026-11-25",
+      "resolves_on": "2026-12-04",
+      "date": "2026-12-01",
+      "close": 79.88,
+      "low": 80.9,
+      "pct_below_low": -1.26,
+      "pct_vs_start": -3.07,
+      "forward": {
+        "5": null,
+        "10": null,
+        "20": null
+      },
+      "forward_spy": {
+        "5": null,
+        "10": null,
+        "20": null
+      }
+    }
+  ]
+}
