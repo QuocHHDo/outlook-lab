@@ -245,7 +245,7 @@ def test_shock_cause_and_move_are_checked():
 def test_share_class_tickers_map_to_yahoo_and_symbols_are_unique():
     import fetch_prices, common
     assert fetch_prices.yf_ticker("BRK.B") == "BRK-B" and fetch_prices.yf_ticker("SPY") == "SPY"
-    assert len(common.DEFAULT_SYMBOLS) == len(set(common.DEFAULT_SYMBOLS)) == 45
+    assert len(common.DEFAULT_SYMBOLS) == len(set(common.DEFAULT_SYMBOLS)) == 54
 
 
 def test_drift_baseline_brier_uses_its_implied_chance_up():

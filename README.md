@@ -1,6 +1,6 @@
 # Outlook Lab
 
-Scored AI forecast ranges for 51 symbols: SPY, QQQ, SMH, IWM, XBI, KRE, ITB, all eleven SPDR sector ETFs (XLK, XLF, XLE, XLV, XLY, XLP, XLI, XLB, XLU, XLRE, XLC), TLT, IEF, HYG, GLD, SLV, IBIT, USO, EFA, EEM and 24 large stocks (AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AVGO, AMD, ORCL, MU, JPM, plus the leading name in each remaining sector: BRK.B, LLY, JNJ, UNH, V, XOM, WMT, GE, RTX, LIN, NEE, PLD), compared against no-view baselines. Every prediction is kept and scored when it comes due, including misses. MSTR, SCCO, WELL, SO, CVX and COST were retired from the list: no new forecasts, but their open ones still resolve and score.
+Scored AI forecast ranges for 54 symbols: SPY, QQQ, SMH, IWM, XBI, KRE, ITB, all eleven SPDR sector ETFs (XLK, XLF, XLE, XLV, XLY, XLP, XLI, XLB, XLU, XLRE, XLC), TLT, IEF, HYG, GLD, SLV, IBIT, USO, EFA, EEM and 27 large stocks (AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AVGO, AMD, ORCL, MU, JPM, LNG, ALAB, HEI, plus the leading name in each remaining sector: BRK.B, LLY, JNJ, UNH, V, XOM, WMT, GE, RTX, LIN, NEE, PLD), compared against no-view baselines. Every prediction is kept and scored when it comes due, including misses. MSTR, SCCO, WELL, SO, CVX and COST were retired from the list: no new forecasts, but their open ones still resolve and score.
 
 This is an evaluation project, not a trading signal and not financial advice.
 

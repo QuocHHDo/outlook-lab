@@ -14717,5 +14717,930 @@
       "high": 229.32,
       "level": 0.8
     }
+  },
+  {
+    "id": "2026-12-04_LNG_1w",
+    "symbol": "LNG",
+    "made_at": "2026-12-04",
+    "horizon": "1w",
+    "resolves_on": "2026-12-11",
+    "price_at_prediction": 324.67,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 308.13,
+      "high": 342.75,
+      "level": 0.8,
+      "prob_up": 0.52
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 0.3496,
+      "low": 305.14,
+      "high": 345.45,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Cheniere raised its buyback plan to more than $10B through 2030 and said the remaining Corpus Christi Stage 3 trains are due in 2026 (Feb 2026 results).",
+          "source": "https://gasprocessingnews.com/news/2026/02/cheniere-lifts-buyback-plan-to-10-b-as-profit-surges-on-strong-lng-demand/"
+        },
+        {
+          "text": "Wall Street leans positive: 21 Buy, 3 Hold, 1 Sell; mean target $346.84 against a $324.67 price.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Stock is up about 10% from its Nov 20 close of $294.84 and sits just under its 52-week high of $330.73 (Oct 30); no earnings date falls inside the 1w or 1m window.",
+          "source": null,
+          "note": "Robinhood price history and fundamentals, 2026-12-04"
+        }
+      ],
+      "bear": [
+        {
+          "text": "2026 adjusted core profit guidance of $6.75B to $7.25B was below the $7.27B consensus when it was issued.",
+          "source": "https://gasprocessingnews.com/news/2026/02/cheniere-lifts-buyback-plan-to-10-b-as-profit-surges-on-strong-lng-demand/"
+        },
+        {
+          "text": "Earnings track global gas prices and new export capacity coming online; a supply glut or a demand slowdown would cut spreads. No sourced current bear item gathered.",
+          "source": null,
+          "kind": "model_expectation"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 0.3496,
+      "low": 305.14,
+      "high": 345.45,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_LNG_1m",
+    "symbol": "LNG",
+    "made_at": "2026-12-04",
+    "horizon": "1m",
+    "resolves_on": "2027-01-04",
+    "price_at_prediction": 324.67,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 290.4,
+      "high": 366.07,
+      "level": 0.8,
+      "prob_up": 0.53
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 0.3496,
+      "low": 284.93,
+      "high": 369.95,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Cheniere raised its buyback plan to more than $10B through 2030 and said the remaining Corpus Christi Stage 3 trains are due in 2026 (Feb 2026 results).",
+          "source": "https://gasprocessingnews.com/news/2026/02/cheniere-lifts-buyback-plan-to-10-b-as-profit-surges-on-strong-lng-demand/"
+        },
+        {
+          "text": "Wall Street leans positive: 21 Buy, 3 Hold, 1 Sell; mean target $346.84 against a $324.67 price.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Stock is up about 10% from its Nov 20 close of $294.84 and sits just under its 52-week high of $330.73 (Oct 30); no earnings date falls inside the 1w or 1m window.",
+          "source": null,
+          "note": "Robinhood price history and fundamentals, 2026-12-04"
+        }
+      ],
+      "bear": [
+        {
+          "text": "2026 adjusted core profit guidance of $6.75B to $7.25B was below the $7.27B consensus when it was issued.",
+          "source": "https://gasprocessingnews.com/news/2026/02/cheniere-lifts-buyback-plan-to-10-b-as-profit-surges-on-strong-lng-demand/"
+        },
+        {
+          "text": "Earnings track global gas prices and new export capacity coming online; a supply glut or a demand slowdown would cut spreads. No sourced current bear item gathered.",
+          "source": null,
+          "kind": "model_expectation"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 0.3496,
+      "low": 284.93,
+      "high": 369.95,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_LNG_6m",
+    "symbol": "LNG",
+    "made_at": "2026-12-04",
+    "horizon": "6m",
+    "resolves_on": "2027-06-04",
+    "price_at_prediction": 324.67,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 251.44,
+      "high": 440.66,
+      "level": 0.8,
+      "prob_up": 0.55
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 0.3496,
+      "low": 236.62,
+      "high": 445.49,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Cheniere raised its buyback plan to more than $10B through 2030 and said the remaining Corpus Christi Stage 3 trains are due in 2026 (Feb 2026 results).",
+          "source": "https://gasprocessingnews.com/news/2026/02/cheniere-lifts-buyback-plan-to-10-b-as-profit-surges-on-strong-lng-demand/"
+        },
+        {
+          "text": "Wall Street leans positive: 21 Buy, 3 Hold, 1 Sell; mean target $346.84 against a $324.67 price.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Stock is up about 10% from its Nov 20 close of $294.84 and sits just under its 52-week high of $330.73 (Oct 30); no earnings date falls inside the 1w or 1m window.",
+          "source": null,
+          "note": "Robinhood price history and fundamentals, 2026-12-04"
+        }
+      ],
+      "bear": [
+        {
+          "text": "2026 adjusted core profit guidance of $6.75B to $7.25B was below the $7.27B consensus when it was issued.",
+          "source": "https://gasprocessingnews.com/news/2026/02/cheniere-lifts-buyback-plan-to-10-b-as-profit-surges-on-strong-lng-demand/"
+        },
+        {
+          "text": "Earnings track global gas prices and new export capacity coming online; a supply glut or a demand slowdown would cut spreads. No sourced current bear item gathered.",
+          "source": null,
+          "kind": "model_expectation"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 0.3496,
+      "low": 236.62,
+      "high": 445.49,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_LNG_1y",
+    "symbol": "LNG",
+    "made_at": "2026-12-04",
+    "horizon": "1y",
+    "resolves_on": "2027-12-03",
+    "price_at_prediction": 324.67,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 232.46,
+      "high": 501.0,
+      "level": 0.8,
+      "prob_up": 0.57
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 0.3496,
+      "low": 207.55,
+      "high": 507.87,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Cheniere raised its buyback plan to more than $10B through 2030 and said the remaining Corpus Christi Stage 3 trains are due in 2026 (Feb 2026 results).",
+          "source": "https://gasprocessingnews.com/news/2026/02/cheniere-lifts-buyback-plan-to-10-b-as-profit-surges-on-strong-lng-demand/"
+        },
+        {
+          "text": "Wall Street leans positive: 21 Buy, 3 Hold, 1 Sell; mean target $346.84 against a $324.67 price.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Stock is up about 10% from its Nov 20 close of $294.84 and sits just under its 52-week high of $330.73 (Oct 30); no earnings date falls inside the 1w or 1m window.",
+          "source": null,
+          "note": "Robinhood price history and fundamentals, 2026-12-04"
+        }
+      ],
+      "bear": [
+        {
+          "text": "2026 adjusted core profit guidance of $6.75B to $7.25B was below the $7.27B consensus when it was issued.",
+          "source": "https://gasprocessingnews.com/news/2026/02/cheniere-lifts-buyback-plan-to-10-b-as-profit-surges-on-strong-lng-demand/"
+        },
+        {
+          "text": "Earnings track global gas prices and new export capacity coming online; a supply glut or a demand slowdown would cut spreads. No sourced current bear item gathered.",
+          "source": null,
+          "kind": "model_expectation"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 0.3496,
+      "low": 207.55,
+      "high": 507.87,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_LNG_5y",
+    "symbol": "LNG",
+    "made_at": "2026-12-04",
+    "horizon": "5y",
+    "resolves_on": "2031-12-04",
+    "price_at_prediction": 324.67,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 186.86,
+      "high": 930.33,
+      "level": 0.8,
+      "prob_up": 0.62
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 0.3496,
+      "low": 119.19,
+      "high": 884.4,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Cheniere raised its buyback plan to more than $10B through 2030 and said the remaining Corpus Christi Stage 3 trains are due in 2026 (Feb 2026 results).",
+          "source": "https://gasprocessingnews.com/news/2026/02/cheniere-lifts-buyback-plan-to-10-b-as-profit-surges-on-strong-lng-demand/"
+        },
+        {
+          "text": "Wall Street leans positive: 21 Buy, 3 Hold, 1 Sell; mean target $346.84 against a $324.67 price.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Stock is up about 10% from its Nov 20 close of $294.84 and sits just under its 52-week high of $330.73 (Oct 30); no earnings date falls inside the 1w or 1m window.",
+          "source": null,
+          "note": "Robinhood price history and fundamentals, 2026-12-04"
+        }
+      ],
+      "bear": [
+        {
+          "text": "2026 adjusted core profit guidance of $6.75B to $7.25B was below the $7.27B consensus when it was issued.",
+          "source": "https://gasprocessingnews.com/news/2026/02/cheniere-lifts-buyback-plan-to-10-b-as-profit-surges-on-strong-lng-demand/"
+        },
+        {
+          "text": "Earnings track global gas prices and new export capacity coming online; a supply glut or a demand slowdown would cut spreads. No sourced current bear item gathered.",
+          "source": null,
+          "kind": "model_expectation"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 0.3496,
+      "low": 119.19,
+      "high": 884.4,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_ALAB_1w",
+    "symbol": "ALAB",
+    "made_at": "2026-12-04",
+    "horizon": "1w",
+    "resolves_on": "2026-12-11",
+    "price_at_prediction": 201.35,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 170.11,
+      "high": 238.33,
+      "level": 0.8,
+      "prob_up": 0.5
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 1.1961,
+      "low": 162.84,
+      "high": 248.97,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Revenue rose 153.7% year over year in the September quarter, and on the Nov 3 call the company said its largest cloud customers reported strong AI revenue growth.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        },
+        {
+          "text": "Analysts: 19 Buy, 8 Hold, 0 Sell; mean target $341.18 against a $201.35 price.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Next earnings (December quarter) are due in February 2027, outside the 1w and 1m windows. The stock moved +23.2% on Nov 23 and -13.9% on Nov 24 with no company news.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        }
+      ],
+      "bear": [
+        {
+          "text": "Chip stocks sold off on Nov 24 (30 of 32 peers worth $2B or more fell, median -8.9%) after a trade blacklist hit an Nvidia customer; ALAB fell 13.9% and trades at 21.4x trailing sales, far below its $483.02 June 30 high.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        },
+        {
+          "text": "ALAB fell about 7.4% on Dec 4 to $201.35 from a $217.50 close; no cause was found in the sources gathered.",
+          "source": null,
+          "note": "Robinhood quote, 2026-12-04; cause not identified"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. ALAB is extremely volatile (60-day realized vol above 100%), so the ranges are very wide.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 1.1961,
+      "low": 162.84,
+      "high": 248.97,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_ALAB_1m",
+    "symbol": "ALAB",
+    "made_at": "2026-12-04",
+    "horizon": "1m",
+    "resolves_on": "2027-01-04",
+    "price_at_prediction": 201.35,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 141.21,
+      "high": 287.11,
+      "level": 0.8,
+      "prob_up": 0.51
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 1.1961,
+      "low": 128.81,
+      "high": 314.75,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Revenue rose 153.7% year over year in the September quarter, and on the Nov 3 call the company said its largest cloud customers reported strong AI revenue growth.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        },
+        {
+          "text": "Analysts: 19 Buy, 8 Hold, 0 Sell; mean target $341.18 against a $201.35 price.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Next earnings (December quarter) are due in February 2027, outside the 1w and 1m windows. The stock moved +23.2% on Nov 23 and -13.9% on Nov 24 with no company news.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        }
+      ],
+      "bear": [
+        {
+          "text": "Chip stocks sold off on Nov 24 (30 of 32 peers worth $2B or more fell, median -8.9%) after a trade blacklist hit an Nvidia customer; ALAB fell 13.9% and trades at 21.4x trailing sales, far below its $483.02 June 30 high.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        },
+        {
+          "text": "ALAB fell about 7.4% on Dec 4 to $201.35 from a $217.50 close; no cause was found in the sources gathered.",
+          "source": null,
+          "note": "Robinhood quote, 2026-12-04; cause not identified"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. ALAB is extremely volatile (60-day realized vol above 100%), so the ranges are very wide.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 1.1961,
+      "low": 128.81,
+      "high": 314.75,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_ALAB_6m",
+    "symbol": "ALAB",
+    "made_at": "2026-12-04",
+    "horizon": "6m",
+    "resolves_on": "2027-06-04",
+    "price_at_prediction": 201.35,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 99.4,
+      "high": 407.85,
+      "level": 0.8,
+      "prob_up": 0.52
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 1.1961,
+      "low": 68.21,
+      "high": 594.34,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Revenue rose 153.7% year over year in the September quarter, and on the Nov 3 call the company said its largest cloud customers reported strong AI revenue growth.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        },
+        {
+          "text": "Analysts: 19 Buy, 8 Hold, 0 Sell; mean target $341.18 against a $201.35 price.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Next earnings (December quarter) are due in February 2027, outside the 1w and 1m windows. The stock moved +23.2% on Nov 23 and -13.9% on Nov 24 with no company news.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        }
+      ],
+      "bear": [
+        {
+          "text": "Chip stocks sold off on Nov 24 (30 of 32 peers worth $2B or more fell, median -8.9%) after a trade blacklist hit an Nvidia customer; ALAB fell 13.9% and trades at 21.4x trailing sales, far below its $483.02 June 30 high.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        },
+        {
+          "text": "ALAB fell about 7.4% on Dec 4 to $201.35 from a $217.50 close; no cause was found in the sources gathered.",
+          "source": null,
+          "note": "Robinhood quote, 2026-12-04; cause not identified"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. ALAB is extremely volatile (60-day realized vol above 100%), so the ranges are very wide.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 1.1961,
+      "low": 68.21,
+      "high": 594.34,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_ALAB_1y",
+    "symbol": "ALAB",
+    "made_at": "2026-12-04",
+    "horizon": "1y",
+    "resolves_on": "2027-12-03",
+    "price_at_prediction": 201.35,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 84.33,
+      "high": 480.73,
+      "level": 0.8,
+      "prob_up": 0.54
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 1.1961,
+      "low": 43.57,
+      "high": 930.58,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Revenue rose 153.7% year over year in the September quarter, and on the Nov 3 call the company said its largest cloud customers reported strong AI revenue growth.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        },
+        {
+          "text": "Analysts: 19 Buy, 8 Hold, 0 Sell; mean target $341.18 against a $201.35 price.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Next earnings (December quarter) are due in February 2027, outside the 1w and 1m windows. The stock moved +23.2% on Nov 23 and -13.9% on Nov 24 with no company news.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        }
+      ],
+      "bear": [
+        {
+          "text": "Chip stocks sold off on Nov 24 (30 of 32 peers worth $2B or more fell, median -8.9%) after a trade blacklist hit an Nvidia customer; ALAB fell 13.9% and trades at 21.4x trailing sales, far below its $483.02 June 30 high.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        },
+        {
+          "text": "ALAB fell about 7.4% on Dec 4 to $201.35 from a $217.50 close; no cause was found in the sources gathered.",
+          "source": null,
+          "note": "Robinhood quote, 2026-12-04; cause not identified"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. ALAB is extremely volatile (60-day realized vol above 100%), so the ranges are very wide.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 1.1961,
+      "low": 43.57,
+      "high": 930.58,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_ALAB_5y",
+    "symbol": "ALAB",
+    "made_at": "2026-12-04",
+    "horizon": "5y",
+    "resolves_on": "2031-12-04",
+    "price_at_prediction": 201.35,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 41.62,
+      "high": 974.16,
+      "level": 0.8,
+      "prob_up": 0.58
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 1.1961,
+      "low": 6.53,
+      "high": 6207.86,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Revenue rose 153.7% year over year in the September quarter, and on the Nov 3 call the company said its largest cloud customers reported strong AI revenue growth.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        },
+        {
+          "text": "Analysts: 19 Buy, 8 Hold, 0 Sell; mean target $341.18 against a $201.35 price.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Next earnings (December quarter) are due in February 2027, outside the 1w and 1m windows. The stock moved +23.2% on Nov 23 and -13.9% on Nov 24 with no company news.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        }
+      ],
+      "bear": [
+        {
+          "text": "Chip stocks sold off on Nov 24 (30 of 32 peers worth $2B or more fell, median -8.9%) after a trade blacklist hit an Nvidia customer; ALAB fell 13.9% and trades at 21.4x trailing sales, far below its $483.02 June 30 high.",
+          "source": "https://www.trefis.com/articles/628968/what-pulled-astera-labs-stock-down/2026-11-25"
+        },
+        {
+          "text": "ALAB fell about 7.4% on Dec 4 to $201.35 from a $217.50 close; no cause was found in the sources gathered.",
+          "source": null,
+          "note": "Robinhood quote, 2026-12-04; cause not identified"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. ALAB is extremely volatile (60-day realized vol above 100%), so the ranges are very wide.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 1.1961,
+      "low": 6.53,
+      "high": 6207.86,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_HEI_1w",
+    "symbol": "HEI",
+    "made_at": "2026-12-04",
+    "horizon": "1w",
+    "resolves_on": "2026-12-11",
+    "price_at_prediction": 366.42,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 348.51,
+      "high": 386.29,
+      "level": 0.8,
+      "prob_up": 0.52
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 0.3015,
+      "low": 347.33,
+      "high": 386.56,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Fiscal Q3 2026: EPS $1.67 vs $1.51 expected, sales $1.41B (+23.1%), record net income $235.4M, and Electronic Technologies organic sales up 18%.",
+          "source": "https://nasdaq.com/articles/why-heico-hei-down-103-last-earnings-report"
+        },
+        {
+          "text": "Momentum: stock is up about 13.5% from its Nov 20 close of $322.80 and near its 52-week high of $376.86.",
+          "source": null,
+          "note": "Robinhood price history and fundamentals, 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Fiscal Q4 earnings are due Dec 15 after the close (consensus EPS $1.64, confirmed date), inside the 1m window and after the 1w window.",
+          "source": null,
+          "note": "Robinhood earnings calendar, 2026-12-04"
+        }
+      ],
+      "bear": [
+        {
+          "text": "After the September report the stock fell about 10.3% in the following month despite a beat; at 61x earnings the stock is priced for steady beats. Long-term debt rose to $2.54B from $2.16B.",
+          "source": "https://nasdaq.com/articles/why-heico-hei-down-103-last-earnings-report"
+        },
+        {
+          "text": "Mean analyst target $396.65 is only about 8% above the price, with 16 Buy, 11 Hold, 1 Sell.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. The 1m window includes the Dec 15 earnings report.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 0.3015,
+      "low": 347.33,
+      "high": 386.56,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_HEI_1m",
+    "symbol": "HEI",
+    "made_at": "2026-12-04",
+    "horizon": "1m",
+    "resolves_on": "2027-01-04",
+    "price_at_prediction": 366.42,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 324.93,
+      "high": 418.15,
+      "level": 0.8,
+      "prob_up": 0.54
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 0.3015,
+      "low": 327.4,
+      "high": 410.09,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Fiscal Q3 2026: EPS $1.67 vs $1.51 expected, sales $1.41B (+23.1%), record net income $235.4M, and Electronic Technologies organic sales up 18%.",
+          "source": "https://nasdaq.com/articles/why-heico-hei-down-103-last-earnings-report"
+        },
+        {
+          "text": "Momentum: stock is up about 13.5% from its Nov 20 close of $322.80 and near its 52-week high of $376.86.",
+          "source": null,
+          "note": "Robinhood price history and fundamentals, 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Fiscal Q4 earnings are due Dec 15 after the close (consensus EPS $1.64, confirmed date), inside the 1m window and after the 1w window.",
+          "source": null,
+          "note": "Robinhood earnings calendar, 2026-12-04"
+        }
+      ],
+      "bear": [
+        {
+          "text": "After the September report the stock fell about 10.3% in the following month despite a beat; at 61x earnings the stock is priced for steady beats. Long-term debt rose to $2.54B from $2.16B.",
+          "source": "https://nasdaq.com/articles/why-heico-hei-down-103-last-earnings-report"
+        },
+        {
+          "text": "Mean analyst target $396.65 is only about 8% above the price, with 16 Buy, 11 Hold, 1 Sell.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. The 1m window includes the Dec 15 earnings report.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 0.3015,
+      "low": 327.4,
+      "high": 410.09,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_HEI_6m",
+    "symbol": "HEI",
+    "made_at": "2026-12-04",
+    "horizon": "6m",
+    "resolves_on": "2027-06-04",
+    "price_at_prediction": 366.42,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 294.51,
+      "high": 488.86,
+      "level": 0.8,
+      "prob_up": 0.56
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 0.3015,
+      "low": 278.92,
+      "high": 481.36,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Fiscal Q3 2026: EPS $1.67 vs $1.51 expected, sales $1.41B (+23.1%), record net income $235.4M, and Electronic Technologies organic sales up 18%.",
+          "source": "https://nasdaq.com/articles/why-heico-hei-down-103-last-earnings-report"
+        },
+        {
+          "text": "Momentum: stock is up about 13.5% from its Nov 20 close of $322.80 and near its 52-week high of $376.86.",
+          "source": null,
+          "note": "Robinhood price history and fundamentals, 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Fiscal Q4 earnings are due Dec 15 after the close (consensus EPS $1.64, confirmed date), inside the 1m window and after the 1w window.",
+          "source": null,
+          "note": "Robinhood earnings calendar, 2026-12-04"
+        }
+      ],
+      "bear": [
+        {
+          "text": "After the September report the stock fell about 10.3% in the following month despite a beat; at 61x earnings the stock is priced for steady beats. Long-term debt rose to $2.54B from $2.16B.",
+          "source": "https://nasdaq.com/articles/why-heico-hei-down-103-last-earnings-report"
+        },
+        {
+          "text": "Mean analyst target $396.65 is only about 8% above the price, with 16 Buy, 11 Hold, 1 Sell.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. The 1m window includes the Dec 15 earnings report.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 0.3015,
+      "low": 278.92,
+      "high": 481.36,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_HEI_1y",
+    "symbol": "HEI",
+    "made_at": "2026-12-04",
+    "horizon": "1y",
+    "resolves_on": "2027-12-03",
+    "price_at_prediction": 366.42,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 278.12,
+      "high": 555.09,
+      "level": 0.8,
+      "prob_up": 0.58
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 0.3015,
+      "low": 249.12,
+      "high": 538.96,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Fiscal Q3 2026: EPS $1.67 vs $1.51 expected, sales $1.41B (+23.1%), record net income $235.4M, and Electronic Technologies organic sales up 18%.",
+          "source": "https://nasdaq.com/articles/why-heico-hei-down-103-last-earnings-report"
+        },
+        {
+          "text": "Momentum: stock is up about 13.5% from its Nov 20 close of $322.80 and near its 52-week high of $376.86.",
+          "source": null,
+          "note": "Robinhood price history and fundamentals, 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Fiscal Q4 earnings are due Dec 15 after the close (consensus EPS $1.64, confirmed date), inside the 1m window and after the 1w window.",
+          "source": null,
+          "note": "Robinhood earnings calendar, 2026-12-04"
+        }
+      ],
+      "bear": [
+        {
+          "text": "After the September report the stock fell about 10.3% in the following month despite a beat; at 61x earnings the stock is priced for steady beats. Long-term debt rose to $2.54B from $2.16B.",
+          "source": "https://nasdaq.com/articles/why-heico-hei-down-103-last-earnings-report"
+        },
+        {
+          "text": "Mean analyst target $396.65 is only about 8% above the price, with 16 Buy, 11 Hold, 1 Sell.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. The 1m window includes the Dec 15 earnings report.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 0.3015,
+      "low": 249.12,
+      "high": 538.96,
+      "level": 0.8
+    }
+  },
+  {
+    "id": "2026-12-04_HEI_5y",
+    "symbol": "HEI",
+    "made_at": "2026-12-04",
+    "horizon": "5y",
+    "resolves_on": "2031-12-04",
+    "price_at_prediction": 366.42,
+    "price_time": "2026-12-04T21:00:00Z",
+    "ai": {
+      "low": 254.01,
+      "high": 1064.84,
+      "level": 0.8,
+      "prob_up": 0.63
+    },
+    "baseline": {
+      "method": "hist_vol",
+      "vol": 0.3015,
+      "low": 154.4,
+      "high": 869.58,
+      "level": 0.8
+    },
+    "catalysts": {
+      "bull": [
+        {
+          "text": "Fiscal Q3 2026: EPS $1.67 vs $1.51 expected, sales $1.41B (+23.1%), record net income $235.4M, and Electronic Technologies organic sales up 18%.",
+          "source": "https://nasdaq.com/articles/why-heico-hei-down-103-last-earnings-report"
+        },
+        {
+          "text": "Momentum: stock is up about 13.5% from its Nov 20 close of $322.80 and near its 52-week high of $376.86.",
+          "source": null,
+          "note": "Robinhood price history and fundamentals, 2026-12-04"
+        }
+      ],
+      "base": [
+        {
+          "text": "Fiscal Q4 earnings are due Dec 15 after the close (consensus EPS $1.64, confirmed date), inside the 1m window and after the 1w window.",
+          "source": null,
+          "note": "Robinhood earnings calendar, 2026-12-04"
+        }
+      ],
+      "bear": [
+        {
+          "text": "After the September report the stock fell about 10.3% in the following month despite a beat; at 61x earnings the stock is priced for steady beats. Long-term debt rose to $2.54B from $2.16B.",
+          "source": "https://nasdaq.com/articles/why-heico-hei-down-103-last-earnings-report"
+        },
+        {
+          "text": "Mean analyst target $396.65 is only about 8% above the price, with 16 Buy, 11 Hold, 1 Sell.",
+          "source": null,
+          "note": "Robinhood analyst ratings, pulled 2026-12-04"
+        }
+      ]
+    },
+    "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. The 1m window includes the Dec 15 earnings report.",
+    "status": "open",
+    "baseline_realized": {
+      "method": "hist_vol_60d",
+      "vol": 0.3015,
+      "low": 154.4,
+      "high": 869.58,
+      "level": 0.8
+    }
   }
 ]
