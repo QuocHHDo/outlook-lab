@@ -17,6 +17,22 @@
       },
       "as_of": "2026-12-04"
     },
+    "ALAB": {
+      "counts": {
+        "strongBuy": 6,
+        "buy": 12,
+        "hold": 7,
+        "sell": 0,
+        "strongSell": 0
+      },
+      "target": {
+        "mean": 338.87,
+        "median": 325.0,
+        "high": 465.0,
+        "low": 225.0
+      },
+      "as_of": "2026-12-04"
+    },
     "AMD": {
       "counts": {
         "strongBuy": 6,
@@ -113,6 +129,22 @@
       },
       "as_of": "2026-12-04"
     },
+    "HEI": {
+      "counts": {
+        "strongBuy": 3,
+        "buy": 11,
+        "hold": 9,
+        "sell": 0,
+        "strongSell": 1
+      },
+      "target": {
+        "mean": 390.7,
+        "median": 402.5,
+        "high": 491.0,
+        "low": 294.0
+      },
+      "as_of": "2026-12-04"
+    },
     "JNJ": {
       "counts": {
         "strongBuy": 5,
@@ -174,6 +206,22 @@
         "median": 1573.0,
         "high": 1720.0,
         "low": 940.0
+      },
+      "as_of": "2026-12-04"
+    },
+    "LNG": {
+      "counts": {
+        "strongBuy": 5,
+        "buy": 14,
+        "hold": 2,
+        "sell": 0,
+        "strongSell": 1
+      },
+      "target": {
+        "mean": 340.8,
+        "median": 347.0,
+        "high": 377.0,
+        "low": 275.0
       },
       "as_of": "2026-12-04"
     },

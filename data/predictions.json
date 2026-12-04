@@ -60,7 +60,7 @@
       ]
     },
     "notes": "Made intraday (about 12:35 PM CT), not at a close. The AI range was written before computing the baseline, but a similar baseline had been seen earlier in the same session, so the comparison is not fully blind.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.2683,
@@ -74,6 +74,35 @@
       "low": 685.7,
       "high": 743.33,
       "level": 0.8
+    },
+    "result": {
+      "close": 728.08,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.092446,
+        "width_pct": 9.245,
+        "brier_up": 0.2304
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.108036,
+        "width_pct": 10.804,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.108092,
+        "width_pct": 10.809,
+        "prob_up": 0.5056,
+        "brier_up": 0.244413
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.080722,
+        "width_pct": 8.072,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -226,7 +255,7 @@
       ]
     },
     "notes": "Made intraday (about 1:12 PM CT), not at a close. Prices and implied vol are from Robinhood read-only quotes (IV is the average of the at-the-money call and put at the nearest strike). I ran the baseline calculator before writing the AI range, so this prediction is NOT blind to the baseline. Catalyst items without a link come from Robinhood's earnings calendar or are the model's own reasoning. The 1-week implied vol includes the Dec 4 jobs report.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.3968,
@@ -240,6 +269,35 @@
       "low": 595.64,
       "high": 675.13,
       "level": 0.8
+    },
+    "result": {
+      "close": 654.41,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.135617,
+        "width_pct": 13.562,
+        "brier_up": 0.2304
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.15987,
+        "width_pct": 15.987,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.159807,
+        "width_pct": 15.981,
+        "prob_up": 0.4971,
+        "brier_up": 0.252958
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.125351,
+        "width_pct": 12.535,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -400,7 +458,7 @@
       ]
     },
     "notes": "Made intraday (about 1:12 PM CT), not at a close. Prices and implied vol are from Robinhood read-only quotes (IV is the average of the at-the-money call and put at the nearest strike). I ran the baseline calculator before writing the AI range, so this prediction is NOT blind to the baseline. Catalyst items without a link come from Robinhood's earnings calendar or are the model's own reasoning.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.7515,
@@ -414,6 +472,35 @@
       "low": 371.85,
       "high": 475.9,
       "level": 0.8
+    },
+    "result": {
+      "close": 440.79,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.254356,
+        "width_pct": 25.436,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.303611,
+        "width_pct": 30.361,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.301947,
+        "width_pct": 30.195,
+        "prob_up": 0.4814,
+        "brier_up": 0.268898
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.247344,
+        "width_pct": 24.734,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -1268,7 +1355,7 @@
       ]
     },
     "notes": "Made intraday (about 2:00 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the strike nearest the price on the 2026-12-04 expiry.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.2425,
@@ -1282,6 +1369,35 @@
       "low": 257.77,
       "high": 280.41,
       "level": 0.8
+    },
+    "result": {
+      "close": 275.83,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.07811,
+        "width_pct": 7.811,
+        "brier_up": 0.2304
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.097638,
+        "width_pct": 9.764,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.097712,
+        "width_pct": 9.771,
+        "prob_up": 0.508,
+        "brier_up": 0.242095
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.084211,
+        "width_pct": 8.421,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -1665,7 +1781,7 @@
       ]
     },
     "notes": "Made intraday (about 2:00 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the strike nearest the price on the 2026-12-04 expiry.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.2051,
@@ -1679,6 +1795,35 @@
       "low": 54.53,
       "high": 58.6,
       "level": 0.8
+    },
+    "result": {
+      "close": 56.44,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.065452,
+        "width_pct": 6.545,
+        "brier_up": 0.2809
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.082611,
+        "width_pct": 8.261,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.082611,
+        "width_pct": 8.261,
+        "prob_up": 0.5125,
+        "brier_up": 0.262609
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.071997,
+        "width_pct": 7.2,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -2065,7 +2210,7 @@
       ]
     },
     "notes": "Made intraday (about 2:00 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the strike nearest the price on the 2026-12-04 expiry.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.2775,
@@ -2079,6 +2224,35 @@
       "low": 58.02,
       "high": 64.24,
       "level": 0.8
+    },
+    "result": {
+      "close": 62.9,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.095004,
+        "width_pct": 9.5,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.111876,
+        "width_pct": 11.188,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.111876,
+        "width_pct": 11.188,
+        "prob_up": 0.5044,
+        "brier_up": 0.245584
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.101884,
+        "width_pct": 10.188,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -2463,7 +2637,7 @@
       ]
     },
     "notes": "Made intraday (about 2:00 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the strike nearest the price on the 2026-12-04 expiry. Bull and bear sourcing is thin for XLV.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.236,
@@ -2477,6 +2651,35 @@
       "low": 176.86,
       "high": 191.27,
       "level": 0.8
+    },
+    "result": {
+      "close": 185.36,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.081557,
+        "width_pct": 8.156,
+        "brier_up": 0.2401
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.095041,
+        "width_pct": 9.504,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.095096,
+        "width_pct": 9.51,
+        "prob_up": 0.5086,
+        "brier_up": 0.241452
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.078349,
+        "width_pct": 7.835,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -2864,7 +3067,7 @@
       ]
     },
     "notes": "Made intraday (about 2:00 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the strike nearest the price on the 2026-12-04 expiry.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.1121,
@@ -2878,6 +3081,35 @@
       "low": 80.59,
       "high": 84.27,
       "level": 0.8
+    },
+    "result": {
+      "close": 80.51,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "missed_below",
+        "interval_score": 0.083728,
+        "width_pct": 3.64,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "missed_below",
+        "interval_score": 0.052421,
+        "width_pct": 4.514,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "missed_below",
+        "interval_score": 0.065769,
+        "width_pct": 4.514,
+        "prob_up": 0.53,
+        "brier_up": 0.280864
+      },
+      "baseline_realized": {
+        "result": "missed_below",
+        "interval_score": 0.054362,
+        "width_pct": 4.465,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -3261,7 +3493,7 @@
       ]
     },
     "notes": "Made intraday (about 2:00 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the strike nearest the price on the 2026-12-04 expiry.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.3553,
@@ -3275,6 +3507,35 @@
       "low": 308.81,
       "high": 342.43,
       "level": 0.8
+    },
+    "result": {
+      "close": 346.91,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "missed_above",
+        "interval_score": 0.178665,
+        "width_pct": 11.993,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.143116,
+        "width_pct": 14.312,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.143116,
+        "width_pct": 14.312,
+        "prob_up": 0.4995,
+        "brier_up": 0.250475
+      },
+      "baseline_realized": {
+        "result": "missed_above",
+        "interval_score": 0.241151,
+        "width_pct": 10.339,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -3657,7 +3918,7 @@
       ]
     },
     "notes": "Made intraday (about 2:25 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the 155 strike (nearest the price) on the 2026-12-04 expiry. XLK implied vol is unusually high after a 17% one-month drop, so the baseline is wide.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.4751,
@@ -3671,6 +3932,35 @@
       "low": 143.34,
       "high": 168.06,
       "level": 0.8
+    },
+    "result": {
+      "close": 160.76,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.161072,
+        "width_pct": 16.107,
+        "brier_up": 0.2304
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.191483,
+        "width_pct": 19.148,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.191289,
+        "width_pct": 19.129,
+        "prob_up": 0.493,
+        "brier_up": 0.257089
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.159268,
+        "width_pct": 15.927,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -4058,7 +4348,7 @@
       ]
     },
     "notes": "Made intraday (about 2:25 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the 118 strike (nearest the price) on the 2026-12-04 expiry.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.2973,
@@ -4072,6 +4362,35 @@
       "low": 112.46,
       "high": 123.31,
       "level": 0.8
+    },
+    "result": {
+      "close": 119.95,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.110394,
+        "width_pct": 11.039,
+        "brier_up": 0.2401
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.119735,
+        "width_pct": 11.974,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.11982,
+        "width_pct": 11.982,
+        "prob_up": 0.5032,
+        "brier_up": 0.246824
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.092137,
+        "width_pct": 9.214,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -4457,7 +4776,7 @@
       ]
     },
     "notes": "Made intraday (about 2:25 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the 92 strike (nearest the price) on the 2026-12-04 expiry.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.2101,
@@ -4471,6 +4790,35 @@
       "low": 89.08,
       "high": 95.77,
       "level": 0.8
+    },
+    "result": {
+      "close": 92.62,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.07579,
+        "width_pct": 7.579,
+        "brier_up": 0.2601
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.08456,
+        "width_pct": 8.456,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.084669,
+        "width_pct": 8.467,
+        "prob_up": 0.5114,
+        "brier_up": 0.238701
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.072434,
+        "width_pct": 7.243,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -4862,7 +5210,7 @@
       ]
     },
     "notes": "Made intraday (about 2:25 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the 163 strike (nearest the price) on the 2026-12-04 expiry.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.2703,
@@ -4876,6 +5224,35 @@
       "low": 156.23,
       "high": 169.93,
       "level": 0.8
+    },
+    "result": {
+      "close": 170.65,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.102492,
+        "width_pct": 10.249,
+        "brier_up": 0.2401
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.108813,
+        "width_pct": 10.881,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.108936,
+        "width_pct": 10.894,
+        "prob_up": 0.5054,
+        "brier_up": 0.244632
+      },
+      "baseline_realized": {
+        "result": "missed_above",
+        "interval_score": 0.128268,
+        "width_pct": 8.408,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -5260,7 +5637,7 @@
       ]
     },
     "notes": "Made intraday (about 2:25 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the 51 strike (nearest the price) on the 2026-12-04 expiry.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.2543,
@@ -5274,6 +5651,35 @@
       "low": 49.37,
       "high": 53.34,
       "level": 0.8
+    },
+    "result": {
+      "close": 52.59,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.095479,
+        "width_pct": 9.548,
+        "brier_up": 0.2401
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.102299,
+        "width_pct": 10.23,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.102494,
+        "width_pct": 10.249,
+        "prob_up": 0.5064,
+        "brier_up": 0.24368
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.077358,
+        "width_pct": 7.736,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -5661,7 +6067,7 @@
       ]
     },
     "notes": "Made intraday (about 2:25 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the 44 strike (nearest the price) on the 2026-12-04 expiry.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.1806,
@@ -5675,6 +6081,35 @@
       "low": 42.32,
       "high": 45.06,
       "level": 0.8
+    },
+    "result": {
+      "close": 44.41,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.068697,
+        "width_pct": 6.87,
+        "brier_up": 0.2401
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.07259,
+        "width_pct": 7.259,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.072819,
+        "width_pct": 7.282,
+        "prob_up": 0.5164,
+        "brier_up": 0.233831
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.062743,
+        "width_pct": 6.274,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -6058,7 +6493,7 @@
       ]
     },
     "notes": "Made intraday (about 2:25 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the 44 strike (nearest the price) on the 2026-12-18 expiry; XLRE lists only four expiries (Dec 18, Jan 15, Feb 19, May 21), so the Dec 18 expiry (23 days out) stands in for the 1-week and 1-month horizons and the May 21 expiry for 6 months, 1 year and 5 years. The baseline is zero-drift, a weak yardstick over long horizons.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.1756,
@@ -6072,6 +6507,35 @@
       "low": 42.54,
       "high": 45.41,
       "level": 0.8
+    },
+    "result": {
+      "close": 44.36,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.068259,
+        "width_pct": 6.826,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.070762,
+        "width_pct": 7.076,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.070762,
+        "width_pct": 7.076,
+        "prob_up": 0.5156,
+        "brier_up": 0.23461
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.065301,
+        "width_pct": 6.53,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -6456,7 +6920,7 @@
       ]
     },
     "notes": "Made intraday (about 2:25 PM CT), not at a close. The AI range was written AFTER seeing the baseline, so the comparison is not blind. IV is the average of the call and put at the 105 strike (nearest the price) on the 2026-12-04 expiry.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.3599,
@@ -6470,6 +6934,35 @@
       "low": 100.65,
       "high": 110.17,
       "level": 0.8
+    },
+    "result": {
+      "close": 108.03,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.132953,
+        "width_pct": 13.295,
+        "brier_up": 0.2401
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.144919,
+        "width_pct": 14.492,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.145014,
+        "width_pct": 14.501,
+        "prob_up": 0.4992,
+        "brier_up": 0.250769
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.090408,
+        "width_pct": 9.041,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -6850,7 +7343,7 @@
       ]
     },
     "notes": "The AI range and chance of rising were written before any option data was viewed in this session, then copied here unchanged. This is NOT counted as blind because the public lock commit did not upload before the option data was pulled, so git cannot verify the order. Made after the close (last trade 2026-11-25 20:59:59Z). IV is the average of the call and put at the 355 strike (nearest the price) on the 2026-12-04 expiry. The baseline is zero-drift, a weak yardstick over long horizons. Single-stock ranges are driven by company news, so one result says little about skill.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.2558,
@@ -6864,6 +7357,35 @@
       "low": 340.09,
       "high": 371.75,
       "level": 0.8
+    },
+    "result": {
+      "close": 345.87,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.108896,
+        "width_pct": 10.89,
+        "brier_up": 0.2704
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.10299,
+        "width_pct": 10.299,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.103046,
+        "width_pct": 10.305,
+        "prob_up": 0.5067,
+        "brier_up": 0.25671
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.08904,
+        "width_pct": 8.904,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -7214,7 +7736,7 @@
       ]
     },
     "notes": "The AI range and chance of rising were written before any option data was viewed in this session, then copied here unchanged. This is NOT counted as blind because the public lock commit did not upload before the option data was pulled, so git cannot verify the order. Made after the close (last trade 2026-11-25 20:59:59Z). IV is the average of the call and put at the 490 strike (nearest the price) on the 2026-12-04 expiry. The baseline is zero-drift, a weak yardstick over long horizons. Single-stock ranges are driven by company news, so one result says little about skill.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.3843,
@@ -7228,6 +7750,35 @@
       "low": 462.72,
       "high": 518.72,
       "level": 0.8
+    },
+    "result": {
+      "close": 450.0,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "missed_below",
+        "interval_score": 0.41368,
+        "width_pct": 10.894,
+        "brier_up": 0.2704
+      },
+      "baseline": {
+        "result": "missed_below",
+        "interval_score": 0.225445,
+        "width_pct": 15.482,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "missed_below",
+        "interval_score": 0.222138,
+        "width_pct": 15.478,
+        "prob_up": 0.4977,
+        "brier_up": 0.247705
+      },
+      "baseline_realized": {
+        "result": "missed_below",
+        "interval_score": 0.373939,
+        "width_pct": 11.43,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -7575,7 +8126,7 @@
       ]
     },
     "notes": "The AI range and chance of rising were written before any option data was viewed in this session, then copied here unchanged. This is NOT counted as blind because the public lock commit did not upload before the option data was pulled, so git cannot verify the order. Made after the close (last trade 2026-11-25 20:59:59Z). IV is the average of the call and put at the 150 strike (nearest the price) on the 2026-12-04 expiry. The baseline is zero-drift, a weak yardstick over long horizons. Single-stock ranges are driven by company news, so one result says little about skill.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.8845,
@@ -7589,6 +8140,35 @@
       "low": 127.86,
       "high": 174.41,
       "level": 0.8
+    },
+    "result": {
+      "close": 138.81,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.222393,
+        "width_pct": 22.239,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.357865,
+        "width_pct": 35.787,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.354986,
+        "width_pct": 35.499,
+        "prob_up": 0.4765,
+        "brier_up": 0.227046
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.311726,
+        "width_pct": 31.173,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -7940,7 +8520,7 @@
       ]
     },
     "notes": "The AI range and chance of rising were written before any option data was viewed in this session, then copied here unchanged. This is NOT counted as blind because the public lock commit did not upload before the option data was pulled, so git cannot verify the order. Made after the close (last trade 2026-11-25 20:59:59Z). IV is the average of the call and put at the 245 strike (nearest the price) on the 2026-12-04 expiry. The baseline is zero-drift, a weak yardstick over long horizons. Single-stock ranges are driven by company news, so one result says little about skill.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.4373,
@@ -7954,6 +8534,35 @@
       "low": 227.89,
       "high": 262.04,
       "level": 0.8
+    },
+    "result": {
+      "close": 254.52,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.137251,
+        "width_pct": 13.725,
+        "brier_up": 0.2304
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.176249,
+        "width_pct": 17.625,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.176085,
+        "width_pct": 17.609,
+        "prob_up": 0.495,
+        "brier_up": 0.255046
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.139747,
+        "width_pct": 13.975,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -8304,7 +8913,7 @@
       ]
     },
     "notes": "The AI range and chance of rising were written before any option data was viewed in this session, then copied here unchanged. This is NOT counted as blind because the public lock commit did not upload before the option data was pulled, so git cannot verify the order. Made after the close (last trade 2026-11-25 20:59:59Z). IV is the average of the call and put at the 272.5 strike (nearest the price) on the 2026-12-04 expiry. The baseline is zero-drift, a weak yardstick over long horizons. Single-stock ranges are driven by company news, so one result says little about skill.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.4461,
@@ -8318,6 +8927,35 @@
       "low": 251.93,
       "high": 295.9,
       "level": 0.8
+    },
+    "result": {
+      "close": 285.39,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.145369,
+        "width_pct": 14.537,
+        "brier_up": 0.2304
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.17976,
+        "width_pct": 17.976,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.179614,
+        "width_pct": 17.961,
+        "prob_up": 0.4944,
+        "brier_up": 0.255664
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.161045,
+        "width_pct": 16.104,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -8664,7 +9302,7 @@
       ]
     },
     "notes": "The AI range and chance of rising were written before any option data was viewed in this session, then copied here unchanged. This is NOT counted as blind because the public lock commit did not upload before the option data was pulled, so git cannot verify the order. Made after the close (last trade 2026-11-25 20:59:59Z). IV is the average of the call and put at the 610 strike (nearest the price) on the 2026-12-04 expiry. The baseline is zero-drift, a weak yardstick over long horizons. Single-stock ranges are driven by company news, so one result says little about skill.",
-    "status": "open",
+    "status": "resolved",
     "baseline_drift": {
       "method": "implied_vol_drift",
       "iv": 0.5019,
@@ -8678,6 +9316,35 @@
       "low": 553.02,
       "high": 672.83,
       "level": 0.8
+    },
+    "result": {
+      "close": 625.7,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.161527,
+        "width_pct": 16.153,
+        "brier_up": 0.2304
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.202348,
+        "width_pct": 20.235,
+        "brier_up": 0.25
+      },
+      "baseline_drift": {
+        "result": "held",
+        "interval_score": 0.20202,
+        "width_pct": 20.202,
+        "prob_up": 0.4917,
+        "brier_up": 0.258323
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.196413,
+        "width_pct": 19.641,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -9011,13 +9678,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.1726,
       "low": 95.99,
       "high": 102.48,
       "level": 0.8
+    },
+    "result": {
+      "close": 101.56,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.08782,
+        "width_pct": 8.782,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.065437,
+        "width_pct": 6.544,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.065437,
+        "width_pct": 6.544,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -9271,13 +9960,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.3149,
       "low": 53.13,
       "high": 59.87,
       "level": 0.8
+    },
+    "result": {
+      "close": 59.13,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.16117,
+        "width_pct": 16.117,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.119504,
+        "width_pct": 11.95,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.119504,
+        "width_pct": 11.95,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -9531,13 +10242,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.0436,
       "low": 75.89,
       "high": 77.16,
       "level": 0.8
+    },
+    "result": {
+      "close": 76.35,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.018557,
+        "width_pct": 1.856,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.016597,
+        "width_pct": 1.66,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.016597,
+        "width_pct": 1.66,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -9795,13 +10528,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.5259,
       "low": 344.04,
       "high": 420.02,
       "level": 0.8
+    },
+    "result": {
+      "close": 410.65,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.262351,
+        "width_pct": 26.235,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.199874,
+        "width_pct": 19.987,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.199874,
+        "width_pct": 19.987,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -10075,13 +10830,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.5727,
       "low": 269.88,
       "high": 335.39,
       "level": 0.8
+    },
+    "result": {
+      "close": 317.18,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.298112,
+        "width_pct": 29.811,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.217742,
+        "width_pct": 21.774,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.217742,
+        "width_pct": 21.774,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -10350,13 +11127,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.2272,
       "low": 303.38,
       "high": 330.69,
       "level": 0.8
+    },
+    "result": {
+      "close": 317.85,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.114352,
+        "width_pct": 11.435,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.086222,
+        "width_pct": 8.622,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.086222,
+        "width_pct": 8.622,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -10607,13 +11406,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.8694,
       "low": 67.8,
       "high": 94.3,
       "level": 0.8
+    },
+    "result": {
+      "close": 64.4,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "missed_below",
+        "interval_score": 0.722361,
+        "width_pct": 34.217,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "missed_below",
+        "interval_score": 0.756628,
+        "width_pct": 33.142,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "missed_below",
+        "interval_score": 0.756628,
+        "width_pct": 33.142,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -10870,13 +11691,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.1515,
       "low": 562.9,
       "high": 596.22,
       "level": 0.8
+    },
+    "result": {
+      "close": 581.95,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.072464,
+        "width_pct": 7.246,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.057516,
+        "width_pct": 5.752,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.057516,
+        "width_pct": 5.752,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -11126,13 +11969,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.2966,
       "low": 1316.04,
       "high": 1472.81,
       "level": 0.8
+    },
+    "result": {
+      "close": 1423.49,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.140172,
+        "width_pct": 14.017,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.112604,
+        "width_pct": 11.26,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.112604,
+        "width_pct": 11.26,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -11385,13 +12250,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.2507,
       "low": 261.21,
       "high": 287.29,
       "level": 0.8
+    },
+    "result": {
+      "close": 268.29,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.103088,
+        "width_pct": 10.309,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.095203,
+        "width_pct": 9.52,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.095203,
+        "width_pct": 9.52,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -11640,13 +12527,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.2703,
       "low": 150.18,
       "high": 166.4,
       "level": 0.8
+    },
+    "result": {
+      "close": 162.27,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.120825,
+        "width_pct": 12.082,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.102606,
+        "width_pct": 10.261,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.102606,
+        "width_pct": 10.261,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -11895,13 +12804,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.2508,
       "low": 201.15,
       "high": 221.23,
       "level": 0.8
+    },
+    "result": {
+      "close": 212.19,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.112776,
+        "width_pct": 11.278,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.095188,
+        "width_pct": 9.519,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.095188,
+        "width_pct": 9.519,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -12151,13 +13082,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.2276,
       "low": 126.36,
       "high": 137.76,
       "level": 0.8
+    },
+    "result": {
+      "close": 126.76,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.097393,
+        "width_pct": 9.739,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.086403,
+        "width_pct": 8.64,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.086403,
+        "width_pct": 8.64,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -12412,13 +13365,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.1868,
       "low": 1048.97,
       "high": 1126.01,
       "level": 0.8
+    },
+    "result": {
+      "close": 1105.04,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.081321,
+        "width_pct": 8.132,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.070886,
+        "width_pct": 7.089,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.070886,
+        "width_pct": 7.089,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -12675,13 +13650,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.3249,
       "low": 298.03,
       "high": 337.14,
       "level": 0.8
+    },
+    "result": {
+      "close": 336.82,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.160357,
+        "width_pct": 16.036,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.123383,
+        "width_pct": 12.338,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.123383,
+        "width_pct": 12.338,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -12931,13 +13928,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.2409,
       "low": 187.42,
       "high": 205.37,
       "level": 0.8
+    },
+    "result": {
+      "close": 206.26,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.108721,
+        "width_pct": 10.872,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "missed_above",
+        "interval_score": 0.136857,
+        "width_pct": 9.149,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "missed_above",
+        "interval_score": 0.136857,
+        "width_pct": 9.149,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -13191,13 +14210,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.1692,
       "low": 508.03,
       "high": 541.73,
       "level": 0.8
+    },
+    "result": {
+      "close": 528.92,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.080517,
+        "width_pct": 8.052,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.064238,
+        "width_pct": 6.424,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.064238,
+        "width_pct": 6.424,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -13450,13 +14491,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.5107,
       "low": 127.97,
       "high": 155.33,
       "level": 0.8
+    },
+    "result": {
+      "close": 152.71,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.239662,
+        "width_pct": 23.966,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.194056,
+        "width_pct": 19.406,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.194056,
+        "width_pct": 19.406,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -13707,13 +14770,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.2093,
       "low": 82.09,
       "high": 88.87,
       "level": 0.8
+    },
+    "result": {
+      "close": 87.44,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.089334,
+        "width_pct": 8.933,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.079382,
+        "width_pct": 7.938,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.079382,
+        "width_pct": 7.938,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -13970,13 +15055,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.1736,
       "low": 91.92,
       "high": 98.18,
       "level": 0.8
+    },
+    "result": {
+      "close": 95.82,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.063579,
+        "width_pct": 6.358,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.065895,
+        "width_pct": 6.589,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.065895,
+        "width_pct": 6.589,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -14228,13 +15335,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.2207,
       "low": 236.09,
       "high": 256.71,
       "level": 0.8
+    },
+    "result": {
+      "close": 254.24,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.081323,
+        "width_pct": 8.132,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.08376,
+        "width_pct": 8.376,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.08376,
+        "width_pct": 8.376,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -14497,13 +15626,35 @@
       ]
     },
     "notes": "Made on Nov 26 (Thanksgiving, markets closed) from the Nov 25 close, so it is NOT blind and is not counted as blind. The AI range was written from price history and news before any option data was viewed. Baseline here is 60-day realized volatility (no option quotes pulled for this batch); implied vol is added in the next blind batch. 6m, 1y and 5y resolve on target trading days. Some catalyst sides are thin and marked model_expectation.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.2061,
       "low": 122.16,
       "high": 132.1,
       "level": 0.8
+    },
+    "result": {
+      "close": 128.36,
+      "close_date": "2026-12-04",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.089349,
+        "width_pct": 8.935,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.078249,
+        "width_pct": 7.825,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.078249,
+        "width_pct": 7.825,
+        "brier_up": 0.25
+      }
     }
   },
   {
