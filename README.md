@@ -68,6 +68,7 @@ Three baselines are scored: zero-drift implied-vol, a drift baseline (6% a year)
 | `data/ohlc.json` | Generated: last ~300 sessions of OHLC for the candle view |
 | `data/meta.json` | Market value per symbol for the map's size option (refreshed by hand) |
 | `data/events.json`, `data/locks.json` | Dated events; blind-prediction locks |
+| `data/themes.json` | Event themes: which symbol pages show an event and which fund measures its move |
 | `docs/example_prediction.json` | Shape of one prediction (illustrative numbers, not a real forecast) |
 | `data/breach_log.json` | Generated: closes below an AI range low and the returns that followed |
 | `scripts/` | `breaches.py`, `baseline.py`, `fetch_prices.py`, `validate.py`, `score.py`, `verify_lock_published.py` |

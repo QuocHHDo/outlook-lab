@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-12-05",
   "events": [
     {
       "type": "scheduled",
@@ -660,6 +660,96 @@
         ]
       },
       "checked": "2026-11-26"
+    },
+    {
+      "type": "shock",
+      "kind": "politics",
+      "date": "2026-12-02",
+      "title": "US agencies urge faster move to quantum-resistant encryption",
+      "detail": "The NSA and two other federal agencies cited recent discoveries by AI companies and said the advances do not pose an immediate, widespread threat. Added Dec 5, after the Bitcoin sell-off it fed into; not a forecast made at the time.",
+      "symbols": [
+        "IBIT",
+        "MSTR"
+      ],
+      "sources": [
+        {
+          "label": "Yahoo Finance (Motley Fool)",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/already-halved-why-bitcoin-down-172519338.html"
+        }
+      ],
+      "cause": "policy",
+      "scope": "crypto"
+    },
+    {
+      "type": "shock",
+      "kind": "shock",
+      "date": "2026-12-04",
+      "title": "Bitcoin fell below $50,000 for the first time since August 2024",
+      "detail": "Quantum-encryption fears, a Bank of England post-quantum warning, a Standard Chartered target cut, an AI stock sell-off and forced selling piled up. CNBC says no quantum computer has been shown able to break Bitcoin's cryptography. Added Dec 5, after the fact.",
+      "symbols": [
+        "IBIT",
+        "MSTR"
+      ],
+      "sources": [
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html"
+        },
+        {
+          "label": "Yahoo Finance (Motley Fool)",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/why-bitcoin-keeps-falling-230502115.html"
+        }
+      ],
+      "cause": "stocks",
+      "move": {
+        "label": "BTC below $50K",
+        "tone": "bad"
+      },
+      "scope": "crypto"
+    },
+    {
+      "type": "watch",
+      "kind": "politics",
+      "date": "2026-12-05",
+      "by": "2027-01-31",
+      "status": "reported",
+      "direction": "mixed",
+      "prob": 0.6,
+      "title": "Bitcoin Core developers publish quantum-resistant signature proposals by end of January 2027",
+      "detail": "Developers say they will put forward proposals by then (Yahoo Finance, Dec 4). Whether that counts as published is a judgment call; the model's 60% reflects a stated commitment with a short deadline and no track record on this specific promise. Entered Dec 5; no impact range, since no sourced analogue was searched.",
+      "sources": [
+        {
+          "label": "Yahoo Finance (Motley Fool)",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/already-halved-why-bitcoin-down-172519338.html"
+        }
+      ],
+      "short": "BTC quantum",
+      "resolves_if": "A quantum-resistant signature proposal from Bitcoin Core developers is publicly posted by Jan 31, 2027.",
+      "checked": "2026-12-05"
+    },
+    {
+      "type": "watch",
+      "kind": "politics",
+      "date": "2026-12-01",
+      "by": "2027-06-30",
+      "status": "reported",
+      "direction": "mixed",
+      "prob": 0.4,
+      "title": "Ivonescimab's overall-survival result beats Keytruda plus chemo with statistical significance in squamous lung cancer by Jun 30, 2027",
+      "detail": "Summit's HARMONi-3 squamous cohort met its progression-free survival goal: median 10.4 vs 6.4 months and a 30% lower risk of progression or death versus Keytruda plus chemo, per Fierce Pharma. Overall survival is immature (a favorable trend, no details), and Evercore ISI, an analyst, expects a significant result at the next look in the first half of 2027. Serious treatment-related side effects were 30.6% vs 23.1%. The model's 40% reflects that progression-free gains often shrink in overall survival and that the timing is an analyst projection, not Summit's. Summit and Merck are not tracked here, so this shows on the biotech and health care pages only as sector context. Single source; treat as thinly sourced.",
+      "symbols": [
+        "XBI",
+        "XLV"
+      ],
+      "sources": [
+        {
+          "label": "Fierce Pharma",
+          "url": "https://www.fiercepharma.com/pharma/summit-ivonescimab-beats-keytruda-combo-global-lung-cancer-trial-30-progression-or-death"
+        }
+      ],
+      "short": "Ivonescimab OS",
+      "resolves_if": "By Jun 30, 2027, Summit or a peer-reviewed or regulatory source reports a statistically significant overall-survival benefit for ivonescimab plus chemo versus Keytruda plus chemo in the HARMONi-3 squamous cohort.",
+      "checked": "2026-12-05"
     }
   ]
 }
