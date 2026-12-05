@@ -69,7 +69,7 @@ EVENT_TYPES = {"scheduled", "shock", "watch"}
 WATCH_STATUS = {"rumor", "reported", "disputed"}
 WATCH_DIRECTION = {"bull", "bear", "mixed"}
 EVENT_CAUSES = {"fed", "rates", "stocks", "company", "commodity", "policy"}
-EVENT_SCOPES = {"market", "tech", "chips", "gold"}
+EVENT_SCOPES = {"market", "tech", "chips", "gold", "crypto"}
 EVENT_KINDS = {"fed", "macro", "earnings", "market", "shock", "politics"}
 
 

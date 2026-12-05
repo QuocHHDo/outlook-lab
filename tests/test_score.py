@@ -240,6 +240,8 @@ def test_shock_cause_and_move_are_checked():
     assert len(validate.validate_events({"events": [bad]})) == 2
     no_scope = {k: v for k, v in base.items() if k != "scope"}
     assert len(validate.validate_events({"events": [no_scope]})) == 1
+    assert validate.validate_events({"events": [dict(base, scope="crypto")]}) == []
+    assert len(validate.validate_events({"events": [dict(base, scope="bonds")]})) == 1
 
 
 def test_share_class_tickers_map_to_yahoo_and_symbols_are_unique():

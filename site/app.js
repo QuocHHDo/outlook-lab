@@ -1175,7 +1175,8 @@
 
   var TECH = ["SPY", "QQQ", "XLK", "XLC", "XLY", "SMH", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "AMD", "ORCL", "MU", "ALAB"];
   var SCOPE = { market: { label: "Whole market" }, tech: { label: "Tech and mega-caps", syms: TECH },
-    chips: { label: "Chips", syms: ["SMH", "NVDA", "AVGO", "AMD", "MU", "ALAB", "QQQ", "XLK"] }, gold: { label: "Gold and silver", syms: ["GLD", "SLV"] } };
+    chips: { label: "Chips", syms: ["SMH", "NVDA", "AVGO", "AMD", "MU", "ALAB", "QQQ", "XLK"] }, gold: { label: "Gold and silver", syms: ["GLD", "SLV"] },
+    crypto: { label: "Bitcoin and crypto-linked", syms: ["IBIT", "MSTR"] } };
   function appliesTo(e, sym) {
     if (e.type === "shock" && SCOPE[e.scope]) return !SCOPE[e.scope].syms || SCOPE[e.scope].syms.indexOf(sym) >= 0;
     if (e.type === "shock") return true;
@@ -1287,7 +1288,7 @@
     return e.cause && CAUSE[e.cause] ? el("span", CAUSE[e.cause], "tag cause c-" + e.cause) : el("span", KIND[e.kind] || e.kind, "tag");
   }
   // Recent shocks: did it stick? The scope's fund from the close on the shock day (or the last close before it) to the latest close.
-  var SCOPE_FUND = { market: "SPY", tech: "QQQ", chips: "SMH", gold: "GLD" };
+  var SCOPE_FUND = { market: "SPY", tech: "QQQ", chips: "SMH", gold: "GLD", crypto: "IBIT" };
   function shockSince(e) {
     var sym = SCOPE_FUND[e.scope] || "SPY", m = state.prices[sym];
     if (!m) return null;
