@@ -35,7 +35,9 @@ def main():
         return
 
     predictions = load("predictions.json", [])
-    symbols = sorted(set(DEFAULT_SYMBOLS) | {p["symbol"] for p in predictions if "symbol" in p})
+    exposed = {x["symbol"] for e in load("events.json", {"events": []}).get("events", [])
+               for x in e.get("exposure", []) if isinstance(x, dict) and x.get("symbol")}
+    symbols = sorted(set(DEFAULT_SYMBOLS) | {p["symbol"] for p in predictions if "symbol" in p} | exposed)
     prices = load("prices.json", {})
     ohlc = {}
 

@@ -1291,14 +1291,38 @@
     return e.cause && CAUSE[e.cause] ? el("span", CAUSE[e.cause], "tag cause c-" + e.cause) : el("span", KIND[e.kind] || e.kind, "tag");
   }
   // Recent shocks: did it stick? The scope's fund from the close on the shock day (or the last close before it) to the latest close.
-  function shockSince(e) {
-    var sym = (SCOPE[e.scope] && SCOPE[e.scope].fund) || "SPY", m = state.prices[sym];
+  function sinceDate(sym, date) {
+    var m = state.prices[sym];
     if (!m) return null;
     var ds = Object.keys(m).sort(), d0 = null;
-    for (var k = 0; k < ds.length && ds[k] <= e.date; k++) d0 = ds[k];
+    for (var k = 0; k < ds.length && ds[k] <= date; k++) d0 = ds[k];
     var d1 = ds[ds.length - 1];
-    if (!d0 || d1 <= e.date) return null;
+    if (!d0 || d1 <= date) return null;
     return { sym: sym, d0: d0, d1: d1, p0: m[d0], p1: m[d1], pct: (m[d1] / m[d0] - 1) * 100 };
+  }
+  function shockSince(e) {
+    return sinceDate((SCOPE[e.scope] && SCOPE[e.scope].fund) || "SPY", e.date);
+  }
+  var SIDE = [["gain", "Likely helped"], ["hurt", "Likely hurt"], ["unclear", "Unclear"]];
+  function exposureLine(e) {
+    if (!Array.isArray(e.exposure) || !e.exposure.length) return null;
+    var p = el("p", undefined, "evlinks"), first = true;
+    function group(label, items) {
+      if (!items.length) return;
+      if (!first) p.appendChild(document.createTextNode(" \u00b7 "));
+      first = false;
+      p.appendChild(el("span", label + " ", "evl-k"));
+      items.forEach(function (x, k) {
+        if (k) p.appendChild(document.createTextNode(", "));
+        var sn = sinceDate(x.symbol, e.date);
+        p.appendChild(el("span", x.symbol + " " + (sn ? signed(sn.pct) : (state.prices[x.symbol] ? "too soon" : "no price yet")), sn ? (sn.pct >= 0 ? "an-up" : "an-down") : "muted"));
+      });
+    }
+    SIDE.forEach(function (s) { group(s[1], e.exposure.filter(function (x) { return x.side === s[0]; })); });
+    var spy = sinceDate("SPY", e.date);
+    if (spy) { p.appendChild(document.createTextNode(" \u00b7 ")); p.appendChild(el("span", "SPY " + signed(spy.pct) + " for reference", "muted")); }
+    p.appendChild(document.createTextNode(" since the " + shortDate(e.date) + " close. Tagged by judgment, not forecast."));
+    return p;
   }
   function linkTo(src) {
     var u = safeUrl(src && src.url); if (!u) return null;
@@ -1330,6 +1354,7 @@
     else if (e.type === "watch" || e.reaction) fact("Not yet scored");
     if (e.note) fact(e.note);
     foot.appendChild(facts);
+    var xl = exposureLine(e); if (xl) foot.appendChild(xl);
     var n = links("Sources", e.sources);
     if (e.type === "watch") links("Past analogues", e.impact && e.impact.sources);
     else if (e.reaction) links("Basis", e.reaction.sources);

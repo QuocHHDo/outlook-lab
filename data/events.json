@@ -678,7 +678,29 @@
         }
       ],
       "cause": "policy",
-      "scope": "crypto"
+      "scope": "crypto",
+      "exposure": [
+        {
+          "symbol": "IBIT",
+          "side": "hurt"
+        },
+        {
+          "symbol": "MSTR",
+          "side": "hurt"
+        },
+        {
+          "symbol": "PANW",
+          "side": "gain"
+        },
+        {
+          "symbol": "CRWD",
+          "side": "gain"
+        },
+        {
+          "symbol": "ZS",
+          "side": "gain"
+        }
+      ]
     },
     {
       "type": "shock",
@@ -705,7 +727,17 @@
         "label": "BTC below $50K",
         "tone": "bad"
       },
-      "scope": "crypto"
+      "scope": "crypto",
+      "exposure": [
+        {
+          "symbol": "IBIT",
+          "side": "hurt"
+        },
+        {
+          "symbol": "MSTR",
+          "side": "hurt"
+        }
+      ]
     },
     {
       "type": "watch",
@@ -749,7 +781,17 @@
       ],
       "short": "Ivonescimab OS",
       "resolves_if": "By Jun 30, 2027, Summit or a peer-reviewed or regulatory source reports a statistically significant overall-survival benefit for ivonescimab plus chemo versus Keytruda plus chemo in the HARMONi-3 squamous cohort.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "exposure": [
+        {
+          "symbol": "SMMT",
+          "side": "gain"
+        },
+        {
+          "symbol": "MRK",
+          "side": "hurt"
+        }
+      ]
     }
   ]
 }

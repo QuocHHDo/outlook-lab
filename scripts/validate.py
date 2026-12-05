@@ -1,4 +1,5 @@
 """Check data/predictions.json before it is committed. Exit 1 on any problem."""
+import re
 import sys
 
 from common import HORIZONS, load, parse_date
@@ -67,6 +68,8 @@ def validate(predictions, locks=None):
 
 
 EVENT_TYPES = {"scheduled", "shock", "watch"}
+EXPOSURE_SIDES = {"gain", "hurt", "unclear"}
+EXPOSURE_SYMBOL = re.compile(r"^[A-Z]{1,5}(\.[A-Z])?$")
 WATCH_STATUS = {"rumor", "reported", "disputed"}
 WATCH_DIRECTION = {"bull", "bear", "mixed"}
 EVENT_CAUSES = {"fed", "rates", "stocks", "company", "commodity", "policy"}
@@ -214,6 +217,21 @@ def validate_events(doc, themes_doc=None):
                 parse_date(e.get("by"))
             except (TypeError, ValueError):
                 errors.append(f"{eid}: by must be a YYYY-MM-DD date the item is judged on")
+        if "exposure" in e:
+            ex, seen_sym = e["exposure"], set()
+            if e.get("type") not in ("shock", "watch"):
+                errors.append(f"{eid}: only shocks and watch items take exposure")
+            if not (isinstance(ex, list) and 0 < len(ex) <= 12):
+                errors.append(f"{eid}: exposure must be a list of 1 to 12 items")
+            else:
+                for x in ex:
+                    sym = x.get("symbol") if isinstance(x, dict) else None
+                    if not (isinstance(sym, str) and EXPOSURE_SYMBOL.match(sym)) or x.get("side") not in EXPOSURE_SIDES:
+                        errors.append(f"{eid}: each exposure needs an uppercase symbol and a side of {sorted(EXPOSURE_SIDES)}")
+                    elif sym in seen_sym:
+                        errors.append(f"{eid}: exposure lists {sym} twice")
+                    else:
+                        seen_sym.add(sym)
         if "outcome" in e or "resolved_on" in e:
             if e.get("type") != "watch":
                 errors.append(f"{eid}: only watch items take outcome and resolved_on")

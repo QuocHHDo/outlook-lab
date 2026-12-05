@@ -265,6 +265,16 @@ def test_resolved_watch_items_need_a_bool_outcome_and_date():
     assert len(validate.validate_events({"events": [dict(w, outcome=True)]})) == 1
 
 
+def test_exposure_tags_are_validated():
+    ev = {"type": "shock", "kind": "shock", "date": "2026-12-04", "title": "t", "scope": "market",
+          "sources": [{"label": "x", "url": "https://example.com/"}]}
+    ok = [{"symbol": "PANW", "side": "gain"}, {"symbol": "BRK.B", "side": "unclear"}]
+    assert validate.validate_events({"events": [dict(ev, exposure=ok)]}) == []
+    for bad in ([], [{"symbol": "panw", "side": "gain"}], [{"symbol": "PANW", "side": "up"}],
+                [{"symbol": "PANW", "side": "gain"}, {"symbol": "PANW", "side": "hurt"}], "PANW"):
+        assert len(validate.validate_events({"events": [dict(ev, exposure=bad)]})) == 1
+
+
 def test_themes_are_data_and_drive_event_scopes():
     themes = {"themes": {"market": {"label": "All", "fund": "SPY", "symbols": None},
                          "health": {"label": "Health", "fund": "XLV", "symbols": ["XLV", "LLY"]}}}
