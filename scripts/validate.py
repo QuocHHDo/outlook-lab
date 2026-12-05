@@ -214,6 +214,16 @@ def validate_events(doc, themes_doc=None):
                 parse_date(e.get("by"))
             except (TypeError, ValueError):
                 errors.append(f"{eid}: by must be a YYYY-MM-DD date the item is judged on")
+        if "outcome" in e or "resolved_on" in e:
+            if e.get("type") != "watch":
+                errors.append(f"{eid}: only watch items take outcome and resolved_on")
+            elif not isinstance(e.get("outcome"), bool):
+                errors.append(f"{eid}: outcome must be true or false")
+            else:
+                try:
+                    parse_date(e.get("resolved_on"))
+                except (TypeError, ValueError):
+                    errors.append(f"{eid}: a resolved item needs resolved_on as a YYYY-MM-DD date")
         if e.get("type") == "shock" and e.get("scope") not in scopes:
             errors.append(f"{eid}: a shock needs a scope, one of {sorted(scopes)}")
         if "cause" in e and e["cause"] not in EVENT_CAUSES:

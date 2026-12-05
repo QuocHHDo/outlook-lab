@@ -1326,7 +1326,8 @@
     }
     else fact(KIND[e.kind] || e.kind);
     if (e.type === "watch") { fact("Reported " + shortDate(e.date)); if (e.checked) fact("Checked " + shortDate(e.checked)); }
-    if (e.type === "watch" || e.reaction) fact("Not yet scored");
+    if (e.type === "watch" && typeof e.outcome === "boolean") fact((e.outcome ? "Happened" : "Did not happen") + " · " + Math.round(e.prob * 100) + "% called, Brier " + ((e.prob - (e.outcome ? 1 : 0)) * (e.prob - (e.outcome ? 1 : 0))).toFixed(2));
+    else if (e.type === "watch" || e.reaction) fact("Not yet scored");
     if (e.note) fact(e.note);
     foot.appendChild(facts);
     var n = links("Sources", e.sources);

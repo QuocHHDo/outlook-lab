@@ -244,6 +244,27 @@ def test_shock_cause_and_move_are_checked():
     assert len(validate.validate_events({"events": [dict(base, scope="bonds")]})) == 1
 
 
+def test_watch_items_are_scored_by_brier_and_overdue_ones_are_listed():
+    import score_watch
+    ev = [{"type": "watch", "title": "a", "by": "2026-06-01", "prob": 0.8, "outcome": True, "resolved_on": "2026-05-20", "market_prob": 0.5},
+          {"type": "watch", "title": "b", "by": "2026-06-01", "prob": 0.3, "outcome": True, "resolved_on": "2026-05-21"},
+          {"type": "watch", "title": "c", "by": "2026-06-01", "prob": 0.5},
+          {"type": "watch", "title": "d", "by": "2027-01-01", "prob": 0.5},
+          {"type": "shock", "title": "e"}]
+    out = score_watch.run(ev, today="2026-07-01")
+    assert (out["n_resolved"], out["n_open"], out["n_overdue"]) == (2, 1, 1)
+    assert out["mean_brier"] == round((0.04 + 0.49) / 2, 4)
+    assert out["mean_brier_market_on_those"] == 0.25 and out["mean_brier_model_on_those"] == 0.04
+    assert score_watch.run([], today="2026-07-01")["mean_brier"] is None
+
+
+def test_resolved_watch_items_need_a_bool_outcome_and_date():
+    w = {"type": "watch", "kind": "politics", "title": "t", "status": "reported", "direction": "mixed", "prob": 0.4, "by": "2027-01-01", "date": "2026-12-01", "sources": [{"label": "x", "url": "https://example.com/"}]}
+    assert validate.validate_events({"events": [dict(w, outcome=False, resolved_on="2027-01-02")]}) == []
+    assert len(validate.validate_events({"events": [dict(w, outcome="yes", resolved_on="2027-01-02")]})) == 1
+    assert len(validate.validate_events({"events": [dict(w, outcome=True)]})) == 1
+
+
 def test_themes_are_data_and_drive_event_scopes():
     themes = {"themes": {"market": {"label": "All", "fund": "SPY", "symbols": None},
                          "health": {"label": "Health", "fund": "XLV", "symbols": ["XLV", "LLY"]}}}
