@@ -1173,10 +1173,13 @@
     om.appendChild(el("span", cur.blind ? "Blind: range locked before the baseline" : "Written after seeing the baseline", cur.blind ? "blind-tag" : "seen-tag"));
   }
 
-  var TECH = ["SPY", "QQQ", "XLK", "XLC", "XLY", "SMH", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "AMD", "ORCL", "MU", "ALAB"];
-  var SCOPE = { market: { label: "Whole market" }, tech: { label: "Tech and mega-caps", syms: TECH },
-    chips: { label: "Chips", syms: ["SMH", "NVDA", "AVGO", "AMD", "MU", "ALAB", "QQQ", "XLK"] }, gold: { label: "Gold and silver", syms: ["GLD", "SLV"] },
-    crypto: { label: "Bitcoin and crypto-linked", syms: ["IBIT", "MSTR"] } };
+  var SCOPE = { market: { label: "Whole market", fund: "SPY" } };
+  function setThemes(doc) {
+    var t = doc && doc.themes;
+    if (!t || typeof t !== "object") return;
+    SCOPE = {};
+    Object.keys(t).forEach(function (k) { SCOPE[k] = { label: t[k].label, fund: t[k].fund, syms: t[k].symbols || null }; });
+  }
   function appliesTo(e, sym) {
     if (e.type === "shock" && SCOPE[e.scope]) return !SCOPE[e.scope].syms || SCOPE[e.scope].syms.indexOf(sym) >= 0;
     if (e.type === "shock") return true;
@@ -1288,9 +1291,8 @@
     return e.cause && CAUSE[e.cause] ? el("span", CAUSE[e.cause], "tag cause c-" + e.cause) : el("span", KIND[e.kind] || e.kind, "tag");
   }
   // Recent shocks: did it stick? The scope's fund from the close on the shock day (or the last close before it) to the latest close.
-  var SCOPE_FUND = { market: "SPY", tech: "QQQ", chips: "SMH", gold: "GLD", crypto: "IBIT" };
   function shockSince(e) {
-    var sym = SCOPE_FUND[e.scope] || "SPY", m = state.prices[sym];
+    var sym = (SCOPE[e.scope] && SCOPE[e.scope].fund) || "SPY", m = state.prices[sym];
     if (!m) return null;
     var ds = Object.keys(m).sort(), d0 = null;
     for (var k = 0; k < ds.length && ds[k] <= e.date; k++) d0 = ds[k];
@@ -2266,8 +2268,10 @@
     load("data/meta.json").catch(function () { return null; }),
     load("data/earnings.json").catch(function () { return null; }),
     load("data/ratings.json").catch(function () { return null; }),
-    load("data/breach_log.json").catch(function () { return null; })
+    load("data/breach_log.json").catch(function () { return null; }),
+    load("data/themes.json").catch(function () { return null; })
   ]).then(function (r) {
+    setThemes(r[8]);
     state.ratings = r[6];
     state.breach = r[7];
     state.meta = r[4];

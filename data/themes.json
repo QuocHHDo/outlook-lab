@@ -1,0 +1,105 @@
+{
+  "_note": "Event themes. An event's 'scope' must be a key here. 'symbols' lists the symbol pages that show the event (null = all). 'fund' is the symbol used for the since-shock move. Adding a theme is a data change: edit this file, no code.",
+  "themes": {
+    "market": {
+      "label": "Whole market",
+      "fund": "SPY",
+      "symbols": null
+    },
+    "tech": {
+      "label": "Tech and mega-caps",
+      "fund": "QQQ",
+      "symbols": [
+        "SPY",
+        "QQQ",
+        "XLK",
+        "XLC",
+        "XLY",
+        "SMH",
+        "AAPL",
+        "MSFT",
+        "NVDA",
+        "AMZN",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "AVGO",
+        "AMD",
+        "ORCL",
+        "MU",
+        "ALAB"
+      ]
+    },
+    "chips": {
+      "label": "Chips",
+      "fund": "SMH",
+      "symbols": [
+        "SMH",
+        "NVDA",
+        "AVGO",
+        "AMD",
+        "MU",
+        "ALAB",
+        "QQQ",
+        "XLK"
+      ]
+    },
+    "gold": {
+      "label": "Gold and silver",
+      "fund": "GLD",
+      "symbols": [
+        "GLD",
+        "SLV"
+      ]
+    },
+    "crypto": {
+      "label": "Bitcoin and crypto-linked",
+      "fund": "IBIT",
+      "symbols": [
+        "IBIT",
+        "MSTR"
+      ]
+    },
+    "health": {
+      "label": "Health care and biotech",
+      "fund": "XLV",
+      "symbols": [
+        "XLV",
+        "XBI",
+        "LLY",
+        "JNJ",
+        "UNH"
+      ]
+    },
+    "energy": {
+      "label": "Energy and oil",
+      "fund": "XLE",
+      "symbols": [
+        "XLE",
+        "XOM",
+        "LNG",
+        "USO"
+      ]
+    },
+    "financials": {
+      "label": "Banks and financials",
+      "fund": "XLF",
+      "symbols": [
+        "XLF",
+        "KRE",
+        "JPM",
+        "V",
+        "BRK.B"
+      ]
+    },
+    "rates": {
+      "label": "Bonds and credit",
+      "fund": "TLT",
+      "symbols": [
+        "TLT",
+        "IEF",
+        "HYG"
+      ]
+    }
+  }
+}

@@ -4,6 +4,7 @@ import sys
 from common import HORIZONS, load, parse_date
 
 BASELINE_METHODS = {"implied_vol", "hist_vol"}
+RETIRED = {"MSTR", "SCCO", "WELL", "SO", "CVX", "COST"}
 
 
 def check_range(errors, pid, name, obj):
@@ -69,7 +70,6 @@ EVENT_TYPES = {"scheduled", "shock", "watch"}
 WATCH_STATUS = {"rumor", "reported", "disputed"}
 WATCH_DIRECTION = {"bull", "bear", "mixed"}
 EVENT_CAUSES = {"fed", "rates", "stocks", "company", "commodity", "policy"}
-EVENT_SCOPES = {"market", "tech", "chips", "gold", "crypto"}
 EVENT_KINDS = {"fed", "macro", "earnings", "market", "shock", "politics"}
 
 
@@ -160,8 +160,26 @@ def validate_reaction(eid, e):
     return errors
 
 
-def validate_events(doc):
+def validate_themes(doc):
+    errors, themes = [], (doc or {}).get("themes")
+    if not isinstance(themes, dict) or "market" not in themes:
+        return ["themes.json must have a themes object that includes market"]
+    from common import DEFAULT_SYMBOLS
+    for key, t in themes.items():
+        if not (isinstance(t, dict) and isinstance(t.get("label"), str) and t["label"].strip()):
+            errors.append(f"theme {key}: needs a label")
+            continue
+        if t.get("fund") not in DEFAULT_SYMBOLS:
+            errors.append(f"theme {key}: fund must be a tracked symbol")
+        syms = t.get("symbols")
+        if syms is not None and not (isinstance(syms, list) and syms and all(s in DEFAULT_SYMBOLS or s in RETIRED for s in syms)):
+            errors.append(f"theme {key}: symbols must be null or a non-empty list of tracked or retired symbols")
+    return errors
+
+
+def validate_events(doc, themes_doc=None):
     errors = []
+    scopes = set(((themes_doc or {}).get("themes") or {"market": 0, "tech": 0, "chips": 0, "gold": 0, "crypto": 0}).keys())
     events = doc.get("events", []) if isinstance(doc, dict) else None
     if events is None:
         return ["events.json must be an object with an events list"]
@@ -196,8 +214,8 @@ def validate_events(doc):
                 parse_date(e.get("by"))
             except (TypeError, ValueError):
                 errors.append(f"{eid}: by must be a YYYY-MM-DD date the item is judged on")
-        if e.get("type") == "shock" and e.get("scope") not in EVENT_SCOPES:
-            errors.append(f"{eid}: a shock needs a scope, one of {sorted(EVENT_SCOPES)}")
+        if e.get("type") == "shock" and e.get("scope") not in scopes:
+            errors.append(f"{eid}: a shock needs a scope, one of {sorted(scopes)}")
         if "cause" in e and e["cause"] not in EVENT_CAUSES:
             errors.append(f"{eid}: cause must be one of {sorted(EVENT_CAUSES)}")
         if "move" in e:
@@ -216,7 +234,10 @@ def validate_events(doc):
 
 def main():
     errors = validate(load("predictions.json", []), load("locks.json", {}))
-    errors += validate_events(load("events.json", {"events": []}))
+    themes_doc = load("themes.json", None)
+    if themes_doc is not None:
+        errors += validate_themes(themes_doc)
+    errors += validate_events(load("events.json", {"events": []}), themes_doc)
     for e in errors:
         print("ERROR:", e)
     if errors:

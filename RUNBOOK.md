@@ -58,7 +58,7 @@ The volatility baseline is zero-drift (median = today's price), which is a weak 
 4. **Never edit catalysts after a prediction is committed.** Adding news afterward would rationalize a range that is already locked and would undermine the scoring.
 5. **Update `data/events.json`** (upcoming events and recent shocks). A change to that file alone does not trigger a rebuild, so commit it together with `data/predictions.json` or start the workflow by hand.
    - Each recent shock gets a `cause` (`fed`, `rates`, `stocks`, `company`, `commodity` or `policy`) for its chip, and a `move` of `{label, tone}` when the sources give a number (`tone` is `good`, `bad` or `flat` for stocks). Use only figures the cited source states.
-   - Each shock also needs a `scope` that decides which symbol pages show it: `market` (all), `tech` (index and mega-cap tech names), `chips` (SMH, NVDA, AVGO, QQQ, XLK), `gold` (GLD) or `crypto` (IBIT, MSTR). The symbol lists live in `site/app.js`; scope is judgment, so pick the narrowest that is true.
+   - Each shock also needs a `scope`, a theme key from `data/themes.json`. A theme lists the symbol pages that show the event and the fund used for its since-shock move. Pick the narrowest theme that is true. If none fits (a pandemic scare, a new regulation), add a theme to `data/themes.json` first; no code change is needed, and `validate.py` checks the fund and symbols are tracked.
 
 
 ## Notes on the non-equity ETFs
