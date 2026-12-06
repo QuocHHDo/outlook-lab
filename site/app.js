@@ -169,14 +169,19 @@
     var t = " (" + c.n + " symbols with forecasts" + (c.retired && c.retired.length ? ": " + c.n_active + " active, " + c.retired.length + " retired, whose open forecasts still score" : "") + ")";
     [].forEach.call($("method-body").querySelectorAll('[data-fill="symbols"]'), function (n) { n.textContent = t; });
   }
-  function renderMethod() {
-    var host = $("method-body");
-    if (state.methodLoaded) return;
-    state.methodLoaded = true;
-    fetch("methodology.html", { cache: "no-store" }).then(function (r) {
+  var methodHtml = null;
+  function fetchMethod() {
+    if (!methodHtml) methodHtml = fetch("methodology.html", { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.text();
-    }).then(function (t) {
+    });
+    return methodHtml;
+  }
+  function renderMethod() {
+    var host = $("method-body");
+    if (state.methodLoaded) { fillMethod(); return; }
+    state.methodLoaded = true;
+    fetchMethod().then(function (t) {
       var doc = new DOMParser().parseFromString(t, "text/html");
       var card = doc.querySelector("main .card");
       if (!card) throw new Error("no content");
@@ -184,7 +189,7 @@
       Array.prototype.slice.call(card.childNodes).forEach(function (n) { host.appendChild(document.importNode(n, true)); });
       fillMethod();
     }).catch(function () {
-      state.methodLoaded = false;
+      state.methodLoaded = false; methodHtml = null;
       clear(host);
       var p = el("p", "Could not load this page here. "); var a = el("a", "Open the methodology page"); a.href = "methodology.html"; p.appendChild(a);
       host.appendChild(p);
@@ -369,9 +374,10 @@
     }
     return out;
   }
+  var UP_SPAN = 0.1;  // color runs from 40% (full red) through 50% (gray) to 60% (full teal); beyond that it is clamped
   function tileColor(up) {
     if (up == null) return "oklch(0.42 0.02 250)";
-    var dev = Math.max(-1, Math.min(1, (up - 0.5) / 0.1));
+    var dev = Math.max(-1, Math.min(1, (up - 0.5) / UP_SPAN));
     var a = Math.abs(dev);
     if (a < 0.06) return "oklch(0.44 0.03 250)";
     return "oklch(" + (0.44 + a * 0.06).toFixed(3) + " " + (0.04 + a * 0.1).toFixed(3) + " " + (dev > 0 ? 175 : 28) + ")";
@@ -864,6 +870,7 @@
     host.appendChild(el("span", "Verdict", "verdict-k"));
     if (!s.comparison_ready) {
       host.appendChild(el("p", "Too early for a verdict: " + h.n_resolved + " of " + need + " headline predictions resolved.", "verdict-main"));
+      if (compact) { var a0 = el("a", "Scorecard \u2192", "verdict-link"); a0.href = "#scorecard"; host.appendChild(a0); }
       return;
     }
     var main = verdictLine(s, "interval_score");
@@ -874,6 +881,7 @@
     var cov = s.overall && s.overall.ai ? s.overall.ai.coverage : null;
     if (cov != null) sub.appendChild(el("li", covText(cov)));
     if (sub.childNodes.length) host.appendChild(sub);
+    if (compact) { var a = el("a", "Full scorecard \u2192", "verdict-link"); a.href = "#scorecard"; host.appendChild(a); }
   }
 
   function renderScorecard() {
@@ -1043,9 +1051,9 @@
     var watched = watchList().filter(function (x) { return syms.indexOf(x) >= 0; });
     if (state.homeGroup === "watch" && !watched.length) state.homeGroup = "all";
     if (!state.homeView) state.homeView = "map";
-    if (!state.homeSize) state.homeSize = "width";
+    if (!state.homeSize) state.homeSize = "equal";
     seg($("home-view"), [["map", "Map"], ["cards", "Cards"]], "homeView");
-    seg($("home-size"), [["width", "Size: AI range width"]].concat(state.meta && state.meta.market_cap ? [["cap", "Size: market value"]] : []).concat([["equal", "Size: equal"]]), "homeSize");
+    seg($("home-size"), [["equal", "Size: equal"], ["width", "Size: AI range width"]].concat(state.meta && state.meta.market_cap ? [["cap", "Size: market value"]] : []), "homeSize");
     seg2($("home-group"), [["all", "All"], ["index", "Broad indexes"], ["sector", "Sectors"], ["other", "Bonds & commodities"]].concat(per.some(function (d) { return groupOf(d.s) === "intl"; }) ? [["intl", "International"]] : []).concat(per.some(function (d) { return groupOf(d.s) === "stock"; }) ? [["stock", "Stocks"]] : []).concat(watched.length ? [["watch", "Watching (" + watched.length + ")"]] : []), "homeGroup", renderHome);
     seg2($("home-sort"), [["default", "Sort: default"], ["up", "Sort: chance up"], ["width", "Sort: widest range"]], "homeSort", renderHome);
     if (state.homeGroup === "watch") data = data.filter(function (d) { return watched.indexOf(d.s) >= 0; });
@@ -1058,6 +1066,12 @@
     $("home-map").hidden = !isMap; $("home-scale").hidden = !isMap; $("home-size").hidden = !isMap;
     $("home-grid").hidden = isMap;
     if (isMap) renderMap(data);
+    var ups = data.map(function (d) { return d.p.ai.prob_up; }).filter(function (v) { return v != null; });
+    var near = ups.filter(function (v) { return Math.abs(v - 0.5) <= 0.05 + 1e-9; }).length;
+    $("home-scale-note").textContent = !ups.length ? "" : (near === ups.length ? "All values are within a few points of 50%: all " + ups.length + " are between 45% and 55%"
+      : near * 2 >= ups.length ? "Most values are within a few points of 50%: " + near + " of " + ups.length + " are between 45% and 55%"
+      : near + " of " + ups.length + " values are between 45% and 55%") + ", so color differences are small by design.";
+    $("home-scale-note").hidden = !isMap || !ups.length;
     var vals = [0];
     data.forEach(function (d) { var st = d.p.price_at_prediction; vals.push(d.p.ai.low / st - 1, d.p.ai.high / st - 1, d.p.baseline.low / st - 1, d.p.baseline.high / st - 1); });
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.06;
@@ -1070,6 +1084,7 @@
     var heroOn = state.homeSort === "default";
     data.forEach(function (d) { grid.appendChild(homeCard(d, sc, heroOn && d.s === "SPY")); });
     renderBrief();
+    renderVerdict($("home-verdict"), true);
     var today = todayIso();
     var ev = (state.events || []).filter(function (e) { return e.type === "scheduled" && (e.end_date || e.date) >= today; })
       .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).slice(0, 5);
@@ -1817,6 +1832,12 @@
     more.hidden = rows.length <= state.pdLimit;
     more.textContent = "Show " + Math.min(PD_PAGE, rows.length - state.pdLimit) + " more";
     more.onclick = function () { state.pdLimit += PD_PAGE; renderPredictions(); };
+    ["pd-all", "pd-all2"].forEach(function (id) {
+      var b = $(id);
+      b.hidden = rows.length <= state.pdLimit;
+      b.textContent = "Show all " + rows.length;
+      b.onclick = function () { state.pdLimit = rows.length; renderPredictions(); };
+    });
     $("pd-csv").disabled = !rows.length;
     $("pd-csv").onclick = function () {
       var blob = new Blob([pdCsv(rows)], { type: "text/csv" }), url = URL.createObjectURL(blob), dl = document.createElement("a");
@@ -2324,13 +2345,15 @@
     $("sym-compare").hidden = true;
     var syms = symbols();
     var status = $("status"), outlook = $("outlook");
-    if (!syms.length) {
-      status.textContent = "No predictions yet.";
+    var wanted = decodeURIComponent((location.hash || "").replace("#", ""));
+    state.view = wanted === "scorecard" ? "scorecard" : wanted.indexOf("compare") === 0 ? "compare" : wanted === "analysis" ? "analysis" : wanted === "pricerange" ? "pricerange" : (wanted === "predictions" || wanted.indexOf("predictions/") === 0) ? "predictions" : wanted === "methodology" ? "methodology" : null;
+    // Methodology is static text, so it renders before the data has loaded; every other view waits for it.
+    if (!syms.length && state.view !== "methodology") {
+      ["home", "scorecard", "analysis", "pricerange", "predictions", "method", "compare"].forEach(function (id) { $(id).hidden = true; });
+      status.textContent = state.loaded ? "No predictions yet." : "Loading…";
       status.hidden = false; outlook.hidden = true;
       return;
     }
-    var wanted = decodeURIComponent((location.hash || "").replace("#", ""));
-    state.view = wanted === "scorecard" ? "scorecard" : wanted.indexOf("compare") === 0 ? "compare" : wanted === "analysis" ? "analysis" : wanted === "pricerange" ? "pricerange" : (wanted === "predictions" || wanted.indexOf("predictions/") === 0) ? "predictions" : wanted === "methodology" ? "methodology" : null;
     if (wanted === "watchlist") { state.homeGroup = "watch"; state.homeView = "cards"; history.replaceState(null, "", "#home"); }
     $("scorecard").hidden = state.view !== "scorecard";
     $("analysis").hidden = state.view !== "analysis";
@@ -2347,7 +2370,7 @@
       state.pdLimit = PD_PAGE;
       renderTabs();
       $("sym-title").textContent = "Predictions";
-      $("sym-name").textContent = "Every forecast, open and resolved, including misses";
+      $("sym-name").textContent = "Every forecast, open and resolved, with misses";
       $("sym-price").hidden = true;
       renderPredictions();
       return;
@@ -2357,7 +2380,7 @@
       status.hidden = true; outlook.hidden = true; $("home").hidden = true;
       renderTabs();
       $("sym-title").textContent = "Methodology";
-      $("sym-name").textContent = "How forecasts are made and scored, and the limits";
+      $("sym-name").textContent = "How forecasts are made and scored";
       $("sym-price").hidden = true;
       renderMethod();
       return;
@@ -2367,7 +2390,7 @@
       status.hidden = true; outlook.hidden = true; $("home").hidden = true;
       renderTabs();
       $("sym-title").textContent = "Price vs Range";
-      $("sym-name").textContent = "Which symbols trade below (or above) their forecast range, and what happened after past breaches";
+      $("sym-name").textContent = "Where price sits against each forecast range";
       $("sym-price").hidden = true;
       renderPriceRange();
       return;
@@ -2388,7 +2411,7 @@
       status.hidden = true; outlook.hidden = true; $("home").hidden = true;
       renderTabs();
       $("sym-title").textContent = "Compare";
-      $("sym-name").textContent = "Forecast ranges side by side, as % moves from each start price";
+      $("sym-name").textContent = "Forecast ranges side by side, as % moves";
       $("sym-price").hidden = true;
       renderCompare(wanted);
       return;
@@ -2398,7 +2421,7 @@
       status.hidden = true; outlook.hidden = true; $("home").hidden = true;
       renderTabs();
       $("sym-title").textContent = "Scorecard";
-      $("sym-name").textContent = "Scored forecasts, and whether the AI beats a no-view baseline";
+      $("sym-name").textContent = "Does the AI beat a no-view baseline?";
       $("sym-price").hidden = true;
       renderScorecard();
       return;
@@ -2408,7 +2431,7 @@
       status.hidden = true; outlook.hidden = true; $("home").hidden = false;
       renderTabs();
       $("sym-title").textContent = "Outlook Lab";
-      $("sym-name").textContent = "AI forecast ranges scored against a no-view volatility baseline";
+      $("sym-name").textContent = "AI forecast ranges vs no-view baselines";
       $("sym-price").hidden = true;
       renderHome();
       return;
@@ -2447,6 +2470,8 @@
   window.addEventListener("resize", function () { if (!$("home").hidden && state.homeView === "map") renderHome(); if (!$("compare").hidden) renderCompare(location.hash.replace("#", "")); });
   window.addEventListener("hashchange", function () { state.horizon = state.fromHome || null; state.fromHome = null; render(); window.scrollTo(0, 0); });
 
+  fetchMethod().catch(function () {});  // ~10 KB; prefetched so the Methodology tab opens without a second wait
+  if (/^#methodology$/.test(location.hash)) render();
   Promise.all([
     load("data/predictions.json"),
     load("data/summary.json").catch(function () { return null; }),
@@ -2470,6 +2495,7 @@
     state.prices = r[2] || {};
     Object.keys(state.prices).forEach(function (k) { var m = state.prices[k]; Object.keys(m).forEach(function (d) { if (typeof m[d] !== "number" || !isFinite(m[d])) delete m[d]; }); });
     state.events = (r[3] && Array.isArray(r[3].events)) ? r[3].events : [];
+    state.loaded = true;
     render();
   }).catch(function () {
     $("status").textContent = "Could not load predictions.";

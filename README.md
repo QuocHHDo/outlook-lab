@@ -31,7 +31,7 @@ Running cost: $0. The model step is run by you inside Claude on your own subscri
 
 ## What the site shows
 
-- **Overview:** a treemap of every symbol (color is the AI chance of finishing up; size is range width, market value, or equal), a card view with sorting and filters (including Watching), a short status block (latest update, scores so far, blind count, recent shocks) linking to Analysis and the Scorecard, and upcoming events.
+- **Overview:** the Scorecard verdict first, then a treemap of every symbol (color is the AI chance of finishing up on a fixed 40–60% scale, with a note on how bunched the values are; size is equal by default, or range width or market value), a card view with sorting and filters (including Watching), a short status block (latest update, scores so far, blind count, recent shocks) linking to Analysis and the Scorecard, and upcoming events.
 - **Scorecard (`#scorecard`):** progress toward the 10-resolved unlock, AI vs three baselines, coverage by horizon, a reliability diagram for the chance-up number, blind vs not blind, and when predictions come due.
 - **Symbol pages:** a TradingView-style chart (self-hosted Lightweight Charts) with the forecast cone, zoom from 1 month to 5 years, log scale, optional layers (earlier forecasts, events, resolved outcomes, candles), plus ranges, catalysts with sources, events and past predictions.
 - **Price vs Range (`#pricerange`):** last close against each open AI range, ranked by position in the range, plus a breach log (`data/breach_log.json`, built by `scripts/breaches.py`) that records what happened after a close fell below the AI low, against an ordinary-day yardstick. Research context, not a signal.

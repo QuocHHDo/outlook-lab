@@ -30,7 +30,7 @@
 <header class="head">
   <div>
     <h1 id="sym-title">Outlook Lab</h1>
-    <p id="sym-name" class="muted">AI forecast ranges scored against a no-view volatility baseline</p>
+    <p id="sym-name" class="muted">AI forecast ranges vs no-view baselines</p>
     <p id="sym-price" class="price" hidden></p>
   </div>
   <div class="head-right"><div class="head-actions"><button id="sym-star" class="star-btn" type="button" aria-pressed="false" hidden>☆ Watch</button><a id="sym-compare" class="cmp-link" hidden>Compare</a><button id="theme-btn" type="button" aria-label="Switch colour theme"></button></div></div>
@@ -41,6 +41,7 @@
 <p id="status" class="muted">Loading…</p>
 
 <section id="home" class="card" aria-label="Market overview" hidden>
+  <div id="home-verdict" class="verdict" role="status"></div>
   <div class="card-head">
     <div class="title-row"><h2>Market overview</h2><span class="chip">Predictions · the model's judgment, not advice</span></div>
     <p id="home-updated" class="muted" style="font-size:12px"></p>
@@ -51,16 +52,17 @@
     <div class="mapbar">
       <div id="home-view" class="horizon-pick" role="group" aria-label="View"></div>
       <div id="home-size" class="horizon-pick" role="group" aria-label="Tile size"></div>
-      <span class="scalebar" id="home-scale">Chance up: 30%<i></i>70%</span>
+      <span class="scalebar" id="home-scale">Chance up: 40%<i></i>60%</span>
     </div>
     <div class="filters">
       <div id="home-group" class="horizon-pick" role="group" aria-label="Which symbols"></div>
       <div id="home-sort" class="horizon-pick" role="group" aria-label="Sort cards"></div>
       <a id="home-cmp" class="cmp-link" hidden>Compare watched</a>
     </div>
+    <p id="home-scale-note" class="muted scale-note" hidden></p>
     <div id="home-map" class="tmap" role="img" aria-label="Treemap of AI chance of going up, by symbol"></div>
     <div id="home-grid" class="hgrid"></div>
-    <p class="muted" style="font-size:12px">Map: color is the AI's chance of finishing up (teal above 50%, red below, gray near 50%). The white bar in each tile is the AI's 80% range on one shared scale, with the thin line marking the price when predicted. Tile size is the AI's range width (how uncertain the forecast is), or market value (square root of market cap for stocks, fund size for ETFs, so mega-caps do not swallow the map) when you pick that option. Fund size and stock market cap are not comparable measures, so treat the map as a picture, not a ranking. Cards: all share one scale, so ranges compare directly. Click any tile or card for the full analysis.</p>
+    <p class="muted" style="font-size:12px">Map: color is the AI's chance of finishing up, from red at 40% or below, through gray at 50%, to teal at 60% or above. The white bar in each tile is the AI's 80% range on one shared scale, with the thin line marking the price when predicted. Tiles are equal in size by default; you can size them by the AI's range width (how uncertain the forecast is) or by market value (square root of market cap for stocks, fund size for ETFs, so mega-caps do not swallow the map). Fund size and stock market cap are not comparable measures, so treat the map as a picture, not a ranking. Cards: all share one scale, so ranges compare directly. Click any tile or card for the full analysis.</p>
   </div>
   <div class="section">
     <h3 class="eyebrow">Status</h3>
@@ -145,7 +147,7 @@
       <div id="pd-status" class="horizon-pick" role="group" aria-label="Status"></div>
       <div id="pd-blind" class="horizon-pick" role="group" aria-label="Blind or not"></div>
     </div>
-    <p id="pd-count" class="muted" style="font-size:13px;margin:0"></p>
+    <div class="pd-countbar"><p id="pd-count" class="muted" style="font-size:13px;margin:0"></p><button id="pd-all" type="button" class="an-more" hidden></button></div>
     <div class="tablewrap">
       <table>
         <thead>
@@ -158,7 +160,7 @@
         <tbody id="pd-body"></tbody>
       </table>
     </div>
-    <div class="an-foot"><button id="pd-more" type="button" class="an-more" hidden></button></div>
+    <div class="an-foot"><button id="pd-more" type="button" class="an-more" hidden></button><button id="pd-all2" type="button" class="an-more" hidden></button></div>
     <div id="pd-errata" hidden></div>
     <p class="muted" style="font-size:12px;margin:0">Open forecasts show their due date. Held means the close landed inside the 80% range. Blind forecasts were locked in a public commit before any baseline was computed. The CSV holds the rows matching the current filters. Not financial advice.</p>
   </div>
