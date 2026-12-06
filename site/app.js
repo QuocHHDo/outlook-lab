@@ -93,6 +93,23 @@
     box.insertBefore(el("p", "† marks predictions with a published note (" + order.map(function (k) { return hit[k].n; }).reduce(function (a, b) { return a + b; }, 0) + " of the rows here):", "errata-k"), box.firstChild);
     host.appendChild(box);
   }
+  // model provenance (optional; predictions made before it was recorded say so)
+  var PROV_KEYS = ["model_name", "model_version", "prompt_version", "prompt_hash", "generated_at"];
+  function provOf(p) { var v = p && p.provenance; return v && typeof v === "object" && v.model_name ? v : null; }
+  function provText(p) {
+    var v = provOf(p);
+    if (!v) return "Model: not recorded (made before model provenance was logged)";
+    var parts = ["Model: " + v.model_name + (v.model_version && v.model_version !== v.model_name ? " (" + v.model_version + ")" : "")];
+    var pr = [];
+    if (v.prompt_version) pr.push(v.prompt_version);
+    if (v.prompt_hash) pr.push(String(v.prompt_hash).slice(0, 15) + "…");
+    if (pr.length) parts.push("prompt " + pr.join(", "));
+    if (v.generated_at) {
+      var d = new Date(v.generated_at);
+      parts.push("generated " + (isNaN(d) ? v.generated_at : d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" })));
+    }
+    return parts.join(" · ");
+  }
   function forSymbol(sym) { return state.preds.filter(function (p) { return p.symbol === sym; }); }
   function latestByHorizon(list) {
     var map = {};
@@ -1302,6 +1319,8 @@
 
     var notes = $("notes"), wrap = $("notes-wrap");
     if (cur.notes) { notes.textContent = cur.notes; wrap.hidden = false; } else { wrap.hidden = true; }
+    var pv = $("provenance"); pv.textContent = provText(cur);
+    if (provOf(cur) && provOf(cur).prompt_hash) pv.title = provOf(cur).prompt_hash; else pv.removeAttribute("title");
     var en = $("errata-note"), er = errataFor(cur); clear(en); en.hidden = !er.length;
     if (er.length) en.appendChild(errataNote(er));
 
@@ -1738,13 +1757,14 @@
   function pdCsv(rows) {
     function q(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
     var head = ["id", "made_at", "symbol", "horizon", "resolves_on", "price_at_prediction", "ai_low", "ai_high", "ai_level", "ai_prob_up",
-      "baseline_method", "baseline_low", "baseline_high", "blind", "status", "close", "close_date", "ai_result", "baseline_result", "errata"];
+      "baseline_method", "baseline_low", "baseline_high", "blind", "status", "close", "close_date", "ai_result", "baseline_result", "errata"].concat(PROV_KEYS);
     var lines = [head.join(",")];
     rows.forEach(function (p) {
       var r = p.result || {};
       lines.push([p.id, p.made_at, p.symbol, p.horizon, p.resolves_on, p.price_at_prediction, p.ai.low, p.ai.high, p.ai.level, p.ai.prob_up,
         p.baseline.method, p.baseline.low, p.baseline.high, p.blind ? "yes" : "no", pdStatus(p), r.close, r.close_date,
-        r.ai && r.ai.result, r.baseline && r.baseline.result, errataFor(p).map(function (e) { return e.id; }).join(";")].map(q).join(","));
+        r.ai && r.ai.result, r.baseline && r.baseline.result, errataFor(p).map(function (e) { return e.id; }).join(";")]
+        .concat(PROV_KEYS.map(function (k) { var v = provOf(p); return v ? v[k] : k === "model_name" ? "not recorded" : ""; })).map(q).join(","));
     });
     return lines.join("\n") + "\n";
   }

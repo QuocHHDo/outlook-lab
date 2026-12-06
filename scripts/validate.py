@@ -21,6 +21,28 @@ def check_range(errors, pid, name, obj):
         errors.append(f"{pid}: {name}.level must be between 0 and 1")
 
 
+PROMPT_HASH = re.compile(r"^sha256:[0-9a-f]{64}$")
+ISO_UTC = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?Z$")
+
+
+def check_provenance(errors, pid, prov):
+    """Optional on each prediction; older ones have none and show "model: not recorded"."""
+    if not isinstance(prov, dict):
+        errors.append(f"{pid}: provenance must be an object")
+        return
+    for key in ("model_name", "model_version"):
+        if not (isinstance(prov.get(key), str) and prov[key].strip()):
+            errors.append(f"{pid}: provenance.{key} must be a non-empty string")
+    if not (prov.get("prompt_version") or prov.get("prompt_hash")):
+        errors.append(f"{pid}: provenance needs prompt_version or prompt_hash (or both)")
+    if "prompt_version" in prov and not (isinstance(prov["prompt_version"], str) and prov["prompt_version"].strip()):
+        errors.append(f"{pid}: provenance.prompt_version must be a non-empty string")
+    if "prompt_hash" in prov and not (isinstance(prov["prompt_hash"], str) and PROMPT_HASH.match(prov["prompt_hash"])):
+        errors.append(f"{pid}: provenance.prompt_hash must look like sha256:<64 lowercase hex> (scripts/repeatability.py --hash FILE)")
+    if not (isinstance(prov.get("generated_at"), str) and ISO_UTC.match(prov["generated_at"])):
+        errors.append(f"{pid}: provenance.generated_at must be a UTC time like 2026-12-07T15:02:11Z")
+
+
 def validate(predictions, locks=None):
     errors, seen = [], set()
     locks = locks or {}
@@ -63,6 +85,8 @@ def validate(predictions, locks=None):
         prob = (p.get("ai") or {}).get("prob_up")
         if prob is not None and not (isinstance(prob, (int, float)) and 0 <= prob <= 1):
             errors.append(f"{pid}: ai.prob_up must be between 0 and 1")
+        if "provenance" in p:
+            check_provenance(errors, pid, p["provenance"])
     return errors
 
 

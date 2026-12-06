@@ -74,7 +74,8 @@ Three baselines are scored: zero-drift implied-vol, a drift baseline (6% a year)
 | `data/themes.json` | Event themes: which symbol pages show an event and which fund measures its move |
 | `docs/example_prediction.json` | Shape of one prediction (illustrative numbers, not a real forecast) |
 | `data/breach_log.json` | Generated: closes below an AI range low and the returns that followed |
-| `scripts/` | `breaches.py`, `baseline.py`, `fetch_prices.py`, `validate.py`, `score.py`, `verify_lock_published.py` |
+| `data/errata.json` | Published notes on past predictions (they are never edited); shown next to the predictions they match |
+| `scripts/` | `breaches.py`, `baseline.py`, `fetch_prices.py`, `validate.py`, `score.py`, `verify_lock_published.py`, `repeatability.py` (rerun spread of the same prompt; run by hand) |
 | `site/index.html`, `site/style.css`, `site/app.js`, `site/lightweight-charts.js` | The public page, its styles and script, and the self-hosted chart library |
 | `tests/test_score.py` | `python -m pytest tests` |
 

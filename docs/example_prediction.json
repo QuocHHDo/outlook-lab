@@ -1,5 +1,5 @@
 {
-  "_note": "EXAMPLE ONLY. The AI range, probability and catalysts below are made up to show the shape; this is not a real forecast. The baseline numbers come from SPY quotes on 2026-11-25.",
+  "_note": "EXAMPLE ONLY. The AI range, probability and catalysts below are made up to show the shape; this is not a real forecast. The baseline numbers come from SPY quotes on 2026-11-25. provenance is optional and illustrative here; record the real values for each run.",
   "id": "2026-11-25_SPY_1w",
   "symbol": "SPY",
   "made_at": "2026-11-25",
@@ -21,5 +21,12 @@
     "base": [{ "text": "Example base point", "source": "https://example.com/source" }],
     "bear": [{ "text": "Example bear point", "source": "https://example.com/source" }]
   },
-  "status": "open"
+  "status": "open",
+  "provenance": {
+    "model_name": "Claude Opus 5.5",
+    "model_version": "claude-opus-5-5",
+    "prompt_version": "weekly-run-v1",
+    "prompt_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "generated_at": "2026-11-25T17:40:02Z"
+  }
 }

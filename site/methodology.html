@@ -119,6 +119,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 </ol>
 <p>A prediction marked blind must match its lock exactly, and the lock's timestamp must be earlier than the time implied volatility was read, or the validation step fails. The two commits and their timestamps are public in the repository history.</p>
 
+<h2 id="repeatability">Repeatability</h2>
+<p>A forecast is one draw from the model. Asked the same question again, it can give a different range, and if that rerun spread is as large as the gap between the AI and a baseline, a win or a loss against the baseline can be noise. Repeatability measures that spread.</p>
+<ol>
+<li>Run the same prompt N times on the same inputs: same symbols, horizons, start prices and news, a fresh chat each time, and the same prompt text (same <code>prompt_hash</code>).</li>
+<li>Save each run's ranges as a JSON file in the <code>predictions.json</code> shape.</li>
+<li>Run <code>python scripts/repeatability.py runs/</code>. For each symbol and horizon it reports the standard deviation and full range of the low and high (as % of the start price), of the range width, and of the chance up (in percentage points). It also reports, when the runs carry a baseline, the AI's average gap from the baseline, so the two can be compared. It warns if runs used different prompts or start prices.</li>
+</ol>
+<p>Reruns are never scored and never replace a published prediction. No repeatability results have been published yet; when they are, the numbers and the prompt hash will be linked here.</p>
+<p><strong>Model provenance.</strong> New predictions can record the model name and version, the prompt version and/or a <code>sha256</code> hash of the prompt text (<code>python scripts/repeatability.py --hash prompt.txt</code>), and the time the model produced the range. They appear on each prediction and in the CSV export. Predictions made before this was recorded show <em>model: not recorded</em>.</p>
+
 <h2>Where the data comes from</h2>
 <ul>
 <li>Prices, quotes and option implied volatility: read-only access through Robinhood's MCP connection.</li>
@@ -132,7 +142,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 <div class="warn"><strong>Not investment advice.</strong> These are an AI model's judgments, kept for evaluation. One week of data, or even a few months, cannot separate skill from luck. Forecasts for different symbols on the same date are strongly correlated (a market-wide drop misses many ranges at once), so a hundred predictions are far fewer than a hundred independent tests.</div>
 <ul>
 <li>Several of the sector ranges were made intraday, not at a close, and the notes state the time.</li>
-<li>The model's forecasts are subjective and unrepeatable: asking again could give different ranges.</li>
+<li>The model's forecasts are subjective: asking again can give different ranges. See <a href="#repeatability">Repeatability</a> for how that spread is measured.</li>
 <li>Past predictions are never edited or re-scored. Known problems with them are published as notes in <code>data/errata.json</code> and shown next to the predictions they affect (marked &dagger;); a corrected forecast, if any, is made as a new prediction.</li>
 </ul>
 
