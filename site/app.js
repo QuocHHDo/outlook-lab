@@ -748,16 +748,90 @@
     host.appendChild(svg);
   }
 
+  // ---- honest headline framing: shared by the Scorecard, Overview and symbol pages ----
+  var BSHORT = { baseline: "implied-vol", baseline_drift: "drift (6%/yr)", baseline_realized: "realized-vol (60d)", baseline_analyst: "analyst-target" };
+  var METRIC_LABEL = { interval_score: "interval score", brier_up: "Brier (chance up)" };
+  var COV_TARGET = 80;
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : (many || one + "s")); }
+  function andList(a) { return a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function headline(s) {
+    s = s || {};
+    return s.headline || { horizons: [], n_total: s.n_total || 0, n_open: s.n_open || 0, n_resolved: s.n_resolved || 0, n_weeks: null };
+  }
+  // "45 resolved rows from 1 independent week"
+  function sampleText(s) {
+    var h = headline(s);
+    return plural(h.n_resolved, "resolved row") + (h.n_weeks != null ? " from " + plural(h.n_weeks, "independent week") : "");
+  }
+  // more than 5 points above an 80% target: too wide; more than 5 below: overconfident
+  function covLabel(cov) {
+    var gap = cov * 100 - COV_TARGET;
+    return gap > 5 ? "ranges too wide" : gap < -5 ? "overconfident" : "calibrated";
+  }
+  function covText(cov) { return "AI ranges held " + pct(cov) + " of the time (target " + COV_TARGET + "%): " + covLabel(cov) + "."; }
+  function weeksCaveat(s) {
+    if (s.first_comparison_ready) return sampleText(s) + ". Still a small sample: gaps this size can be noise.";
+    return "Too few independent weeks to tell: " + sampleText(s) + "; a first comparison needs " + (s.min_weeks_for_first_comparison || 8) + ".";
+  }
+  function baselineWho(names) {
+    return "the " + andList(names.map(function (n) { return BSHORT[n] || n; })) + (names.length > 1 ? " baselines" : " baseline");
+  }
+  function verdictLine(s, metric) {
+    var v = s.verdict && s.verdict[metric];
+    if (!v || !v.toughest || !v.toughest.length) return null;
+    var r = v.by_baseline[v.toughest[0]], h = headline(s);
+    var nums = "AI " + r.ai.toFixed(3) + " vs " + r.baseline.toFixed(3) + "; lower is better" + (r.n < h.n_resolved ? "; on the " + r.n + " rows it covers" : "");
+    var text = v.ai_ahead
+      ? "Currently ahead of every baseline on " + METRIC_LABEL[metric] + "; the closest " + (v.toughest.length > 1 ? "are " : "is ") + baselineWho(v.toughest) + " (" + nums + ")."
+      : "Currently NOT beating " + baselineWho(v.toughest) + " on " + METRIC_LABEL[metric] + " (" + nums + ").";
+    return { text: text, ahead: !!v.ai_ahead };
+  }
+  function longHorizonLines(s) {
+    var lh = (s && s.long_horizon) || {}, out = [];
+    ["1y", "5y"].forEach(function (k) {
+      var g = lh[k]; if (!g) return;
+      var t = HLABEL[k] + ": " + plural(g.n_total, "prediction") + ", long-horizon, " + (g.first_resolves_on ? "unresolved until " + fmtDate(g.first_resolves_on) : "all resolved");
+      if (g.n_short_of_horizon) t += " (" + g.n_short_of_horizon + " of them resolve well short of " + HLABEL[k].replace(/^1 /, "one ") + ", at the date stored with the prediction)";
+      if (g.comparison_meaningful === false) t += ". Baseline comparison not meaningful: no options are listed that far out, and a zero-drift baseline is easy to beat over years";
+      out.push(t + ".");
+    });
+    return out;
+  }
+  // The verdict box: computed from summary.json, never hardcoded.
+  function renderVerdict(host, compact) {
+    clear(host);
+    var s = state.summary || {}, h = headline(s), need = s.min_resolved_for_comparison || 10;
+    host.appendChild(el("span", "Verdict", "verdict-k"));
+    if (!s.comparison_ready) {
+      host.appendChild(el("p", "Too early for a verdict: " + h.n_resolved + " of " + need + " headline predictions resolved.", "verdict-main"));
+      return;
+    }
+    var main = verdictLine(s, "interval_score");
+    host.appendChild(el("p", (main ? main.text + " " : "") + weeksCaveat(s), "verdict-main"));
+    var sub = el("ul", undefined, "verdict-sub");
+    var br = verdictLine(s, "brier_up");
+    if (br) sub.appendChild(el("li", br.text));
+    var cov = s.overall && s.overall.ai ? s.overall.ai.coverage : null;
+    if (cov != null) sub.appendChild(el("li", covText(cov)));
+    if (sub.childNodes.length) host.appendChild(sub);
+  }
+
   function renderScorecard() {
-    var s = state.summary || {}, nRes = s.n_resolved || 0, need = s.min_resolved_for_comparison || 10;
-    var ready = !!s.comparison_ready;
+    var s = state.summary || {}, h = headline(s), nRes = h.n_resolved, need = s.min_resolved_for_comparison || 10;
+    var ready = !!s.comparison_ready, needW = s.min_weeks_for_first_comparison || 8;
     $("sc-updated").textContent = s.generated_at ? "Scores updated " + fmtDate(s.generated_at.slice(0, 10)) : "";
+    renderVerdict($("sc-verdict"), false);
     var pg = $("sc-progress"); clear(pg);
-    pg.appendChild(el("p", ready ? nRes + " predictions have resolved, enough for a first comparison. It is still a small sample, so differences are noise until the count is much larger."
-      : nRes + " of " + need + " predictions resolved. The comparison below unlocks at " + need + "; until then it is a preview of zeros and blanks, not evidence."));
-    var bar = el("div", undefined, "sc-bar"); var f = el("i"); f.style.width = Math.min(100, nRes / need * 100) + "%"; bar.appendChild(f); pg.appendChild(bar);
-    pg.appendChild(el("p", state.preds.length + " predictions total, " + (s.n_open != null ? s.n_open : state.preds.length - nRes) + " still open.", "sc-note"));
-    pg.appendChild(el("p", "Read the count with care: predictions made in the same week for different symbols move together, so they are not independent tests. The number of truly independent weeks, not the number of rows, is what sets how much to trust a result.", "sc-note"));
+    pg.appendChild(el("p", !ready ? nRes + " of " + need + " headline predictions resolved. The comparison below unlocks at " + need + "; until then it is a preview of zeros and blanks, not evidence."
+      : s.first_comparison_ready ? sampleText(s) + ", enough for a first comparison. It is still a small sample, so differences are noise until the count is much larger."
+      : sampleText(s) + ". The table below fills in from " + need + " resolved rows, but rows from the same week move together, so a first comparison needs " + needW + " independent weeks. Until then, treat every gap as noise."));
+    var prog = h.n_weeks != null ? h.n_weeks / needW : nRes / need;
+    var bar = el("div", undefined, "sc-bar"); var f = el("i"); f.style.width = Math.min(100, prog * 100) + "%"; bar.appendChild(f); pg.appendChild(bar);
+    if (h.n_weeks != null) pg.appendChild(el("p", plural(h.n_weeks, "independent week") + " of the " + needW + " a first comparison needs.", "sc-note"));
+    var hz = (h.horizons || []).map(function (k) { return HLABEL[k] || k; });
+    pg.appendChild(el("p", h.n_total + " headline predictions" + (hz.length ? " (" + andList(hz) + ")" : "") + ": " + h.n_resolved + " resolved, " + h.n_open + " open. These are the only rows in the numbers below.", "sc-note"));
+    longHorizonLines(s).forEach(function (t) { pg.appendChild(el("p", t, "sc-note")); });
+    pg.appendChild(el("p", "Read the count with care: predictions made in the same week for different symbols move together, so they are not independent tests. The number of independent weeks (distinct weeks with resolved predictions), not the number of rows, is what sets how much to trust a result.", "sc-note"));
 
     var names = [["ai", "AI range"], ["baseline", "Implied-vol baseline"], ["baseline_drift", "Drift baseline (6%/yr)"], ["baseline_realized", "Realized-vol baseline (60d)"], ["baseline_analyst", "Analyst-target baseline (Street)"]];
     var cols = [["coverage", "Held (target 80%)", function (v) { return pct(v); }, null],
@@ -784,6 +858,7 @@
       t.appendChild(tr);
     });
     host.appendChild(t);
+    host.appendChild(el("p", "Headline horizons only" + (hz.length ? " (" + andList(hz) + ")" : "") + ": " + sampleText(s) + ". 1-year and 5-year predictions are kept out of these averages.", "sc-note"));
     host.appendChild(el("p", "Interval score and width are divided by the start price so symbols compare; lower is better. Brier scores the chance-up number (0.25 is what 50/50 earns; lower is better). The baselines have no view: the implied-vol baseline centers on today's price, the drift baseline assumes a 6% yearly rise, and the realized-vol baseline uses the last 60 trading days instead of options. For Brier, the implied-vol and realized-vol baselines say 50/50; the drift baseline says whatever chance of finishing up its own 6% drift implies, so it is the directional benchmark the AI's chance-up has to beat. A coverage far above 80% means the range is too wide to be useful, far below means overconfident.", "sc-note"));
 
     var cov = $("sc-cov"); clear(cov);
@@ -798,10 +873,17 @@
       if (g && g.ai && g.ai.coverage != null) { var ff = el("i"); ff.style.width = (g.ai.coverage * 100) + "%"; b.appendChild(ff); }
       var tg = el("u"); tg.style.left = "80%"; b.appendChild(tg);
       box.appendChild(b);
-      box.appendChild(el("small", (g ? g.n : 0) + " of " + total + " resolved"));
+      var lh = (s.long_horizon || {})[h];
+      if (lh && lh.first_resolves_on && !(g && g.n)) {
+        box.appendChild(el("small", total + " predictions, long-horizon, unresolved until " + fmtDate(lh.first_resolves_on)));
+        if (lh.comparison_meaningful === false) box.appendChild(el("small", "Baseline comparison not meaningful"));
+      } else {
+        box.appendChild(el("small", (g ? g.n : 0) + " of " + total + " resolved" + (g && g.ai && g.ai.coverage != null ? " · " + covLabel(g.ai.coverage) : "")));
+      }
       wrap.appendChild(box);
     });
     cov.appendChild(wrap);
+    cov.appendChild(el("p", "More than 5 points above the 80% target reads as ranges too wide, more than 5 below as overconfident, otherwise calibrated. With " + sampleText(s) + ", none of these labels is settled.", "sc-note"));
 
     var rel = $("sc-rel"); clear(rel);
     var bins = (s.calibration || []), W = 300, H = 300, pad = 44;
@@ -838,7 +920,7 @@
 
   function renderBrief() {
     var host = $("home-brief"); clear(host);
-    var s = state.summary || {}, nTot = state.preds.length, nRes = s.n_resolved || 0;
+    var s = state.summary || {}, nTot = state.preds.length, nRes = headline(s).n_resolved;
     var dates = {}; state.preds.forEach(function (p) { dates[p.made_at] = true; });
     var ds = Object.keys(dates).sort(), last = ds[ds.length - 1];
     var ul = el("ul", undefined, "changes");
@@ -855,9 +937,9 @@
     }
     var open = state.preds.filter(function (p) { return p.status !== "resolved"; });
     var due = open.map(function (p) { return p.resolves_on; }).sort()[0];
-    var cov = s.overall && s.overall.ai ? s.overall.ai.coverage : null;
+    var cov = s.overall && s.overall.ai ? s.overall.ai.coverage : null, hd = headline(s);
     item("Scores", nRes
-      ? nRes + " of " + nTot + " resolved; AI ranges held " + pct(cov) + " of the time (target 80%)."
+      ? sampleText(s) + " (of " + hd.n_total + " headline predictions)." + (cov != null ? " " + covText(cov) : "") + (s.first_comparison_ready ? "" : " Too few independent weeks to tell.")
       : "Nothing has resolved yet. The first come due " + (due ? fmtDate(due) : "soon") + "; the baseline comparison unlocks at " + (s.min_resolved_for_comparison || 10) + ".", "#scorecard", "Scorecard →");
     var nb = s.n_blind || 0;
     item("Blind", nb ? nb + " of " + nTot + " were locked publicly before the baseline was computed." : "None of the current predictions are blind, so beating the baseline counts for less.", "#methodology", "How it works →");
@@ -933,7 +1015,8 @@
     if (!ev.length) ul.appendChild(el("li", "No scheduled events listed.", "muted"));
     var s = state.summary, r = $("home-record"); clear(r);
     r.appendChild(el("strong", "Track record:"));
-    r.appendChild(document.createTextNode(s && s.n_total ? " " + s.n_resolved + " of " + s.n_total + " predictions have resolved." + (s.comparison_ready ? "" : " Too few to compare with the baseline yet.") : " no predictions yet."));
+    var hr0 = headline(s), lhs = longHorizonLines(s);
+    r.appendChild(document.createTextNode(s && s.n_total ? " " + hr0.n_resolved + " of " + hr0.n_total + " headline predictions have resolved" + (hr0.n_weeks != null ? ", from " + plural(hr0.n_weeks, "independent week") : "") + "." + (s.comparison_ready ? "" : " Too few to compare with the baseline yet.") + (lhs.length ? " Long-horizon predictions (1 and 5 years) are counted apart." : "") : " no predictions yet."));
     $("home-updated").textContent = s && s.generated_at ? "Scores updated " + fmtDate(s.generated_at.slice(0, 10)) : "";
     var ea = state.earnings && state.earnings.as_of;
     if (ea && (Date.now() - Date.parse(ea + "T00:00:00Z")) / 864e5 > 8) $("home-updated").textContent += ". Earnings dates last checked " + fmtDate(ea) + ", so the earnings flag may be out of date.";
@@ -1087,9 +1170,10 @@
     strong.style.fontWeight = "600";
     t.appendChild(strong);
     if (!s || !s.n_total) { t.appendChild(document.createTextNode(" no predictions yet.")); return; }
-    var msg = " " + s.n_resolved + " of " + s.n_total + " predictions have resolved. ";
+    var hd = headline(s);
+    var msg = " " + hd.n_resolved + " of " + hd.n_total + " headline predictions have resolved" + (hd.n_weeks != null ? ", from " + plural(hd.n_weeks, "independent week") : "") + ". ";
     if (s.comparison_ready) {
-      msg += "AI range held " + pct(s.overall.ai.coverage) + " of the time, baseline " + pct(s.overall.baseline.coverage) + (s.overall.baseline_drift ? ", drift baseline " + pct(s.overall.baseline_drift.coverage) : "") + ". Still a small sample.";
+      msg += covText(s.overall.ai.coverage) + " Implied-vol baseline held " + pct(s.overall.baseline.coverage) + (s.overall.baseline_drift ? ", drift baseline " + pct(s.overall.baseline_drift.coverage) : "") + ". " + (s.first_comparison_ready ? "Still a small sample." : "Too few independent weeks to tell.");
     } else {
       msg += "Too few to judge; the comparison with the baseline shows from " + s.min_resolved_for_comparison + ".";
     }

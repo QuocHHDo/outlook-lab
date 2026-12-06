@@ -55,6 +55,9 @@ Three baselines are scored: zero-drift implied-vol, a drift baseline (6% a year)
 - **Interval score** (Winkler, lower is better): range width plus a penalty for each dollar outside it, divided by the starting price so symbols are comparable. This rewards narrow ranges that still hold.
 - **Brier (up):** squared error of `ai.prob_up` against whether the close beat the starting price. The baseline has no view and uses 0.5.
 - The AI-vs-baseline comparison is shown only after **10** resolved predictions. Even then it is a small sample.
+- **Sample size is counted in independent weeks** (distinct weeks with resolved predictions), not rows: forecasts made the same week for different symbols move together. The site calls a result a first comparison only from **8** independent weeks; before that the Scorecard verdict says there are too few weeks to tell.
+- **Headline numbers** (verdict, coverage, the Scorecard table, calibration) cover the 1-week, 1-month and 6-month horizons. 1-year and 5-year predictions are reported apart as long-horizon, with the date they first resolve; the 5-year baseline comparison is flagged as not meaningful.
+- The **verdict** (`summary.json` → `verdict`) compares the AI with each baseline on the rows both have, and names the toughest baseline per metric. A tie is not a win.
 - Closes are raw (not dividend-adjusted) because `price_at_prediction` is a raw quote.
 
 ## Layout

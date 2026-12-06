@@ -107,6 +107,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 <li><strong>Brier score:</strong> squared error of the chance-up number. The baselines have no view and use 50%.</li>
 </ul>
 <p>Closes are raw, unadjusted prices, because the starting price is a raw quote. ETFs that pay a dividend inside the window will drop by the dividend on the ex-date, which slightly favors ranges centered lower. Comparisons against the baselines only appear after 10 predictions have resolved. Before that the sample is too small to mean anything, and the site says so.</p>
+<p>Sample size is counted in <strong>independent weeks</strong> (distinct weeks with resolved predictions), not rows, because forecasts made the same week for different symbols move together. The Scorecard's verdict says there are too few weeks to tell until there are 8. Its headline numbers cover the 1-week, 1-month and 6-month horizons; 1-year and 5-year predictions are listed apart until they resolve. The verdict compares the AI with each baseline on the predictions both have and names the toughest one; a tie is not a win. Coverage more than 5 points above the 80% target is labeled too wide, more than 5 below overconfident, otherwise calibrated.</p>
 
 <h2>Blind and non-blind predictions</h2>
 <p>The most obvious way to cheat, even by accident, is to write the AI range after seeing the baseline. The first batches were <strong>not blind</strong>: the baseline was visible when the ranges were written, and each one says so. Blind predictions follow this process:</p>

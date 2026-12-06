@@ -331,3 +331,64 @@ def test_analyst_baseline_skipped_without_fresh_prior_snapshot():
     assert "baseline_analyst" not in score.run([_analyst_pred()], {}, ratings_history={"A": {"2026-12-01": {"mean": 120}}})[0][0]
     assert "baseline_analyst" not in score.run([_analyst_pred()], {}, ratings_history={"A": {"2026-11-01": {"mean": 120}}})[0][0]
     assert "baseline_analyst" not in score.run([_analyst_pred()], {})[0][0]
+
+
+# ---- honest headline framing: independent weeks, verdict, long horizons ----
+
+def test_batches_in_the_same_week_count_as_one_independent_week():
+    assert score.batch_week("2026-11-25") == score.batch_week("2026-11-26") == "2026-W48"
+    assert score.batch_week("2026-12-04") == "2026-W49"
+    rows = [{"made_at": d} for d in ("2026-11-25", "2026-11-26", "2026-11-26", "2026-12-04")]
+    assert score.independent_weeks(rows) == ["2026-W48", "2026-W49"]
+
+
+def _resolved(pid, ai_is, base_is, real_is=None, ai_b=0.24, base_b=0.25):
+    res = {"close": 1.0, "close_date": "2026-12-04",
+           "ai": {"interval_score": ai_is, "brier_up": ai_b},
+           "baseline": {"interval_score": base_is, "brier_up": base_b}}
+    if real_is is not None:
+        res["baseline_realized"] = {"interval_score": real_is, "brier_up": 0.25}
+    return {"id": pid, "made_at": "2026-11-25", "horizon": "1w", "status": "resolved", "result": res}
+
+
+def test_verdict_names_the_toughest_baseline_on_paired_rows():
+    rows = [_resolved("a", 0.14, 0.15, real_is=0.13), _resolved("b", 0.14, 0.15, real_is=0.13)]
+    v = score.compare_to_baselines(rows)
+    assert v["interval_score"]["toughest"] == ["baseline_realized"]
+    assert v["interval_score"]["ai_ahead"] is False
+    assert v["interval_score"]["by_baseline"]["baseline_realized"] == {"n": 2, "ai": 0.14, "baseline": 0.13}
+    # Brier: both 50/50 baselines tie as toughest, and the AI is strictly ahead of both
+    assert v["brier_up"]["toughest"] == ["baseline", "baseline_realized"]
+    assert v["brier_up"]["ai_ahead"] is True
+
+
+def test_verdict_pairs_rows_and_a_tie_is_not_a_win():
+    # realized baseline only exists on row b, where the AI is much worse; the pairing must use row b only
+    rows = [_resolved("a", 0.05, 0.10), _resolved("b", 0.20, 0.20, real_is=0.10)]
+    v = score.compare_to_baselines(rows)
+    assert v["interval_score"]["by_baseline"]["baseline_realized"] == {"n": 1, "ai": 0.2, "baseline": 0.1}
+    assert v["interval_score"]["toughest"] == ["baseline_realized"]
+    tie = score.compare_to_baselines([_resolved("c", 0.10, 0.10, ai_b=0.25)])
+    assert tie["interval_score"]["ai_ahead"] is False and tie["brier_up"]["ai_ahead"] is False
+
+
+def test_headline_excludes_long_horizons_and_reports_them_apart():
+    now = datetime(2026, 12, 10, tzinfo=timezone.utc)
+    preds = [make_pred("w1"), make_pred("m1", resolves="2026-12-24")]
+    for pid, h, due in (("y1", "1y", "2027-11-24"), ("y5", "5y", "2029-01-19"), ("y5b", "5y", "2031-11-25")):
+        p = make_pred(pid, resolves=due)
+        p["horizon"] = h
+        preds.append(p)
+    _, s = score.run(preds, {"SPY": {"2026-12-04": 108.0}}, now=now)
+    assert s["n_total"] == 5 and s["n_resolved"] == 1
+    # make_pred is always 1w; "m1" just resolves later, so it is the open headline row
+    assert s["headline"] == {"horizons": ["1w"], "n_total": 2, "n_open": 1, "n_resolved": 1,
+                             "n_weeks": 1, "weeks": ["2026-W48"]}
+    assert s["overall"]["n"] == 1
+    assert s["long_horizon"]["1y"] == {"n_total": 1, "n_resolved": 0, "first_resolves_on": "2027-11-24",
+                                       "last_resolves_on": "2027-11-24", "n_short_of_horizon": 0,
+                                       "comparison_meaningful": True}
+    assert s["long_horizon"]["5y"]["first_resolves_on"] == "2029-01-19"
+    assert s["long_horizon"]["5y"]["n_short_of_horizon"] == 1  # the 2029 one is ~2 years, not 5
+    assert s["long_horizon"]["5y"]["comparison_meaningful"] is False
+    assert s["first_comparison_ready"] is False and s["min_weeks_for_first_comparison"] == 8

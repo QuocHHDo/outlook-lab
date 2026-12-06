@@ -16,16 +16,27 @@ available, record whether the AI range and the baseline range held, plus:
 
 Coverage of an 80% range should be near 80% over many predictions. Far above means
 the ranges are too wide to be useful; far below means overconfident.
+
+Headline numbers (overall, verdict, calibration, by_blind) cover the short horizons only.
+1-year and 5-year predictions are reported separately under long_horizon, and the 5-year
+baseline comparison is flagged as not meaningful. Sample size is reported as independent
+weeks (distinct ISO weeks of made_at among resolved rows), because forecasts made in the
+same week for different symbols move together and are not independent tests.
 """
 import math
 from datetime import datetime, timezone
 from statistics import NormalDist
 
 from baseline import baseline_range, drift_range, hist_vol
-from common import load, parse_date, save
+from common import HORIZONS, load, parse_date, save
 
 MIN_RESOLVED_FOR_COMPARISON = 10
+MIN_WEEKS_FOR_FIRST_COMPARISON = 8
 MAX_GAP_DAYS = 4  # allow weekends/holidays between resolves_on and the last close
+LONG_HORIZONS = ("1y", "5y")          # reported apart from the headline numbers
+NOT_MEANINGFUL_HORIZONS = ("5y",)     # baseline comparison not meaningful (no options that far out)
+BASELINES = ("baseline", "baseline_drift", "baseline_realized", "baseline_analyst")
+VERDICT_METRICS = ("interval_score", "brier_up")
 
 
 def resolve_close(symbol_prices, resolves_on):
@@ -216,6 +227,64 @@ def calibration(resolved):
     return bins
 
 
+def batch_week(made_at):
+    """ISO year-week of a batch date, e.g. '2026-W48'.
+
+    Batches made in the same week share one market window (the Nov 25 and Nov 26, 2026
+    batches both start from the Nov 25 close and end Dec 4), so they count once.
+    """
+    year, week, _ = parse_date(made_at).isocalendar()
+    return f"{year}-W{week:02d}"
+
+
+def independent_weeks(rows):
+    return sorted({batch_week(p["made_at"]) for p in rows})
+
+
+def compare_to_baselines(resolved):
+    """AI vs each baseline per metric, paired on the rows where both have a score.
+
+    The toughest baseline is the one the AI trails by most (or leads by least). A tie is
+    not a win: ai_ahead is true only when the AI is strictly lower than every baseline.
+    """
+    out = {}
+    for metric in VERDICT_METRICS:
+        rows = {}
+        for name in BASELINES:
+            pairs = [(p["result"]["ai"][metric], p["result"][name][metric]) for p in resolved
+                     if metric in p["result"].get("ai", {}) and metric in p["result"].get(name, {})]
+            if pairs:
+                rows[name] = {"n": len(pairs), "ai": _mean([a for a, _ in pairs]),
+                              "baseline": _mean([b for _, b in pairs])}
+        if not rows:
+            continue
+        gaps = {name: r["ai"] - r["baseline"] for name, r in rows.items()}
+        worst = max(gaps.values())
+        toughest = [name for name in BASELINES if name in gaps and abs(gaps[name] - worst) < 1e-9]
+        out[metric] = {"toughest": toughest, "ai_ahead": worst < 0, "by_baseline": rows}
+    return out
+
+
+def long_horizon_summary(predictions):
+    out = {}
+    for horizon in LONG_HORIZONS:
+        rows = [p for p in predictions if p["horizon"] == horizon]
+        if not rows:
+            continue
+        pending = sorted(p["resolves_on"] for p in rows if p.get("status") != "resolved")
+        # rows whose resolves_on falls well short of the nominal horizon (e.g. a "5y" set to the longest option expiry)
+        short = [p for p in rows if (parse_date(p["resolves_on"]) - parse_date(p["made_at"])).days < 0.9 * HORIZONS[horizon]]
+        out[horizon] = {
+            "n_total": len(rows),
+            "n_resolved": len(rows) - len(pending),
+            "first_resolves_on": pending[0] if pending else None,
+            "last_resolves_on": pending[-1] if pending else None,
+            "n_short_of_horizon": len(short),
+            "comparison_meaningful": horizon not in NOT_MEANINGFUL_HORIZONS,
+        }
+    return out
+
+
 def run(predictions, prices, now=None, ratings_history=None):
     needs_price = []
     for pred in predictions:
@@ -238,6 +307,12 @@ def run(predictions, prices, now=None, ratings_history=None):
     for horizon in sorted({p["horizon"] for p in resolved}):
         by_horizon[horizon] = summarize_group([p for p in resolved if p["horizon"] == horizon])
 
+    # Headline numbers: short horizons only. Long horizons are counted apart (long_horizon).
+    head = [p for p in predictions if p["horizon"] not in LONG_HORIZONS]
+    head_resolved = [p for p in head if p.get("status") == "resolved"]
+    weeks = independent_weeks(head_resolved)
+    head_horizons = sorted({p["horizon"] for p in head}, key=lambda h: HORIZONS.get(h, 10 ** 6))
+
     latest = max((max(v) for v in prices.values() if v), default=None)
     summary = {
         "generated_at": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -245,14 +320,26 @@ def run(predictions, prices, now=None, ratings_history=None):
         "n_total": len(predictions),
         "n_open": len(predictions) - len(resolved),
         "n_resolved": len(resolved),
+        "headline": {
+            "horizons": head_horizons,
+            "n_total": len(head),
+            "n_open": len(head) - len(head_resolved),
+            "n_resolved": len(head_resolved),
+            "n_weeks": len(weeks),
+            "weeks": weeks,
+        },
+        "long_horizon": long_horizon_summary(predictions),
         "min_resolved_for_comparison": MIN_RESOLVED_FOR_COMPARISON,
-        "comparison_ready": len(resolved) >= MIN_RESOLVED_FOR_COMPARISON,
+        "comparison_ready": len(head_resolved) >= MIN_RESOLVED_FOR_COMPARISON,
+        "min_weeks_for_first_comparison": MIN_WEEKS_FOR_FIRST_COMPARISON,
+        "first_comparison_ready": len(weeks) >= MIN_WEEKS_FOR_FIRST_COMPARISON,
         "n_blind": sum(1 for p in predictions if p.get("blind")),
-        "overall": summarize_group(resolved),
-        "calibration": calibration(resolved),
+        "overall": summarize_group(head_resolved),
+        "verdict": compare_to_baselines(head_resolved),
+        "calibration": calibration(head_resolved),
         "by_horizon": by_horizon,
-        "by_blind": {"blind": summarize_group([p for p in resolved if p.get("blind")]),
-                     "not_blind": summarize_group([p for p in resolved if not p.get("blind")])},
+        "by_blind": {"blind": summarize_group([p for p in head_resolved if p.get("blind")]),
+                     "not_blind": summarize_group([p for p in head_resolved if not p.get("blind")])},
         "needs_price": needs_price,
     }
     return predictions, summary

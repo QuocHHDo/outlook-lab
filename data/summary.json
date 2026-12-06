@@ -1,11 +1,45 @@
 {
-  "generated_at": "2026-12-06T00:03:30Z",
+  "generated_at": "2026-12-06T00:36:30Z",
   "latest_price_date": "2026-12-04",
   "n_total": 240,
   "n_open": 195,
   "n_resolved": 45,
+  "headline": {
+    "horizons": [
+      "1w",
+      "1m",
+      "6m"
+    ],
+    "n_total": 144,
+    "n_open": 99,
+    "n_resolved": 45,
+    "n_weeks": 1,
+    "weeks": [
+      "2026-W48"
+    ]
+  },
+  "long_horizon": {
+    "1y": {
+      "n_total": 48,
+      "n_resolved": 0,
+      "first_resolves_on": "2027-11-19",
+      "last_resolves_on": "2027-12-17",
+      "n_short_of_horizon": 0,
+      "comparison_meaningful": true
+    },
+    "5y": {
+      "n_total": 48,
+      "n_resolved": 0,
+      "first_resolves_on": "2029-01-19",
+      "last_resolves_on": "2031-12-04",
+      "n_short_of_horizon": 6,
+      "comparison_meaningful": false
+    }
+  },
   "min_resolved_for_comparison": 10,
   "comparison_ready": true,
+  "min_weeks_for_first_comparison": 8,
+  "first_comparison_ready": false,
   "n_blind": 0,
   "overall": {
     "n": 45,
@@ -36,6 +70,55 @@
       "mean_interval_score": 0.133632,
       "mean_brier_up": 0.25,
       "n_brier": 45
+    }
+  },
+  "verdict": {
+    "interval_score": {
+      "toughest": [
+        "baseline_realized"
+      ],
+      "ai_ahead": false,
+      "by_baseline": {
+        "baseline": {
+          "n": 45,
+          "ai": 0.141662,
+          "baseline": 0.137828
+        },
+        "baseline_drift": {
+          "n": 23,
+          "ai": 0.133443,
+          "baseline": 0.143466
+        },
+        "baseline_realized": {
+          "n": 45,
+          "ai": 0.141662,
+          "baseline": 0.133632
+        }
+      }
+    },
+    "brier_up": {
+      "toughest": [
+        "baseline",
+        "baseline_realized"
+      ],
+      "ai_ahead": true,
+      "by_baseline": {
+        "baseline": {
+          "n": 45,
+          "ai": 0.247449,
+          "baseline": 0.25
+        },
+        "baseline_drift": {
+          "n": 23,
+          "ai": 0.245009,
+          "baseline": 0.249564
+        },
+        "baseline_realized": {
+          "n": 45,
+          "ai": 0.247449,
+          "baseline": 0.25
+        }
+      }
     }
   },
   "calibration": [
