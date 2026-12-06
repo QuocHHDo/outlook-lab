@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-05",
+  "n_watch": 6,
+  "n_resolved": 0,
+  "n_open": 6,
+  "n_overdue": 0,
+  "mean_brier": null,
+  "coin_flip_brier": 0.25,
+  "beats_coin_flip": null,
+  "n_with_market_price": 0,
+  "mean_brier_model_on_those": null,
+  "mean_brier_market_on_those": null,
+  "note": "Too few items to say anything about calibration.",
+  "resolved": [],
+  "overdue": [],
+  "open": [
+    {
+      "title": "New overcapacity tariffs of up to 20% on China, the EU and 12 other partners take effect",
+      "by": "2027-03-31",
+      "prob": 0.4
+    },
+    {
+      "title": "US-China trade truce lapses on Jan 10 without a new extension",
+      "by": "2027-01-10",
+      "prob": 0.25
+    },
+    {
+      "title": "Fed raises rates by 0.50 points on Dec 9 instead of 0.25",
+      "by": "2026-12-09",
+      "prob": 0.03
+    },
+    {
+      "title": "US and Canada agree an interim deal that lowers tariffs on steel, aluminum, autos or lumber",
+      "by": "2027-03-31",
+      "prob": 0.2
+    },
+    {
+      "title": "Bitcoin Core developers publish quantum-resistant signature proposals by end of January 2027",
+      "by": "2027-01-31",
+      "prob": 0.6
+    },
+    {
+      "title": "Ivonescimab's overall-survival result beats Keytruda plus chemo with statistical significance in squamous lung cancer by Jun 30, 2027",
+      "by": "2027-06-30",
+      "prob": 0.4
+    }
+  ]
+}
