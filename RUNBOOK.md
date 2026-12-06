@@ -38,6 +38,10 @@ Run once a week, in Claude, with the Robinhood MCP connected. Do the steps in or
 
 `summary.json` lists such predictions under `needs_price`. Add the close by hand to `data/prices.json` as `"SYMBOL": {"YYYY-MM-DD": 123.45}` using the raw (unadjusted) close, then run `python scripts/score.py`.
 
+## If a past prediction has a problem
+
+Never edit or re-score it. Add an entry to `data/errata.json` instead: `id`, `added` (YYYY-MM-DD), a short `title`, the full `text` (what happened, what it affects, which way it leans), and a `match` that selects the affected predictions by `made_at`, `ids`, `symbols` and/or `horizons` (all given keys must match). `validate.py` checks the shape and that the match selects at least one prediction. The site shows the note on each affected prediction (marked †), on the Scorecard and in the CSV. Do not delete or reword an entry once published.
+
 ## Resolve checklist (monthly)
 
 - Is coverage drifting far from the stated level?

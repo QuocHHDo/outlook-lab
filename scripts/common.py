@@ -8,7 +8,11 @@ DATA = ROOT / "data"
 
 # Horizon labels the project uses. Calendar days are only a guide: each
 # prediction stores its own resolves_on date (e.g. the matching option expiry).
-HORIZONS = {"1w": 7, "1m": 30, "3m": 91, "6m": 182, "1y": 365, "5y": 1826}
+# There is no 3-month horizon: no prediction has used one and the weekly run does not make one.
+HORIZONS = {"1w": 7, "1m": 30, "6m": 182, "1y": 365, "5y": 1826}
+
+# Symbols with no new forecasts; their open ones still resolve and score.
+RETIRED = {"MSTR", "SCCO", "WELL", "SO", "CVX", "COST"}
 
 DEFAULT_SYMBOLS = ["SPY", "QQQ", "SMH", "IWM", "XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLB", "XLU", "XLRE", "XLC", "TLT", "GLD", "EFA", "EEM", "HYG", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "JPM",
                    "BRK.B", "LLY", "JNJ", "XOM", "WMT", "GE", "RTX", "LIN", "NEE", "PLD", "SLV", "IEF", "IBIT", "ORCL", "MU", "AMD", "XBI", "KRE", "ITB", "USO", "UNH", "V", "LNG", "ALAB", "HEI"]

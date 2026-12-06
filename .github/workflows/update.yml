@@ -5,7 +5,7 @@ on:
     - cron: "30 22 * * 1-5"   # weekdays 22:30 UTC, after the US close
   push:
     branches: [main]
-    paths: ["data/predictions.json", "site/**", "scripts/**"]
+    paths: ["data/predictions.json", "data/errata.json", "site/**", "scripts/**"]
   workflow_dispatch:
 
 permissions:

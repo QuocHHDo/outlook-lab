@@ -2,10 +2,9 @@
 import re
 import sys
 
-from common import HORIZONS, load, parse_date
+from common import HORIZONS, RETIRED, load, parse_date
 
 BASELINE_METHODS = {"implied_vol", "hist_vol"}
-RETIRED = {"MSTR", "SCCO", "WELL", "SO", "CVX", "COST"}
 
 
 def check_range(errors, pid, name, obj):
@@ -260,8 +259,54 @@ def validate_events(doc, themes_doc=None):
     return errors
 
 
+ERRATA_MATCH_KEYS = {"made_at", "ids", "symbols", "horizons"}
+
+
+def errata_matches(entry, pred):
+    m = entry.get("match") or {}
+    return ((m.get("made_at") is None or pred.get("made_at") == m["made_at"])
+            and (m.get("ids") is None or pred.get("id") in m["ids"])
+            and (m.get("symbols") is None or pred.get("symbol") in m["symbols"])
+            and (m.get("horizons") is None or pred.get("horizon") in m["horizons"]))
+
+
+def validate_errata(doc, predictions):
+    """data/errata.json: notes on past predictions, kept apart so predictions are never edited."""
+    errors, seen = [], set()
+    entries = doc.get("errata") if isinstance(doc, dict) else None
+    if not isinstance(entries, list):
+        return ["errata.json must be an object with an errata list"]
+    for i, e in enumerate(entries):
+        eid = f"erratum #{i} ({e.get('id', '?') if isinstance(e, dict) else '?'})"
+        if not isinstance(e, dict):
+            errors.append(f"{eid}: must be an object")
+            continue
+        if not (isinstance(e.get("id"), str) and e["id"].strip()):
+            errors.append(f"{eid}: needs an id")
+        elif e["id"] in seen:
+            errors.append(f"{eid}: duplicate id")
+        seen.add(e.get("id"))
+        for key in ("title", "text"):
+            if not (isinstance(e.get(key), str) and e[key].strip()):
+                errors.append(f"{eid}: needs a non-empty {key}")
+        try:
+            parse_date(e.get("added"))
+        except (TypeError, ValueError):
+            errors.append(f"{eid}: added must be a YYYY-MM-DD date")
+        m = e.get("match")
+        if not (isinstance(m, dict) and m and set(m) <= ERRATA_MATCH_KEYS):
+            errors.append(f"{eid}: match must be a non-empty object using only {sorted(ERRATA_MATCH_KEYS)}")
+        elif not any(errata_matches(e, p) for p in predictions):
+            errors.append(f"{eid}: match selects no prediction")
+    return errors
+
+
 def main():
-    errors = validate(load("predictions.json", []), load("locks.json", {}))
+    predictions = load("predictions.json", [])
+    errors = validate(predictions, load("locks.json", {}))
+    errata_doc = load("errata.json", None)
+    if errata_doc is not None:
+        errors += validate_errata(errata_doc, predictions)
     themes_doc = load("themes.json", None)
     if themes_doc is not None:
         errors += validate_themes(themes_doc)
@@ -270,7 +315,7 @@ def main():
         print("ERROR:", e)
     if errors:
         sys.exit(1)
-    print("predictions.json and events.json OK")
+    print("predictions.json, events.json and errata.json OK")
 
 
 if __name__ == "__main__":

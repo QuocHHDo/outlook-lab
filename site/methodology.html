@@ -86,7 +86,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 <div class="card">
 
 <h2>What a prediction is</h2>
-<p>For each ETF and large stock (51 symbols) and each horizon (1 week, 1 month, 3 months, 6 months, 1 year, 5 years) the model writes an <strong>80% range</strong>: a low and high price it expects the close to land between, plus the <strong>chance the price finishes above where it started</strong>. An honest 80% range should hold about 80% of the time. Ranges that hold far less are overconfident; ranges that hold far more are too wide to be useful.</p>
+<p>For each ETF and large stock<span data-fill="symbols"></span> and each horizon (1 week, 1 month, 6 months, 1 year, 5 years) the model writes an <strong>80% range</strong>: a low and high price it expects the close to land between, plus the <strong>chance the price finishes above where it started</strong>. An honest 80% range should hold about 80% of the time. Ranges that hold far less are overconfident; ranges that hold far more are too wide to be useful.</p>
 <p>Each prediction also lists bull, base and bear catalysts with source links. The catalysts explain the model's reasoning; they are not scored on their own.</p>
 
 <h2>What it is scored against</h2>
@@ -98,13 +98,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 <tr><td><strong>Drift baseline</strong></td><td>Same volatility, but the middle moves up with an assumed 6% a year price return, the same for every symbol. It exists to check whether the AI only looks good because markets tend to rise. It is crude, especially for bonds and gold.</td></tr>
 <tr><td><strong>Analyst-target baseline</strong></td><td>The volatility baseline's range, moved to where the Wall Street mean price target points. Targets are 12-month views, so the implied move is scaled down to the forecast horizon. It uses only a target snapshot taken before the prediction date, so it applies to stocks (not ETFs) and only to predictions made after snapshots began on 2026-11-27. Its chance-up number comes from its own range, like the drift baseline. The consensus data is Yahoo Finance's, via yfinance.</td></tr>
 </table>
-<p>The weakness of all three: at 1 year and 5 years the options market has little data behind the implied volatility, and the volatility baseline ignores drift entirely, so it is easy to beat on the upside. Treat long-horizon comparisons with suspicion.</p>
+<p>The weakness all four share shows at 1 year and 5 years. Three of them (volatility, drift, analyst-target) take their width from implied volatility, and the options market has little data behind it that far out: no 5-year options are listed, so the 5-year baseline borrows the longest listed expiry. The volatility and realized-volatility baselines also ignore drift entirely, so an upward-tilted range can beat them over years without any skill. Treat long-horizon comparisons with suspicion; the site keeps 1-year and 5-year results out of its headline numbers and marks the 5-year comparison as not meaningful.</p>
 
 <h2>How results are graded</h2>
 <ul>
 <li><strong>Coverage:</strong> how often the close landed inside the range.</li>
 <li><strong>Interval score (Winkler):</strong> the range width plus a penalty for every dollar the close lands outside it. Lower is better. It rewards narrow ranges that still hold, and stops anyone winning by making ranges enormous.</li>
-<li><strong>Brier score:</strong> squared error of the chance-up number. The baselines have no view and use 50%.</li>
+<li><strong>Brier score:</strong> squared error of the chance-up number. The volatility and realized-volatility baselines have no view and use 50%. The drift and analyst-target baselines use the chance of finishing up implied by their own range, so they are the directional yardsticks for the AI's chance-up number.</li>
 </ul>
 <p>Closes are raw, unadjusted prices, because the starting price is a raw quote. ETFs that pay a dividend inside the window will drop by the dividend on the ex-date, which slightly favors ranges centered lower. Comparisons against the baselines only appear after 10 predictions have resolved. Before that the sample is too small to mean anything, and the site says so.</p>
 <p>Sample size is counted in <strong>independent weeks</strong> (distinct weeks with resolved predictions), not rows, because forecasts made the same week for different symbols move together. The Scorecard's verdict says there are too few weeks to tell until there are 8. Its headline numbers cover the 1-week, 1-month and 6-month horizons; 1-year and 5-year predictions are listed apart until they resolve. The verdict compares the AI with each baseline on the predictions both have and names the toughest one; a tie is not a win. Coverage more than 5 points above the 80% target is labeled too wide, more than 5 below overconfident, otherwise calibrated.</p>
@@ -133,7 +133,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 <ul>
 <li>Several of the sector ranges were made intraday, not at a close, and the notes state the time.</li>
 <li>The model's forecasts are subjective and unrepeatable: asking again could give different ranges.</li>
-<li>Past predictions are never edited. Corrections are made as new predictions.</li>
+<li>Past predictions are never edited or re-scored. Known problems with them are published as notes in <code>data/errata.json</code> and shown next to the predictions they affect (marked &dagger;); a corrected forecast, if any, is made as a new prediction.</li>
 </ul>
 
 <h2>Cost and upkeep</h2>
@@ -142,5 +142,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 <p><a href="https://github.com/QuocHHDo/outlook-lab">Read the code and the data</a></p>
 </div>
 </main>
+<script>
+(function () {
+  fetch("data/summary.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+    var c = s && s.symbols;
+    if (!c) return;
+    var t = " (" + c.n + " symbols with forecasts" + (c.retired && c.retired.length ? ": " + c.n_active + " active, " + c.retired.length + " retired, whose open forecasts still score" : "") + ")";
+    [].forEach.call(document.querySelectorAll('[data-fill="symbols"]'), function (n) { n.textContent = t; });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

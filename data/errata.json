@@ -1,0 +1,12 @@
+{
+  "_note": "Known problems with past predictions. Predictions are never edited or re-scored; each entry is shown next to the predictions its match selects (all given keys must match). Add entries; never delete or reword one after it is published.",
+  "errata": [
+    {
+      "id": "2026-11-26-thanksgiving-batch",
+      "added": "2026-12-05",
+      "match": { "made_at": "2026-11-26" },
+      "title": "Made on Thanksgiving from the Nov 25 close",
+      "text": "This batch was made on Thanksgiving (Nov 26, 2026), when US markets were closed. Its start price is the Nov 25 close (price_time 2026-11-25T21:00Z), so its window starts at the same close as the Nov 25 batch and ends on the same day: the two batches are one independent week, not two. Its baselines were sized from made_at (Nov 26), one calendar day short of the window the price actually travelled: 8 days instead of 9 for 1 week (about 6% narrower) and 28 instead of 29 for 1 month (about 2% narrower); the gap is negligible for longer horizons. On the resolved 1-week rows this slightly favored the baselines, not the AI. No option data was pulled for this batch, so its implied-vol baseline slot holds the 60-day realized-vol range. Scores are left exactly as recorded."
+    }
+  ]
+}

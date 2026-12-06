@@ -1,7 +1,7 @@
 (function () {
   var NAMES = { SPY: "SPDR S&P 500 ETF", QQQ: "Invesco QQQ Trust", SMH: "VanEck Semiconductor ETF", IWM: "iShares Russell 2000 ETF", XLF: "Financial Select Sector SPDR", XLE: "Energy Select Sector SPDR", XLV: "Health Care Select Sector SPDR", TLT: "iShares 20+ Year Treasury Bond ETF", GLD: "SPDR Gold Shares", XLK: "Technology Select Sector SPDR", XLY: "Consumer Discretionary Select Sector SPDR", XLP: "Consumer Staples Select Sector SPDR", XLI: "Industrial Select Sector SPDR", XLB: "Materials Select Sector SPDR", XLU: "Utilities Select Sector SPDR", XLRE: "Real Estate Select Sector SPDR", XLC: "Communication Services Select Sector SPDR", AAPL: "Apple", MSFT: "Microsoft", NVDA: "NVIDIA", AMZN: "Amazon", GOOGL: "Alphabet (Class A)", META: "Meta Platforms", EFA: "iShares MSCI EAFE ETF", EEM: "iShares MSCI Emerging Markets ETF", HYG: "iShares iBoxx High Yield Corporate Bond ETF", TSLA: "Tesla", AVGO: "Broadcom", JPM: "JPMorgan Chase", "BRK.B": "Berkshire Hathaway (Class B)", LLY: "Eli Lilly", JNJ: "Johnson & Johnson", XOM: "ExxonMobil", WMT: "Walmart", COST: "Costco", GE: "GE Aerospace", RTX: "RTX", LIN: "Linde", NEE: "NextEra Energy", PLD: "Prologis", MSTR: "Strategy Inc.", SCCO: "Southern Copper", WELL: "Welltower", SO: "Southern Company", CVX: "Chevron", AMD: "Advanced Micro Devices", XBI: "SPDR S&P Biotech ETF", KRE: "SPDR S&P Regional Banking ETF", ITB: "iShares U.S. Home Construction ETF", USO: "United States Oil Fund", UNH: "UnitedHealth Group", V: "Visa", SLV: "iShares Silver Trust", IEF: "iShares 7-10 Year Treasury Bond ETF", IBIT: "iShares Bitcoin Trust ETF", ORCL: "Oracle", MU: "Micron Technology", LNG: "Cheniere Energy", ALAB: "Astera Labs", HEI: "HEICO" };
-  var HLABEL = { "1w": "1 week", "1m": "1 month", "3m": "3 months", "6m": "6 months", "1y": "1 year", "5y": "5 years" };
-  var HORDER = ["1w", "1m", "3m", "6m", "1y", "5y"];
+  var HLABEL = { "1w": "1 week", "1m": "1 month", "6m": "6 months", "1y": "1 year", "5y": "5 years" };
+  var HORDER = ["1w", "1m", "6m", "1y", "5y"];
   var state = { preds: [], summary: null, prices: {}, events: [], symbol: null, horizon: null, evTab: "scheduled", evAll: false, homeGroup: "all", homeSort: "default", chartWin: "1m", chartLog: false };
 
   function syncTheme() {
@@ -35,6 +35,15 @@
     var d = new Date(iso + "T12:00:00Z");
     return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   }
+  // "Scores updated Dec 5, 2026, 6:03 PM CST": the viewer's local time, with its zone named
+  function updatedText(s) {
+    var g = s && s.generated_at, d = g ? new Date(g) : null;
+    if (!d || isNaN(d)) return "";
+    var t;
+    try { t = d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }); }
+    catch (e) { t = d.toISOString().slice(0, 16).replace("T", " ") + " UTC"; }
+    return "Scores updated " + t;
+  }
   function safeUrl(u) { return typeof u === "string" && /^https:\/\//.test(u) ? u : null; }
   function domain(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
   function load(path) {
@@ -57,6 +66,32 @@
     if (!d) return null;
     for (var i = 0; i < d.length; i++) if (d[i] > p.made_at && d[i] <= p.resolves_on) return d[i];
     return null;
+  }
+  // errata.json entries whose match selects this prediction (all given keys must match)
+  function errataFor(p) {
+    return (state.errata || []).filter(function (e) {
+      var m = e.match || {};
+      return (m.made_at == null || m.made_at === p.made_at) && (!m.ids || m.ids.indexOf(p.id) >= 0)
+        && (!m.symbols || m.symbols.indexOf(p.symbol) >= 0) && (!m.horizons || m.horizons.indexOf(p.horizon) >= 0);
+    });
+  }
+  function errataNote(list) {
+    var box = el("div", undefined, "errata");
+    list.forEach(function (e) {
+      var p = el("p"); p.appendChild(el("b", "Note added " + fmtDate(e.added) + ": " + e.title + ". ")); p.appendChild(document.createTextNode(e.text));
+      box.appendChild(p);
+    });
+    return box;
+  }
+  function showErrata(host, rows) {
+    clear(host);
+    var hit = {}, order = [];
+    rows.forEach(function (p) { errataFor(p).forEach(function (e) { if (!hit[e.id]) { hit[e.id] = { e: e, n: 0 }; order.push(e.id); } hit[e.id].n++; }); });
+    host.hidden = !order.length;
+    if (!order.length) return;
+    var box = errataNote(order.map(function (k) { return hit[k].e; }));
+    box.insertBefore(el("p", "† marks predictions with a published note (" + order.map(function (k) { return hit[k].n; }).reduce(function (a, b) { return a + b; }, 0) + " of the rows here):", "errata-k"), box.firstChild);
+    host.appendChild(box);
   }
   function forSymbol(sym) { return state.preds.filter(function (p) { return p.symbol === sym; }); }
   function latestByHorizon(list) {
@@ -110,6 +145,13 @@
     b.setAttribute("aria-pressed", on ? "true" : "false");
     b.title = on ? "Stop watching " + state.symbol : "Watch " + state.symbol + ": it shows under Overview, Watching (saved in this browser only)";
   }
+  // data-driven numbers in the methodology text (same wording as the inline script in methodology.html)
+  function fillMethod() {
+    var c = state.summary && state.summary.symbols;
+    if (!c) return;
+    var t = " (" + c.n + " symbols with forecasts" + (c.retired && c.retired.length ? ": " + c.n_active + " active, " + c.retired.length + " retired, whose open forecasts still score" : "") + ")";
+    [].forEach.call($("method-body").querySelectorAll('[data-fill="symbols"]'), function (n) { n.textContent = t; });
+  }
   function renderMethod() {
     var host = $("method-body");
     if (state.methodLoaded) return;
@@ -123,6 +165,7 @@
       if (!card) throw new Error("no content");
       clear(host);
       Array.prototype.slice.call(card.childNodes).forEach(function (n) { host.appendChild(document.importNode(n, true)); });
+      fillMethod();
     }).catch(function () {
       state.methodLoaded = false;
       clear(host);
@@ -381,7 +424,7 @@
     for (var v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(v);
     return out;
   }
-  var SHORT = { "1w": "1W", "1m": "1M", "3m": "3M", "6m": "6M", "1y": "1Y", "5y": "5Y" };
+  var SHORT = { "1w": "1W", "1m": "1M", "6m": "6M", "1y": "1Y", "5y": "5Y" };
   function cssRgb(name, a) {
     var probe = document.createElement("span"); probe.style.color = "var(" + name + ")"; document.body.appendChild(probe);
     var col = getComputedStyle(probe).color; document.body.removeChild(probe);
@@ -819,7 +862,7 @@
   function renderScorecard() {
     var s = state.summary || {}, h = headline(s), nRes = h.n_resolved, need = s.min_resolved_for_comparison || 10;
     var ready = !!s.comparison_ready, needW = s.min_weeks_for_first_comparison || 8;
-    $("sc-updated").textContent = s.generated_at ? "Scores updated " + fmtDate(s.generated_at.slice(0, 10)) : "";
+    $("sc-updated").textContent = updatedText(s);
     renderVerdict($("sc-verdict"), false);
     var pg = $("sc-progress"); clear(pg);
     pg.appendChild(el("p", !ready ? nRes + " of " + need + " headline predictions resolved. The comparison below unlocks at " + need + "; until then it is a preview of zeros and blanks, not evidence."
@@ -833,7 +876,8 @@
     longHorizonLines(s).forEach(function (t) { pg.appendChild(el("p", t, "sc-note")); });
     pg.appendChild(el("p", "Read the count with care: predictions made in the same week for different symbols move together, so they are not independent tests. The number of independent weeks (distinct weeks with resolved predictions), not the number of rows, is what sets how much to trust a result.", "sc-note"));
 
-    var names = [["ai", "AI range"], ["baseline", "Implied-vol baseline"], ["baseline_drift", "Drift baseline (6%/yr)"], ["baseline_realized", "Realized-vol baseline (60d)"], ["baseline_analyst", "Analyst-target baseline (Street)"]];
+    var nHist = ((s.overall || {}).baseline_methods || {}).hist_vol || 0;
+    var names = [["ai", "AI range"], ["baseline", "Implied-vol baseline" + (nHist ? "*" : "")], ["baseline_drift", "Drift baseline (6%/yr)"], ["baseline_realized", "Realized-vol baseline (60d)"], ["baseline_analyst", "Analyst-target baseline (Street)"]];
     var cols = [["coverage", "Held (target 80%)", function (v) { return pct(v); }, null],
       ["mean_width_pct", "Avg width", function (v) { return v == null ? "\u2014" : v.toFixed(1) + "%"; }, null],
       ["mean_interval_score", "Interval score", function (v) { return v == null ? "\u2014" : v.toFixed(3); }, "min"],
@@ -859,7 +903,14 @@
     });
     host.appendChild(t);
     host.appendChild(el("p", "Headline horizons only" + (hz.length ? " (" + andList(hz) + ")" : "") + ": " + sampleText(s) + ". 1-year and 5-year predictions are kept out of these averages.", "sc-note"));
-    host.appendChild(el("p", "Interval score and width are divided by the start price so symbols compare; lower is better. Brier scores the chance-up number (0.25 is what 50/50 earns; lower is better). The baselines have no view: the implied-vol baseline centers on today's price, the drift baseline assumes a 6% yearly rise, and the realized-vol baseline uses the last 60 trading days instead of options. For Brier, the implied-vol and realized-vol baselines say 50/50; the drift baseline says whatever chance of finishing up its own 6% drift implies, so it is the directional benchmark the AI's chance-up has to beat. A coverage far above 80% means the range is too wide to be useful, far below means overconfident.", "sc-note"));
+    if (nHist) {
+      var histDates = {};
+      state.preds.forEach(function (p) { if (p.status === "resolved" && p.baseline && p.baseline.method === "hist_vol" && (headline(s).horizons || []).indexOf(p.horizon) >= 0) histDates[p.made_at] = true; });
+      var hd2 = Object.keys(histDates).sort().map(fmtDate);
+      host.appendChild(el("p", "* " + nHist + " of these " + o.n + " rows had no option data pulled" + (hd2.length ? " (made " + andList(hd2) + ")" : "") + ". For them the implied-vol slot holds the 60-day realized-vol range, so on those rows it is the realized-vol baseline.", "sc-note"));
+    }
+    host.appendChild(el("p", "Interval score and width are divided by the start price so symbols compare; lower is better. Brier scores the chance-up number (0.25 is what 50/50 earns; lower is better). The baselines have no view: the implied-vol baseline centers on today's price, the drift baseline assumes a 6% yearly rise, the realized-vol baseline uses the last 60 trading days instead of options, and the analyst-target baseline moves the implied-vol range toward the Wall Street mean target. For Brier, the implied-vol and realized-vol baselines say 50/50; the drift and analyst-target baselines use the chance of finishing up implied by their own range, so they are the directional benchmarks the AI's chance-up has to beat. A coverage far above 80% means the range is too wide to be useful, far below means overconfident.", "sc-note"));
+    showErrata($("sc-errata"), state.preds.filter(function (p) { return p.status === "resolved" && (headline(s).horizons || []).indexOf(p.horizon) >= 0; }));
 
     var cov = $("sc-cov"); clear(cov);
     var wrap = el("div", undefined, "cal"), bh = s.by_horizon || {};
@@ -1017,7 +1068,7 @@
     r.appendChild(el("strong", "Track record:"));
     var hr0 = headline(s), lhs = longHorizonLines(s);
     r.appendChild(document.createTextNode(s && s.n_total ? " " + hr0.n_resolved + " of " + hr0.n_total + " headline predictions have resolved" + (hr0.n_weeks != null ? ", from " + plural(hr0.n_weeks, "independent week") : "") + "." + (s.comparison_ready ? "" : " Too few to compare with the baseline yet.") + (lhs.length ? " Long-horizon predictions (1 and 5 years) are counted apart." : "") : " no predictions yet."));
-    $("home-updated").textContent = s && s.generated_at ? "Scores updated " + fmtDate(s.generated_at.slice(0, 10)) : "";
+    $("home-updated").textContent = updatedText(s);
     var ea = state.earnings && state.earnings.as_of;
     if (ea && (Date.now() - Date.parse(ea + "T00:00:00Z")) / 864e5 > 8) $("home-updated").textContent += ". Earnings dates last checked " + fmtDate(ea) + ", so the earnings flag may be out of date.";
   }
@@ -1251,6 +1302,8 @@
 
     var notes = $("notes"), wrap = $("notes-wrap");
     if (cur.notes) { notes.textContent = cur.notes; wrap.hidden = false; } else { wrap.hidden = true; }
+    var en = $("errata-note"), er = errataFor(cur); clear(en); en.hidden = !er.length;
+    if (er.length) en.appendChild(errataNote(er));
 
     var meta = "Made " + fmtDate(cur.made_at) + " at " + money(cur.price_at_prediction) + " · " + claimCount + " claims · " + urls.length + " sources";
     var om = $("outlook-meta"); om.textContent = meta;
@@ -1647,13 +1700,14 @@
       var res = p.result || null;
       var ai = resultCell(res && res.ai.result), bl = resultCell(res && res.baseline.result);
       var tr = el("tr");
-      [fmtDate(p.made_at), HLABEL[p.horizon] || p.horizon, range(p.ai), range(p.baseline),
+      [fmtDate(p.made_at) + (errataFor(p).length ? " †" : ""), HLABEL[p.horizon] || p.horizon, range(p.ai), range(p.baseline),
        res ? money(res.close) + " (" + fmtDate(res.close_date) + ")" : "Due " + fmtDate(p.resolves_on) + (earningsIn(p) ? " (earnings " + fmtDate(earningsIn(p)) + ")" : "")
       ].forEach(function (t) { tr.appendChild(el("td", t)); });
       tr.appendChild(el("td", ai[0], ai[1]));
       tr.appendChild(el("td", bl[0], bl[1]));
       body.appendChild(tr);
     });
+    showErrata($("past-errata"), list);
   }
 
 
@@ -1684,13 +1738,13 @@
   function pdCsv(rows) {
     function q(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
     var head = ["id", "made_at", "symbol", "horizon", "resolves_on", "price_at_prediction", "ai_low", "ai_high", "ai_level", "ai_prob_up",
-      "baseline_low", "baseline_high", "blind", "status", "close", "close_date", "ai_result", "baseline_result"];
+      "baseline_method", "baseline_low", "baseline_high", "blind", "status", "close", "close_date", "ai_result", "baseline_result", "errata"];
     var lines = [head.join(",")];
     rows.forEach(function (p) {
       var r = p.result || {};
       lines.push([p.id, p.made_at, p.symbol, p.horizon, p.resolves_on, p.price_at_prediction, p.ai.low, p.ai.high, p.ai.level, p.ai.prob_up,
-        p.baseline.low, p.baseline.high, p.blind ? "yes" : "no", pdStatus(p), r.close, r.close_date,
-        r.ai && r.ai.result, r.baseline && r.baseline.result].map(q).join(","));
+        p.baseline.method, p.baseline.low, p.baseline.high, p.blind ? "yes" : "no", pdStatus(p), r.close, r.close_date,
+        r.ai && r.ai.result, r.baseline && r.baseline.result, errataFor(p).map(function (e) { return e.id; }).join(";")].map(q).join(","));
     });
     return lines.join("\n") + "\n";
   }
@@ -1721,7 +1775,9 @@
       var res = p.result || null;
       var ai = resultCell(res && res.ai && res.ai.result), bl = resultCell(res && res.baseline && res.baseline.result);
       var tr = el("tr");
-      tr.appendChild(el("td", fmtDate(p.made_at)));
+      var mk = el("td", fmtDate(p.made_at) + (errataFor(p).length ? " †" : ""));
+      if (errataFor(p).length) mk.title = errataFor(p).map(function (e) { return e.title; }).join("; ");
+      tr.appendChild(mk);
       var td = el("td"), a = el("a", p.symbol); a.href = "#" + p.symbol; td.appendChild(a); tr.appendChild(td);
       [HLABEL[p.horizon] || p.horizon, money(p.price_at_prediction), range(p.ai), p.ai.prob_up == null ? "n/a" : pct(p.ai.prob_up), range(p.baseline),
        res ? money(res.close) + " (" + fmtDate(res.close_date) + ")" : "Due " + fmtDate(p.resolves_on)
@@ -1736,6 +1792,7 @@
     var nHeld = rows.filter(function (p) { return pdStatus(p) === "held"; }).length;
     $("pd-count").textContent = "Showing " + Math.min(rows.length, state.pdLimit) + " of " + rows.length + " matching (" + state.preds.length + " in total). "
       + (nRes ? nRes + " resolved, " + nHeld + " held (" + pct(nHeld / nRes) + ")." : "None of these has resolved yet.");
+    showErrata($("pd-errata"), rows);
     var more = $("pd-more");
     more.hidden = rows.length <= state.pdLimit;
     more.textContent = "Show " + Math.min(PD_PAGE, rows.length - state.pdLimit) + " more";
@@ -1748,7 +1805,7 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     };
     var s = state.summary;
-    $("pd-updated").textContent = s && s.generated_at ? "Scores updated " + fmtDate(s.generated_at.slice(0, 10)) : "";
+    $("pd-updated").textContent = updatedText(s);
   }
 
   var CMP_COLORS = ["oklch(0.62 0.17 264)", "oklch(0.64 0.17 35)", "oklch(0.62 0.14 155)", "oklch(0.7 0.14 85)", "oklch(0.6 0.18 325)", "oklch(0.64 0.11 205)"];
@@ -2359,7 +2416,7 @@
     $("past-all").href = "#predictions/" + encodeURIComponent(state.symbol);
     renderSecnav();
     var up = $("updated");
-    up.textContent = state.summary && state.summary.generated_at ? "Scores updated " + fmtDate(state.summary.generated_at.slice(0, 10)) : "";
+    up.textContent = updatedText(state.summary);
   }
 
   $("sym-star").addEventListener("click", function () { if (state.symbol) { toggleWatch(state.symbol); syncStar(); renderTabs(); } });
@@ -2379,9 +2436,11 @@
     load("data/earnings.json").catch(function () { return null; }),
     load("data/ratings.json").catch(function () { return null; }),
     load("data/breach_log.json").catch(function () { return null; }),
-    load("data/themes.json").catch(function () { return null; })
+    load("data/themes.json").catch(function () { return null; }),
+    load("data/errata.json").catch(function () { return null; })
   ]).then(function (r) {
     setThemes(r[8]);
+    state.errata = r[9] && Array.isArray(r[9].errata) ? r[9].errata : [];
     state.ratings = r[6];
     state.breach = r[7];
     state.meta = r[4];

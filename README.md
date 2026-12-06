@@ -53,7 +53,7 @@ Three baselines are scored: zero-drift implied-vol, a drift baseline (6% a year)
 
 - **Coverage:** share of predictions where the close landed inside the range. An 80% range should land near 80% over many predictions. Far above: too wide to be useful. Far below: overconfident.
 - **Interval score** (Winkler, lower is better): range width plus a penalty for each dollar outside it, divided by the starting price so symbols are comparable. This rewards narrow ranges that still hold.
-- **Brier (up):** squared error of `ai.prob_up` against whether the close beat the starting price. The baseline has no view and uses 0.5.
+- **Brier (up):** squared error of `ai.prob_up` against whether the close beat the starting price. The implied-vol and realized-vol baselines have no view and use 0.5; the drift and analyst-target baselines use the chance of finishing up implied by their own range.
 - The AI-vs-baseline comparison is shown only after **10** resolved predictions. Even then it is a small sample.
 - **Sample size is counted in independent weeks** (distinct weeks with resolved predictions), not rows: forecasts made the same week for different symbols move together. The site calls a result a first comparison only from **8** independent weeks; before that the Scorecard verdict says there are too few weeks to tell.
 - **Headline numbers** (verdict, coverage, the Scorecard table, calibration) cover the 1-week, 1-month and 6-month horizons. 1-year and 5-year predictions are reported apart as long-horizon, with the date they first resolve; the 5-year baseline comparison is flagged as not meaningful.

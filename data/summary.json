@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:36:30Z",
+  "generated_at": "2026-12-06T00:39:56Z",
   "latest_price_date": "2026-12-04",
   "n_total": 240,
   "n_open": 195,
@@ -41,8 +41,24 @@
   "min_weeks_for_first_comparison": 8,
   "first_comparison_ready": false,
   "n_blind": 0,
+  "symbols": {
+    "n": 48,
+    "n_active": 42,
+    "retired": [
+      "COST",
+      "CVX",
+      "MSTR",
+      "SCCO",
+      "SO",
+      "WELL"
+    ]
+  },
   "overall": {
     "n": 45,
+    "baseline_methods": {
+      "hist_vol": 22,
+      "implied_vol": 23
+    },
     "ai": {
       "coverage": 0.911111,
       "mean_width_pct": 12.408422,
@@ -161,6 +177,10 @@
   "by_horizon": {
     "1w": {
       "n": 45,
+      "baseline_methods": {
+        "hist_vol": 22,
+        "implied_vol": 23
+      },
       "ai": {
         "coverage": 0.911111,
         "mean_width_pct": 12.408422,
@@ -197,6 +217,10 @@
     },
     "not_blind": {
       "n": 45,
+      "baseline_methods": {
+        "hist_vol": 22,
+        "implied_vol": 23
+      },
       "ai": {
         "coverage": 0.911111,
         "mean_width_pct": 12.408422,

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outlook Lab: scored market forecasts</title>
-<meta name="description" content="AI 80% forecast ranges for 17 ETFs and 6 large-cap stocks, scored against a no-view volatility baseline. Every prediction is kept and graded when it comes due.">
+<meta name="description" content="AI 80% forecast ranges for ETFs and large stocks, scored against no-view baselines. Every prediction is kept and graded when it comes due.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Outlook Lab: scored market forecasts">
-<meta property="og:description" content="AI forecast ranges for 17 ETFs and 6 large-cap stocks, scored in public against a no-view volatility baseline.">
+<meta property="og:description" content="AI forecast ranges for ETFs and large stocks, scored in public against no-view baselines.">
 <meta property="og:url" content="https://quochhdo.github.io/outlook-lab/">
 <meta property="og:image" content="https://quochhdo.github.io/outlook-lab/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -159,6 +159,7 @@
       </table>
     </div>
     <div class="an-foot"><button id="pd-more" type="button" class="an-more" hidden></button></div>
+    <div id="pd-errata" hidden></div>
     <p class="muted" style="font-size:12px;margin:0">Open forecasts show their due date. Held means the close landed inside the 80% range. Blind forecasts were locked in a public commit before any baseline was computed. The CSV holds the rows matching the current filters. Not financial advice.</p>
   </div>
 </section>
@@ -177,7 +178,7 @@
   </div>
   <div class="section"><div id="sc-verdict" class="verdict" role="status"></div></div>
   <div class="section"><div id="sc-progress"></div></div>
-  <div class="section"><h3 class="eyebrow">AI vs the baselines</h3><div id="sc-table"></div></div>
+  <div class="section"><h3 class="eyebrow">AI vs the baselines</h3><div id="sc-table"></div><div id="sc-errata" hidden></div></div>
   <div class="section"><h3 class="eyebrow">Does an 80% range hold 80% of the time?</h3><div id="sc-cov"></div></div>
   <div class="section"><h3 class="eyebrow">Is the chance-up number honest?</h3><div id="sc-rel"></div></div>
   <div class="section"><h3 class="eyebrow">Blind vs not blind</h3><div id="sc-blind"></div></div>
@@ -222,6 +223,7 @@
     <h3 class="eyebrow">The model's analysis</h3>
     <div id="horizon-pick" class="horizon-pick" role="group" aria-label="Horizon for the analysis" hidden></div>
     <p id="outlook-meta" class="meta" style="margin-top:0"></p>
+    <div id="errata-note" hidden></div>
     <div id="cases" class="cases"></div>
     <div id="sources" class="sources"></div>
     <details id="notes-wrap" class="note" hidden><summary>How this prediction was made</summary><p id="notes"></p></details>
@@ -261,6 +263,7 @@
         <tbody id="past"></tbody>
       </table>
     </div>
+    <div id="past-errata" hidden></div>
   </div>
 
   <p class="foot">This is a prediction by an AI model: its best judgment, not a fact and not advice. Every prediction is kept and scored when it comes due. Coverage is how often the close lands inside the range; an 80% range should cover about 80% over many predictions.</p>

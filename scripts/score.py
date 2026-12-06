@@ -28,7 +28,9 @@ from datetime import datetime, timezone
 from statistics import NormalDist
 
 from baseline import baseline_range, drift_range, hist_vol
-from common import HORIZONS, load, parse_date, save
+from collections import Counter
+
+from common import HORIZONS, RETIRED, load, parse_date, save
 
 MIN_RESOLVED_FOR_COMPARISON = 10
 MIN_WEEKS_FOR_FIRST_COMPARISON = 8
@@ -197,6 +199,9 @@ def _mean(values):
 
 def summarize_group(resolved):
     summary = {"n": len(resolved)}
+    if resolved:
+        # the "baseline" slot is implied vol when options were pulled, else 60-day realized vol (hist_vol)
+        summary["baseline_methods"] = dict(sorted(Counter((p.get("baseline") or {}).get("method") for p in resolved).items()))
     for name in ("ai", "baseline", "baseline_drift", "baseline_realized", "baseline_analyst"):
         rows = [p["result"][name] for p in resolved if name in p["result"]]
         if not rows:
@@ -285,6 +290,13 @@ def long_horizon_summary(predictions):
     return out
 
 
+def symbol_counts(predictions):
+    """How many symbols have forecasts, from the data rather than a hardcoded number."""
+    syms = {p["symbol"] for p in predictions}
+    retired = sorted(syms & RETIRED)
+    return {"n": len(syms), "n_active": len(syms) - len(retired), "retired": retired}
+
+
 def run(predictions, prices, now=None, ratings_history=None):
     needs_price = []
     for pred in predictions:
@@ -334,6 +346,7 @@ def run(predictions, prices, now=None, ratings_history=None):
         "min_weeks_for_first_comparison": MIN_WEEKS_FOR_FIRST_COMPARISON,
         "first_comparison_ready": len(weeks) >= MIN_WEEKS_FOR_FIRST_COMPARISON,
         "n_blind": sum(1 for p in predictions if p.get("blind")),
+        "symbols": symbol_counts(predictions),
         "overall": summarize_group(head_resolved),
         "verdict": compare_to_baselines(head_resolved),
         "calibration": calibration(head_resolved),

@@ -392,3 +392,37 @@ def test_headline_excludes_long_horizons_and_reports_them_apart():
     assert s["long_horizon"]["5y"]["n_short_of_horizon"] == 1  # the 2029 one is ~2 years, not 5
     assert s["long_horizon"]["5y"]["comparison_meaningful"] is False
     assert s["first_comparison_ready"] is False and s["min_weeks_for_first_comparison"] == 8
+
+
+# ---- consistency: errata, horizons, symbol counts ----
+
+def test_errata_are_validated_and_must_match_a_prediction():
+    preds = [make_pred("2026-11-26_SPY_1w")]
+    preds[0]["made_at"] = "2026-11-26"
+    good = {"errata": [{"id": "x", "added": "2026-12-05", "title": "T", "text": "Body", "match": {"made_at": "2026-11-26"}}]}
+    assert validate.validate_errata(good, preds) == []
+    assert validate.errata_matches(good["errata"][0], preds[0])
+    none = {"errata": [{"id": "x", "added": "2026-12-05", "title": "T", "text": "Body", "match": {"made_at": "2027-01-01"}}]}
+    assert any("selects no prediction" in e for e in validate.validate_errata(none, preds))
+    bad = {"errata": [{"id": "x", "added": "Dec 5", "title": "", "text": "B", "match": {"week": 48}},
+                      {"id": "x", "added": "2026-12-05", "title": "T", "text": "B", "match": {"ids": ["2026-11-26_SPY_1w"]}}]}
+    errs = validate.validate_errata(bad, preds)
+    assert any("added" in e for e in errs) and any("title" in e for e in errs)
+    assert any("match must be" in e for e in errs) and any("duplicate" in e for e in errs)
+
+
+def test_the_published_errata_file_is_valid():
+    from common import load
+    assert validate.validate_errata(load("errata.json", {"errata": []}), load("predictions.json", [])) == []
+
+
+def test_there_is_no_3m_horizon():
+    p = make_pred()
+    p["horizon"] = "3m"
+    assert any("horizon must be one of" in e for e in validate.validate([p]))
+
+
+def test_symbol_counts_come_from_the_data():
+    preds = [make_pred("a"), make_pred("b"), make_pred("c")]
+    preds[1]["symbol"], preds[2]["symbol"] = "MSTR", "QQQ"
+    assert score.symbol_counts(preds) == {"n": 3, "n_active": 2, "retired": ["MSTR"]}
