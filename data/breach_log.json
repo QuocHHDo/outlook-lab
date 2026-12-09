@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "definition": "First close after a forecast was made, and on or before its resolve date, below the AI range low. One breach per forecast.",
   "windows": [
     5,
@@ -11,7 +11,12 @@
   "summary": {
     "all": {
       "5": {
-        "n": 0
+        "n": 1,
+        "mean": 0.63,
+        "median": 0.63,
+        "share_up": 1.0,
+        "mean_excess_spy": 2.62,
+        "n_excess": 1
       },
       "10": {
         "n": 0
@@ -23,7 +28,10 @@
     "by_horizon": {
       "1w": {
         "5": {
-          "n": 0
+          "n": 1,
+          "mean": 0.63,
+          "median": 0.63,
+          "share_up": 1.0
         },
         "10": {
           "n": 0
@@ -35,22 +43,22 @@
     },
     "ordinary_days": {
       "5": {
-        "n": 80550,
+        "n": 80615,
         "mean": 0.4,
         "median": 0.28,
         "share_up": 0.537
       },
       "10": {
-        "n": 80225,
+        "n": 80290,
         "mean": 0.77,
         "median": 0.48,
         "share_up": 0.545
       },
       "20": {
-        "n": 79575,
+        "n": 79640,
         "mean": 1.55,
         "median": 0.87,
-        "share_up": 0.555
+        "share_up": 0.554
       }
     }
   },
@@ -111,12 +119,12 @@
       "pct_below_low": -1.26,
       "pct_vs_start": -3.07,
       "forward": {
-        "5": null,
+        "5": 0.63,
         "10": null,
         "20": null
       },
       "forward_spy": {
-        "5": null,
+        "5": -1.99,
         "10": null,
         "20": null
       }
