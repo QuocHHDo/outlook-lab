@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-09",
+  "generated_at": "2026-12-10",
   "n_watch": 6,
   "n_resolved": 0,
-  "n_open": 6,
-  "n_overdue": 0,
+  "n_open": 5,
+  "n_overdue": 1,
   "mean_brier": null,
   "coin_flip_brier": 0.25,
   "beats_coin_flip": null,
@@ -12,7 +12,13 @@
   "mean_brier_market_on_those": null,
   "note": "Too few items to say anything about calibration.",
   "resolved": [],
-  "overdue": [],
+  "overdue": [
+    {
+      "title": "Fed raises rates by 0.50 points on Dec 9 instead of 0.25",
+      "by": "2026-12-09",
+      "prob": 0.03
+    }
+  ],
   "open": [
     {
       "title": "New overcapacity tariffs of up to 20% on China, the EU and 12 other partners take effect",
@@ -23,11 +29,6 @@
       "title": "US-China trade truce lapses on Jan 10 without a new extension",
       "by": "2027-01-10",
       "prob": 0.25
-    },
-    {
-      "title": "Fed raises rates by 0.50 points on Dec 9 instead of 0.25",
-      "by": "2026-12-09",
-      "prob": 0.03
     },
     {
       "title": "US and Canada agree an interim deal that lowers tariffs on steel, aluminum, autos or lumber",
