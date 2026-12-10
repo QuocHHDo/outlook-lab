@@ -1,24 +1,27 @@
 {
   "generated_at": "2026-12-10",
   "n_watch": 6,
-  "n_resolved": 0,
+  "n_resolved": 1,
   "n_open": 5,
-  "n_overdue": 1,
-  "mean_brier": null,
+  "n_overdue": 0,
+  "mean_brier": 0.0009,
   "coin_flip_brier": 0.25,
-  "beats_coin_flip": null,
+  "beats_coin_flip": true,
   "n_with_market_price": 0,
   "mean_brier_model_on_those": null,
   "mean_brier_market_on_those": null,
   "note": "Too few items to say anything about calibration.",
-  "resolved": [],
-  "overdue": [
+  "resolved": [
     {
       "title": "Fed raises rates by 0.50 points on Dec 9 instead of 0.25",
       "by": "2026-12-09",
-      "prob": 0.03
+      "resolved_on": "2026-12-09",
+      "prob": 0.03,
+      "outcome": false,
+      "brier": 0.0009
     }
   ],
+  "overdue": [],
   "open": [
     {
       "title": "New overcapacity tariffs of up to 20% on China, the EU and 12 other partners take effect",

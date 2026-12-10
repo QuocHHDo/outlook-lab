@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-10",
   "events": [
     {
       "type": "scheduled",
@@ -615,7 +615,14 @@
           }
         ]
       },
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "outcome": false,
+      "resolved_on": "2026-12-09",
+      "outcome_note": "The FOMC raised the target range by 0.25 points on Dec 9, 2026, with a 12-0 vote, per the Federal Reserve statement.",
+      "outcome_source": {
+        "label": "Federal Reserve: FOMC statement, Dec 9, 2026",
+        "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf"
+      }
     },
     {
       "type": "watch",
