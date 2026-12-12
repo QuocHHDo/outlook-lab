@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "definition": "First close after a forecast was made, and on or before its resolve date, below the AI range low. One breach per forecast.",
   "windows": [
     5,
@@ -11,12 +11,12 @@
   "summary": {
     "all": {
       "5": {
-        "n": 1,
-        "mean": 0.63,
-        "median": 0.63,
-        "share_up": 1.0,
-        "mean_excess_spy": 2.62,
-        "n_excess": 1
+        "n": 3,
+        "mean": -2.73,
+        "median": -2.24,
+        "share_up": 0.333,
+        "mean_excess_spy": 0.02,
+        "n_excess": 3
       },
       "10": {
         "n": 0
@@ -39,10 +39,10 @@
       },
       "1w": {
         "5": {
-          "n": 1,
-          "mean": 0.63,
-          "median": 0.63,
-          "share_up": 1.0
+          "n": 3,
+          "mean": -2.73,
+          "median": -2.24,
+          "share_up": 0.333
         },
         "10": {
           "n": 0
@@ -54,21 +54,21 @@
     },
     "ordinary_days": {
       "5": {
-        "n": 80745,
+        "n": 80810,
         "mean": 0.39,
-        "median": 0.28,
-        "share_up": 0.537
+        "median": 0.27,
+        "share_up": 0.536
       },
       "10": {
-        "n": 80420,
+        "n": 80485,
         "mean": 0.77,
         "median": 0.48,
         "share_up": 0.545
       },
       "20": {
-        "n": 79770,
+        "n": 79835,
         "mean": 1.54,
-        "median": 0.86,
+        "median": 0.85,
         "share_up": 0.554
       }
     }
@@ -108,12 +108,12 @@
       "pct_below_low": -4.51,
       "pct_vs_start": -19.46,
       "forward": {
-        "5": null,
+        "5": -6.58,
         "10": null,
         "20": null
       },
       "forward_spy": {
-        "5": null,
+        "5": -3.13,
         "10": null,
         "20": null
       }
@@ -130,12 +130,12 @@
       "pct_below_low": -3.21,
       "pct_vs_start": -8.15,
       "forward": {
-        "5": null,
+        "5": -2.24,
         "10": null,
         "20": null
       },
       "forward_spy": {
-        "5": null,
+        "5": -3.13,
         "10": null,
         "20": null
       }

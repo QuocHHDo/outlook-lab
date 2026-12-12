@@ -15922,13 +15922,35 @@
       ]
     },
     "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.3496,
       "low": 305.14,
       "high": 345.45,
       "level": 0.8
+    },
+    "result": {
+      "close": 309.21,
+      "close_date": "2026-12-11",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.106631,
+        "width_pct": 10.663,
+        "brier_up": 0.2704
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.124157,
+        "width_pct": 12.416,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.124157,
+        "width_pct": 12.416,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -16231,13 +16253,35 @@
       ]
     },
     "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. ALAB is extremely volatile (60-day realized vol above 100%), so the ranges are very wide.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 1.1961,
       "low": 162.84,
       "high": 248.97,
       "level": 0.8
+    },
+    "result": {
+      "close": 187.07,
+      "close_date": "2026-12-11",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.338813,
+        "width_pct": 33.881,
+        "brier_up": 0.25
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.427763,
+        "width_pct": 42.776,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.427763,
+        "width_pct": 42.776,
+        "brier_up": 0.25
+      }
     }
   },
   {
@@ -16537,13 +16581,35 @@
       ]
     },
     "notes": "Made on Dec 4 from the 4pm ET close, so it is NOT blind and is not counted as blind. The AI range was written from price history, news and analyst data before any option data was viewed. Baseline is 60-day realized volatility (no option quotes pulled for this batch). 1m resolves on Jan 4, 2027; 6m, 1y and 5y resolve on target trading days. The 1m window includes the Dec 15 earnings report.",
-    "status": "open",
+    "status": "resolved",
     "baseline_realized": {
       "method": "hist_vol_60d",
       "vol": 0.3015,
       "low": 347.33,
       "high": 386.56,
       "level": 0.8
+    },
+    "result": {
+      "close": 363.94,
+      "close_date": "2026-12-11",
+      "ai": {
+        "result": "held",
+        "interval_score": 0.103106,
+        "width_pct": 10.311,
+        "brier_up": 0.2704
+      },
+      "baseline": {
+        "result": "held",
+        "interval_score": 0.107063,
+        "width_pct": 10.706,
+        "brier_up": 0.25
+      },
+      "baseline_realized": {
+        "result": "held",
+        "interval_score": 0.107063,
+        "width_pct": 10.706,
+        "brier_up": 0.25
+      }
     }
   },
   {
