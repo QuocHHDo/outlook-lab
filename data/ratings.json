@@ -15,29 +15,29 @@
         "high": 425.0,
         "low": 250.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "ALAB": {
       "counts": {
         "strongBuy": 7,
-        "buy": 13,
+        "buy": 14,
         "hold": 7,
         "sell": 0,
         "strongSell": 0
       },
       "target": {
-        "mean": 327.66,
-        "median": 315.0,
+        "mean": 326.3,
+        "median": 313.0,
         "high": 465.0,
         "low": 200.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "AMD": {
       "counts": {
-        "strongBuy": 6,
+        "strongBuy": 5,
         "buy": 42,
-        "hold": 6,
+        "hold": 7,
         "sell": 0,
         "strongSell": 0
       },
@@ -47,7 +47,7 @@
         "high": 1250.0,
         "low": 500.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "AMZN": {
       "counts": {
@@ -63,7 +63,7 @@
         "high": 405.0,
         "low": 230.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "AVGO": {
       "counts": {
@@ -79,7 +79,7 @@
         "high": 690.0,
         "low": 350.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "BRK.B": {
       "counts": {
@@ -95,7 +95,7 @@
         "high": 628.0,
         "low": 510.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "GE": {
       "counts": {
@@ -111,7 +111,7 @@
         "high": 431.0,
         "low": 245.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "GOOGL": {
       "counts": {
@@ -122,12 +122,12 @@
         "strongSell": 0
       },
       "target": {
-        "mean": 391.43,
-        "median": 387.0,
+        "mean": 391.76,
+        "median": 388.5,
         "high": 500.0,
         "low": 300.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "HEI": {
       "counts": {
@@ -138,12 +138,12 @@
         "strongSell": 1
       },
       "target": {
-        "mean": 390.45,
+        "mean": 391.85,
         "median": 402.5,
-        "high": 491.0,
+        "high": 496.0,
         "low": 294.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "JNJ": {
       "counts": {
@@ -159,7 +159,7 @@
         "high": 320.0,
         "low": 220.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "JPM": {
       "counts": {
@@ -170,18 +170,18 @@
         "strongSell": 0
       },
       "target": {
-        "mean": 371.83,
+        "mean": 369.96,
         "median": 371.0,
         "high": 425.0,
         "low": 312.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "LIN": {
       "counts": {
-        "strongBuy": 5,
+        "strongBuy": 6,
         "buy": 18,
-        "hold": 5,
+        "hold": 4,
         "sell": 1,
         "strongSell": 0
       },
@@ -191,7 +191,7 @@
         "high": 610.0,
         "low": 420.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "LLY": {
       "counts": {
@@ -202,12 +202,12 @@
         "strongSell": 1
       },
       "target": {
-        "mean": 1528.23,
+        "mean": 1531.43,
         "median": 1600.0,
         "high": 1795.0,
         "low": 960.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "LNG": {
       "counts": {
@@ -223,7 +223,7 @@
         "high": 377.0,
         "low": 275.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "META": {
       "counts": {
@@ -239,7 +239,7 @@
         "high": 1050.0,
         "low": 685.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "MSFT": {
       "counts": {
@@ -250,28 +250,28 @@
         "strongSell": 0
       },
       "target": {
-        "mean": 634.7,
+        "mean": 634.14,
         "median": 630.0,
         "high": 870.0,
         "low": 440.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "MU": {
       "counts": {
-        "strongBuy": 8,
-        "buy": 34,
-        "hold": 6,
+        "strongBuy": 9,
+        "buy": 33,
+        "hold": 5,
         "sell": 0,
-        "strongSell": 0
+        "strongSell": 1
       },
       "target": {
-        "mean": 1352.8,
-        "median": 1480.0,
+        "mean": 1298.69,
+        "median": 1200.0,
         "high": 3000.0,
         "low": 361.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "NEE": {
       "counts": {
@@ -287,7 +287,7 @@
         "high": 115.0,
         "low": 57.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "NVDA": {
       "counts": {
@@ -298,12 +298,12 @@
         "strongSell": 0
       },
       "target": {
-        "mean": 232.07,
+        "mean": 231.21,
         "median": 230.0,
         "high": 350.0,
         "low": 135.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "ORCL": {
       "counts": {
@@ -314,12 +314,12 @@
         "strongSell": 0
       },
       "target": {
-        "mean": 204.36,
+        "mean": 204.25,
         "median": 200.0,
         "high": 400.0,
         "low": 100.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "PLD": {
       "counts": {
@@ -335,7 +335,7 @@
         "high": 170.0,
         "low": 136.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "RTX": {
       "counts": {
@@ -351,7 +351,7 @@
         "high": 250.0,
         "low": 200.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "TSLA": {
       "counts": {
@@ -362,12 +362,12 @@
         "strongSell": 2
       },
       "target": {
-        "mean": 406.72,
+        "mean": 406.91,
         "median": 430.0,
         "high": 600.0,
         "low": 128.11
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "UNH": {
       "counts": {
@@ -378,12 +378,12 @@
         "strongSell": 0
       },
       "target": {
-        "mean": 465.46,
+        "mean": 464.69,
         "median": 491.0,
         "high": 531.0,
         "low": 354.03
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "V": {
       "counts": {
@@ -394,12 +394,12 @@
         "strongSell": 1
       },
       "target": {
-        "mean": 458.29,
-        "median": 463.98,
+        "mean": 460.55,
+        "median": 465.0,
         "high": 500.0,
         "low": 358.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "WMT": {
       "counts": {
@@ -415,23 +415,23 @@
         "high": 155.0,
         "low": 81.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     },
     "XOM": {
       "counts": {
         "strongBuy": 4,
-        "buy": 6,
-        "hold": 17,
+        "buy": 7,
+        "hold": 16,
         "sell": 0,
         "strongSell": 0
       },
       "target": {
-        "mean": 183.35,
+        "mean": 183.57,
         "median": 182.0,
         "high": 213.0,
         "low": 162.0
       },
-      "as_of": "2026-12-19"
+      "as_of": "2026-12-22"
     }
   }
 }
