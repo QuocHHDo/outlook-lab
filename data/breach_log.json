@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-23",
   "definition": "First close after a forecast was made, and on or before its resolve date, below the AI range low. One breach per forecast.",
   "windows": [
     5,
@@ -11,12 +11,12 @@
   "summary": {
     "all": {
       "5": {
-        "n": 4,
-        "mean": -2.18,
-        "median": -1.39,
-        "share_up": 0.25,
-        "mean_excess_spy": -0.68,
-        "n_excess": 4
+        "n": 12,
+        "mean": 3.83,
+        "median": 3.28,
+        "share_up": 0.75,
+        "mean_excess_spy": 0.47,
+        "n_excess": 12
       },
       "10": {
         "n": 3,
@@ -33,10 +33,10 @@
     "by_horizon": {
       "1m": {
         "5": {
-          "n": 1,
-          "mean": -0.54,
-          "median": -0.54,
-          "share_up": 0.0
+          "n": 9,
+          "mean": 6.01,
+          "median": 4.62,
+          "share_up": 0.889
         },
         "10": {
           "n": 0
@@ -65,19 +65,19 @@
     },
     "ordinary_days": {
       "5": {
-        "n": 81200,
-        "mean": 0.38,
+        "n": 81321,
+        "mean": 0.39,
         "median": 0.27,
         "share_up": 0.536
       },
       "10": {
-        "n": 80875,
+        "n": 80996,
         "mean": 0.75,
-        "median": 0.47,
-        "share_up": 0.544
+        "median": 0.46,
+        "share_up": 0.543
       },
       "20": {
-        "n": 80225,
+        "n": 80346,
         "mean": 1.53,
         "median": 0.84,
         "share_up": 0.553
@@ -97,12 +97,12 @@
       "pct_below_low": -5.41,
       "pct_vs_start": -32.93,
       "forward": {
-        "5": null,
+        "5": 14.51,
         "10": null,
         "20": null
       },
       "forward_spy": {
-        "5": null,
+        "5": 5.5,
         "10": null,
         "20": null
       }
@@ -119,12 +119,12 @@
       "pct_below_low": -0.36,
       "pct_vs_start": -6.58,
       "forward": {
-        "5": null,
+        "5": 4.62,
         "10": null,
         "20": null
       },
       "forward_spy": {
-        "5": null,
+        "5": 5.83,
         "10": null,
         "20": null
       }
@@ -141,12 +141,12 @@
       "pct_below_low": -0.95,
       "pct_vs_start": -8.78,
       "forward": {
-        "5": null,
+        "5": 2.14,
         "10": null,
         "20": null
       },
       "forward_spy": {
-        "5": null,
+        "5": 5.83,
         "10": null,
         "20": null
       }
@@ -163,12 +163,12 @@
       "pct_below_low": -3.39,
       "pct_vs_start": -20.16,
       "forward": {
-        "5": null,
+        "5": 13.18,
         "10": null,
         "20": null
       },
       "forward_spy": {
-        "5": null,
+        "5": 5.83,
         "10": null,
         "20": null
       }
@@ -185,12 +185,12 @@
       "pct_below_low": -0.08,
       "pct_vs_start": -7.27,
       "forward": {
-        "5": null,
+        "5": 4.85,
         "10": null,
         "20": null
       },
       "forward_spy": {
-        "5": null,
+        "5": 5.83,
         "10": null,
         "20": null
       }
@@ -207,12 +207,12 @@
       "pct_below_low": -0.9,
       "pct_vs_start": -7.0,
       "forward": {
-        "5": null,
+        "5": 3.01,
         "10": null,
         "20": null
       },
       "forward_spy": {
-        "5": null,
+        "5": 5.83,
         "10": null,
         "20": null
       }
@@ -229,12 +229,12 @@
       "pct_below_low": -0.32,
       "pct_vs_start": -9.26,
       "forward": {
-        "5": null,
+        "5": 8.81,
         "10": null,
         "20": null
       },
       "forward_spy": {
-        "5": null,
+        "5": 5.83,
         "10": null,
         "20": null
       }
@@ -251,12 +251,12 @@
       "pct_below_low": -0.06,
       "pct_vs_start": -6.9,
       "forward": {
-        "5": null,
+        "5": 3.55,
         "10": null,
         "20": null
       },
       "forward_spy": {
-        "5": null,
+        "5": 5.83,
         "10": null,
         "20": null
       }
