@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "definition": "First close after a forecast was made, and on or before its resolve date, below the AI range low. One breach per forecast.",
   "windows": [
     5,
@@ -19,12 +19,12 @@
         "n_excess": 12
       },
       "10": {
-        "n": 3,
-        "mean": -1.53,
-        "median": 0.48,
-        "share_up": 0.667,
-        "mean_excess_spy": 0.8,
-        "n_excess": 3
+        "n": 4,
+        "mean": 0.27,
+        "median": 1.77,
+        "share_up": 0.75,
+        "mean_excess_spy": 0.71,
+        "n_excess": 4
       },
       "20": {
         "n": 0
@@ -39,7 +39,10 @@
           "share_up": 0.889
         },
         "10": {
-          "n": 0
+          "n": 1,
+          "mean": 5.67,
+          "median": 5.67,
+          "share_up": 1.0
         },
         "20": {
           "n": 0
@@ -65,20 +68,20 @@
     },
     "ordinary_days": {
       "5": {
-        "n": 81321,
+        "n": 81395,
         "mean": 0.39,
         "median": 0.27,
         "share_up": 0.536
       },
       "10": {
-        "n": 80996,
-        "mean": 0.75,
+        "n": 81070,
+        "mean": 0.76,
         "median": 0.46,
-        "share_up": 0.543
+        "share_up": 0.544
       },
       "20": {
-        "n": 80346,
-        "mean": 1.53,
+        "n": 80420,
+        "mean": 1.54,
         "median": 0.84,
         "share_up": 0.553
       }
@@ -274,12 +277,12 @@
       "pct_vs_start": -9.86,
       "forward": {
         "5": -0.54,
-        "10": null,
+        "10": 5.67,
         "20": null
       },
       "forward_spy": {
         "5": 2.22,
-        "10": null,
+        "10": 5.22,
         "20": null
       }
     },
