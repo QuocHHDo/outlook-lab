@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-28",
   "definition": "First close after a forecast was made, and on or before its resolve date, below the AI range low. One breach per forecast.",
   "windows": [
     5,
@@ -68,19 +68,19 @@
     },
     "ordinary_days": {
       "5": {
-        "n": 81395,
+        "n": 81460,
         "mean": 0.39,
         "median": 0.27,
         "share_up": 0.536
       },
       "10": {
-        "n": 81070,
+        "n": 81135,
         "mean": 0.76,
-        "median": 0.46,
+        "median": 0.47,
         "share_up": 0.544
       },
       "20": {
-        "n": 80420,
+        "n": 80485,
         "mean": 1.54,
         "median": 0.84,
         "share_up": 0.553
