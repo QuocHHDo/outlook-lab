@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "definition": "First close after a forecast was made, and on or before its resolve date, below the AI range low. One breach per forecast.",
   "windows": [
     5,
@@ -19,15 +19,20 @@
         "n_excess": 12
       },
       "10": {
-        "n": 4,
-        "mean": 0.27,
-        "median": 1.77,
-        "share_up": 0.75,
-        "mean_excess_spy": 0.71,
-        "n_excess": 4
+        "n": 11,
+        "mean": 4.3,
+        "median": 4.15,
+        "share_up": 0.909,
+        "mean_excess_spy": 0.67,
+        "n_excess": 11
       },
       "20": {
-        "n": 0
+        "n": 1,
+        "mean": -0.89,
+        "median": -0.89,
+        "share_up": 0.0,
+        "mean_excess_spy": 0.39,
+        "n_excess": 1
       }
     },
     "by_horizon": {
@@ -39,9 +44,9 @@
           "share_up": 0.889
         },
         "10": {
-          "n": 1,
-          "mean": 5.67,
-          "median": 5.67,
+          "n": 8,
+          "mean": 6.49,
+          "median": 4.96,
           "share_up": 1.0
         },
         "20": {
@@ -62,27 +67,30 @@
           "share_up": 0.667
         },
         "20": {
-          "n": 0
+          "n": 1,
+          "mean": -0.89,
+          "median": -0.89,
+          "share_up": 0.0
         }
       }
     },
     "ordinary_days": {
       "5": {
-        "n": 81525,
+        "n": 81590,
         "mean": 0.39,
         "median": 0.28,
         "share_up": 0.537
       },
       "10": {
-        "n": 81200,
+        "n": 81265,
         "mean": 0.76,
         "median": 0.47,
         "share_up": 0.544
       },
       "20": {
-        "n": 80550,
-        "mean": 1.54,
-        "median": 0.84,
+        "n": 80615,
+        "mean": 1.53,
+        "median": 0.83,
         "share_up": 0.553
       }
     }
@@ -123,12 +131,12 @@
       "pct_vs_start": -6.58,
       "forward": {
         "5": 4.62,
-        "10": null,
+        "10": 4.96,
         "20": null
       },
       "forward_spy": {
         "5": 5.83,
-        "10": null,
+        "10": 5.96,
         "20": null
       }
     },
@@ -145,12 +153,12 @@
       "pct_vs_start": -8.78,
       "forward": {
         "5": 2.14,
-        "10": null,
+        "10": 2.44,
         "20": null
       },
       "forward_spy": {
         "5": 5.83,
-        "10": null,
+        "10": 5.96,
         "20": null
       }
     },
@@ -167,12 +175,12 @@
       "pct_vs_start": -20.16,
       "forward": {
         "5": 13.18,
-        "10": null,
+        "10": 14.64,
         "20": null
       },
       "forward_spy": {
         "5": 5.83,
-        "10": null,
+        "10": 5.96,
         "20": null
       }
     },
@@ -189,12 +197,12 @@
       "pct_vs_start": -7.27,
       "forward": {
         "5": 4.85,
-        "10": null,
+        "10": 4.95,
         "20": null
       },
       "forward_spy": {
         "5": 5.83,
-        "10": null,
+        "10": 5.96,
         "20": null
       }
     },
@@ -211,12 +219,12 @@
       "pct_vs_start": -7.0,
       "forward": {
         "5": 3.01,
-        "10": null,
+        "10": 3.77,
         "20": null
       },
       "forward_spy": {
         "5": 5.83,
-        "10": null,
+        "10": 5.96,
         "20": null
       }
     },
@@ -233,12 +241,12 @@
       "pct_vs_start": -9.26,
       "forward": {
         "5": 8.81,
-        "10": null,
+        "10": 11.34,
         "20": null
       },
       "forward_spy": {
         "5": 5.83,
-        "10": null,
+        "10": 5.96,
         "20": null
       }
     },
@@ -255,12 +263,12 @@
       "pct_vs_start": -6.9,
       "forward": {
         "5": 3.55,
-        "10": null,
+        "10": 4.15,
         "20": null
       },
       "forward_spy": {
         "5": 5.83,
-        "10": null,
+        "10": 5.96,
         "20": null
       }
     },
@@ -344,12 +352,12 @@
       "forward": {
         "5": 0.63,
         "10": 3.07,
-        "20": null
+        "20": -0.89
       },
       "forward_spy": {
         "5": -1.99,
         "10": -6.83,
-        "20": null
+        "20": -1.28
       }
     }
   ]
